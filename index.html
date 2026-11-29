@@ -1559,9 +1559,11 @@ var cross=document.getElementById("hwCross"),wheel=document.getElementById("hwWh
 var phi=0,W=0,RAD=Math.PI/180,drag=null,vel=0,raf=0,ac,gain,buf,src,idleT=0;
 function size(){W=cross.clientWidth}
 function render(){var rc=W*.33;wheel.style.transform="rotate("+phi.toFixed(2)+"deg)";cards.forEach(function(c){var a=(+c.dataset.a+phi)*RAD;c.style.transform="translate(-50%,-50%) translate("+(rc*Math.cos(a)).toFixed(1)+"px,"+(rc*Math.sin(a)).toFixed(1)+"px)"})}
-function initAudio(){if(ac){if(ac.state==="suspended")ac.resume();return}
- try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);
-  fetch("assets/tick.mp3").then(function(r){return r.arrayBuffer()}).then(function(ab){ac.decodeAudioData(ab,function(b){buf=b;if(!src){src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(gain);src.start(0)}},function(){})}).catch(function(){})}catch(e){}}
+var tickP=null;function tickLoad(){if(!tickP)tickP=fetch("assets/tick.mp3").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){tickP=null;return null});return tickP}
+tickLoad();
+function startTick(){if(!ac||src||buf)return;tickLoad().then(function(ab){if(!ab||!ac||src)return;ac.decodeAudioData(ab.slice(0),function(b){buf=b;if(!src){src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(gain);src.start(0)}},function(){tickP=null})})}
+function initAudio(){if(ac){if(ac.state==="suspended")ac.resume();startTick();return}
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);startTick()}catch(e){}}
 function sound(v){if(!ac||!gain)return;clearTimeout(idleT);var lv=v<.03?0:Math.min(1,v/.4)*.85;if(lv>0&&ac.state==="suspended")ac.resume();gain.gain.setTargetAtTime(lv,ac.currentTime,.06);
  if(lv===0)idleT=setTimeout(function(){if(ac&&ac.state==="running")ac.suspend()},900)}
 function cancel(){cancelAnimationFrame(raf)}
