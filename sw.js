@@ -1,24 +1,77 @@
-const C="sidi-ifni-v49";
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","manifest.json","icons/icon-192.png","icons/icon-512.png"])).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+/* SIDI IFNI Outdoor – Service Worker v50
+   - الصفحة: من الكاش فورا والتحديث فالخلفية
+   - assets/: كاش أولا (الأسماء ثابتة) + دعم Range للفيديو (iOS/Safari)
+   - Leaflet والخطوط: stale-while-revalidate باش يخدمو حتى بلا إنترنت */
+const C="sidi-ifni-v50",X="sidi-ext-v1";
+const CORE=["./","manifest.json","icons/icon-192.png","icons/icon-512.png"];
+const HOME=["assets/i_609575211e.webp", "assets/i_a68b670720.webp", "assets/i_c485e594ac.webp", "assets/i_f640ff0ea6.webp", "assets/i_f8324fbb7f.webp", "assets/i_fbd3d45cc0.webp", "assets/i_7b0fff0782.webp", "assets/v_1e989e2777.mp4", "assets/v_61466eae5c.mp4", "assets/v_619f0eb20d.mp4", "assets/v_92b5777c96.mp4", "assets/tick.mp3"];
+const EXT=/^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const sig=r=>r.headers.get("etag")||r.headers.get("last-modified")||r.headers.get("content-length")||"";
+const busy=new Set();
+
+self.addEventListener("install",e=>{e.waitUntil((async()=>{
+ const c=await caches.open(C);
+ await c.add(new Request("index.html",{cache:"reload"}));            /* ضروري */
+ await Promise.allSettled(CORE.concat(HOME).map(u=>c.add(u)));       /* الباقي ما كيوقفش التثبيت */
+ await self.skipWaiting()})())});
+
+self.addEventListener("activate",e=>{e.waitUntil((async()=>{
+ const ks=await caches.keys();
+ await Promise.all(ks.filter(k=>k!==C&&k!==X).map(k=>caches.delete(k)));
+ await self.clients.claim()})())});
+
+async function nav(e){
+ const r=e.request,c=await caches.open(C);
+ const cached=(await c.match(r,{ignoreSearch:true}))||(await c.match("index.html"));
+ const net=fetch(r).then(async res=>{
+  if(res&&res.ok){
+   await Promise.all([c.put(r,res.clone()),c.put("index.html",res.clone())]);
+   if(cached&&sig(cached)&&sig(cached)!==sig(res)){const cl=await self.clients.matchAll();cl.forEach(x=>x.postMessage("sidi-updated"))}
+  }
+  return res}).catch(()=>null);
+ if(cached){e.waitUntil(net);return cached}
+ return (await net)||new Response("offline",{status:503,headers:{"Content-Type":"text/plain;charset=utf-8"}});
+}
+
+async function slice(res,h){
+ const m=/^bytes=(\d*)-(\d*)$/.exec(h||"");if(!m||(m[1]===""&&m[2]===""))return res;
+ const b=await res.blob(),n=b.size;let s=m[1]===""?NaN:+m[1],t=m[2]===""?NaN:+m[2];
+ if(isNaN(s)){s=Math.max(0,n-t);t=n-1}else if(isNaN(t)||t>=n)t=n-1;
+ if(s>t||s>=n)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+n}});
+ return new Response(b.slice(s,t+1),{status:206,statusText:"Partial Content",headers:{
+  "Content-Type":res.headers.get("Content-Type")||"video/mp4","Content-Length":String(t-s+1),"Content-Range":"bytes "+s+"-"+t+"/"+n,"Accept-Ranges":"bytes"}});
+}
+
+async function asset(e){
+ const r=e.request,u=r.url.split("#")[0].split("?")[0],c=await caches.open(C);
+ const hit=await c.match(u);
+ if(hit)return r.headers.has("range")?slice(hit,r.headers.get("range")):hit;
+ try{
+  const res=await fetch(r);
+  if(res.status===200)e.waitUntil(c.put(u,res.clone()));
+  else if(res.status===206&&!busy.has(u)){busy.add(u);e.waitUntil(c.add(u).catch(()=>{}).then(()=>busy.delete(u)))}  /* الفيديو: نخزنو نسخة كاملة مرة وحدة */
+  return res;
+ }catch(_){return Response.error()}
+}
+
+async function ext(e){
+ const r=e.request,c=await caches.open(X),hit=await c.match(r);
+ const net=fetch(r).then(res=>{if(res&&(res.ok||res.type==="opaque"))c.put(r,res.clone());return res}).catch(()=>null);
+ if(hit){e.waitUntil(net);return hit}
+ return (await net)||Response.error();
+}
+
+async function netFirst(e){
+ const r=e.request;
+ try{const res=await fetch(r);if(res&&res.status===200){const c=await caches.open(C);e.waitUntil(c.put(r,res.clone()))}return res}
+ catch(_){return (await caches.match(r))||Response.error()}
+}
+
 self.addEventListener("fetch",e=>{
- if(e.request.method!=="GET")return;
- const u=new URL(e.request.url);
- if(u.origin!==location.origin)return;
- if(e.request.mode==="navigate"){
-  // فتح التطبيق: الصفحة من الكاش فوراً، والتحديث يتحمّل فالخلفية
-  e.respondWith((async()=>{
-   const cached=await caches.match(e.request,{ignoreSearch:true})||await caches.match("index.html");
-   const net=fetch(e.request).then(async r=>{
-    if(r&&r.ok){
-     const c=await caches.open(C);await c.put(e.request,r.clone());
-     if(cached&&sig(cached)&&sig(cached)!==sig(r)){const cl=await self.clients.matchAll();cl.forEach(x=>x.postMessage("sidi-updated"))}
-    }
-    return r}).catch(()=>null);
-   if(cached){e.waitUntil(net);return cached}
-   return (await net)||new Response("offline",{status:503});
-  })());
-  return;
- }
- e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("index.html"))))});
+ const r=e.request;if(r.method!=="GET")return;
+ const u=new URL(r.url);
+ if(u.origin!==location.origin){if(EXT.test(r.url))e.respondWith(ext(e));return}
+ if(r.mode==="navigate")return e.respondWith(nav(e));
+ if(u.pathname.indexOf("/assets/")>-1)return e.respondWith(asset(e));
+ e.respondWith(netFirst(e));
+});
