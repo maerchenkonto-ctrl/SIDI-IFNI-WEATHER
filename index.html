@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://tile.openstreetmap.org https://server.arcgisonline.com https://*.basemaps.cartocdn.com; media-src 'self'; connect-src 'self' https://api.open-meteo.com https://marine-api.open-meteo.com https://router.project-osrm.org https://routing.openstreetmap.de; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="msapplication-navbutton-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/i_ec6c226a76.png">
@@ -945,7 +947,7 @@ const vtxt=m=>m==null?"–":m>=10000?"10+":(m/1000).toFixed(1);
 const vchip=m=>m==null?"–":`<span class="bf" style="background:${vcol(m)};color:#06203f;font-size:.9rem">${vtxt(m)}</span>`;
 const FOG=i=>{const H=DATA.H;return H.wc[i]===45||H.wc[i]===48||(H.vis[i]!=null&&H.vis[i]<1000)};
 const MIST=i=>{const H=DATA.H;return !FOG(i)&&H.rh[i]>=95&&H.temp[i]-H.dew[i]<=1.5};
-const B=x=>`<bdi dir="ltr">${x}</bdi>`,esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const B=x=>`<bdi dir="ltr">${x}</bdi>`,esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const strip=(a,f,n)=>`<div class="strip" dir="ltr">${a.map((v,k)=>`<i${k===n?' class="now"':''} style="background:${v==null?'rgba(255,255,255,.15)':f(v)}"></i>`).join("")}</div><div class="hrs" dir="ltr"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`;
 const rangeTxt=a=>a.length?`من ${B(hm(a[0]))} حتى ${B(hm(a[a.length-1]+1))}`:"";
 const pad=n=>String(n).padStart(2,"0");
@@ -1003,7 +1005,7 @@ async function load(){
 }
 /* ---------- المد من Windfinder (محطة تامجروشت) ---------- */
 const WF0={"2026-11-20":[["03:58","L",1.25],["10:05","H",2.66],["16:19","L",1.17],["22:31","H",2.79]],"2026-11-21":[["04:49","L",1.06],["10:59","H",2.82],["17:09","L",1.05],["23:19","H",2.94]],"2026-11-22":[["05:34","L",0.88],["11:49","H",3.0],["17:55","L",0.93]],"2026-11-23":[["00:04","H",3.07],["06:18","L",0.71],["12:35","H",3.14],["18:40","L",0.85]],"2026-11-24":[["00:48","H",3.17],["07:01","L",0.59],["13:21","H",3.24],["19:24","L",0.8]],"2026-11-25":[["01:32","H",3.23],["07:45","L",0.53],["14:06","H",3.28],["20:09","L",0.81]],"2026-11-26":[["02:17","H",3.23],["08:30","L",0.53],["14:53","H",3.25],["20:55","L",0.87]],"2026-11-27":[["03:03","H",3.17],["09:17","L",0.6],["15:41","H",3.17],["21:44","L",0.97]],"2026-11-28":[["03:51","H",3.07],["10:07","L",0.72],["16:31","H",3.04],["22:37","L",1.09]],"2026-11-29":[["04:43","H",2.93],["11:02","L",0.88],["17:25","H",2.9],["23:37","L",1.21]]};
-let WFU={};try{WFU=JSON.parse(localStorage.getItem("sayd-wf")||"{}")}catch(e){}
+let WFU={};try{const w=JSON.parse(localStorage.getItem("sayd-wf")||"{}");if(w&&typeof w==="object")for(const k of Object.keys(w)){const a=w[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)&&a.every(x=>Array.isArray(x)&&/^\d\d:\d\d$/.test(x[0])&&(x[1]==="H"||x[1]==="L")&&isFinite(x[2])))WFU[k]=a}}catch(e){}
 const WFD=1.95; /* مستوى متوسط تقريبي باش نحولو أرقام Windfinder لـ 0 = المتوسط */
 const wfAll=()=>Object.assign({},WF0,WFU);
 const wfHas=idx=>!!(idx&&idx.length&&wfAll()[DATA.H.time[idx[0]].slice(0,10)]);
@@ -1504,7 +1506,7 @@ function initMap(){
    osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
   sat.addTo(map);L.control.layers({"🛰️ قمر صناعي":sat,"🗺️ خريطة واضحة":carto,"OpenStreetMap":osm},null,{position:"topright",collapsed:true}).addTo(map)}
   layer=L.layerGroup().addTo(map);drawMarkers();drawPiste();drawPiste2();const zl=()=>$("map").classList.toggle("zlow",map.getZoom()<10);map.on("zoomend",zl);zl();
-  const add=e=>{const n=(prompt("سمية السبوط؟")||"").trim().slice(0,40);if(!n||SPOTS[n])return;const c=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];MINE[n]=c;SPOTS[n]=c;saveMine();drawMarkers();refreshSelect();pick(n)};
+  const add=e=>{const n=(prompt("سمية السبوط؟")||"").trim().slice(0,40);if(!n||n==="__proto__"||SPOTS[n])return;const c=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];MINE[n]=c;SPOTS[n]=c;saveMine();drawMarkers();refreshSelect();pick(n)};
   map.on("contextmenu",add);map.on("dblclick",add);
 }
 const ITEMS=["قصبة الصيد و موليني/ماكينة", "الصنانر بجميع الاحجام، لبلوم الخفيف و التقيل", "طعوم مختلفة، على الاقل نوعين بالنسبة للسورف كاستين اما الجر فلا بد يكونو عندك جميع الانواع", "خيوط حسب نوع الصيد: نايلون، فليوكربون ، لاتريس", "ملقاط ومقص و موس", "ضو ديال الراس وحجار زايدين", "صباط ضد الانزلاق", "قفازات، وقبعة تحميك من الشمس", "تليفون مشحون وفيه تعبئة، powerbank، خيط الشارجور", "قرعة ديال الماء و الماكلة", "الإسعافات الأولية", "كيس باش دير فيه الزبل", "محفظة او اقراب"];
