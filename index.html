@@ -1025,8 +1025,9 @@ function build(w,m){try{const up=new Date().toLocaleTimeString("ar-MA-u-nu-latn"
   const g=k=>wh.time.map(t=>mh&&mi[t]!=null?mh[k][mi[t]]:null);
   const H={time:wh.time,temp:wh.temperature_2m,app:wh.apparent_temperature,vis:wh.visibility,wc:wh.weather_code,rh:wh.relative_humidity_2m,dew:wh.dew_point_2m,dir:wh.wind_direction_10m,pres:wh.pressure_msl,wind:wh.wind_speed_10m,gust:wh.wind_gusts_10m,cloud:wh.cloud_cover,rain:wh.precipitation_probability,wave:g("wave_height"),per:g("wave_period"),sea:g("sea_surface_temperature"),tide:g("sea_level_height_msl")};
   let n=H.time.findIndex(t=>t.slice(0,13)===w.current.time.slice(0,13));if(n<0)n=0;
-  DATA={H,sun:w.daily,cur:w.current,n,noMarine:!mh,SC:H.time.map((_,i)=>score(i,H,w.daily))};
-  D=0;renderAll();
+  const tdr=applyTides(H,+w.utc_offset_seconds||0);
+  DATA={H,sun:w.daily,cur:w.current,n,noMarine:!mh,SC:H.time.map((_,i)=>score(i,H,w.daily)),off:+w.utc_offset_seconds||0,td:tdr};
+  D=0;renderAll();tdLabel();
 }
 const dayIdx=d=>{const date=DATA.sun.time[d];const a=[];DATA.H.time.forEach((t,i)=>{if(t.startsWith(date))a.push(i)});return a};
 
@@ -1260,7 +1261,7 @@ function renderPanel(){
     h=`<h2>نشاط السمك خلال النهار</h2>`+curve(idx.map(i=>SC[i]),{min:0,max:100,ticks:[[85,"عالي"],[50,"متوسط"],[15,"ضعيف"]],now:nowH,bands:so.bands,label:"نشاط السمك"})+solHTML(so)+`<p class="note">الأوقات الرئيسية والثانوية للقمر تقريبية. النقطة الحمراء = دابا.</p><ul class="tips">${tips(s,mo)}</ul>`;
   }else if(TAB==="tide"){
     const t=idx.map(i=>H.tide[i]).concat(H.tide[idx[idx.length-1]+1]??null),te=tideEvents(idx),ev=te.map(e=>e.name+" "+hm(e.t)+" · "+hgt(e.v)),rg=te.length>1?Math.max(...te.map(e=>e.v))-Math.min(...te.map(e=>e.v)):null;
-    h=`<h2>المد والجزر</h2>`+`<div class="tide5">${tide5HTML("b")}</div>`+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية. ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
+    h=`<h2>المد والجزر</h2>`+`<div class="tide5">${tide5HTML("b")}</div>`+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. ${DATA.td?"المصدر: TideCheck (نموذج FES2022)، وأرقامو قريبة بزاف من Windguru. هي توقعات فلكية ماشي قياس حقيقي.":"هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية."} ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
   }else if(TAB==="wave"){
     h=`<h2>علو الموج</h2><div class="tide5">${wave5HTML("b")}</div>`+cells([["الموج",H.wave[s]==null?"–":fmt(H.wave[s],1)+" م","الساعة "+hm(+H.time[s].slice(11,13))],["الفترة",fmt(H.per[s])+" ث","كل ما طالت، الموج أقوى"],[`حرارة الماء ${today?"حاليا":"على 12:00"}`,fmt(H.sea[s],1)+"°",sname(H.sea[s])]]).replace('class="grid"','class="grid" style="margin-top:12px"')+`<p class="note">تحت 1 متر مزيان للصيد من الشاطئ. فوق 2.5 متر خطير على الصخور.</p><h2 style="margin-top:18px">حرارة الماء خلال النهار</h2>`+curve(idx.map(i=>H.sea[i]),{now:nowH,label:"حرارة الماء خلال النهار",fmt:x=>x.toFixed(1)+"°"})+seaTable(idx)+`<div class="leg" style="direction:ltr">${["<14","14–15","16–17","18–19","20–21","22–24","25+"].map((l,i)=>`<span style="background:${(SC_[i]||[0,"#e8382f"])[1]};color:#06203f">${l}</span>`).join("")}</div><p class="note">حرارة سطح البحر من نموذج بحري، ممكن تختلف شوية قرب الشاطئ والصخور. الماء الدافي كيخلي بعض الأنواع تقرب، والبارد كيبعدها.</p>`;
   }else if(TAB==="wind"){
@@ -1577,6 +1578,34 @@ tick();setInterval(()=>{if(document.hidden)return;tick();updNext()},1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>30*60000)load()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSpotMenu()});
 
+
+/* ---------- المد والجزر من assets/tides.json (TideCheck · FES2022) ---------- */
+window.TD=null;
+function applyTides(H,off){
+  const T=window.TD;if(!T||!T.h||T.h.length<2||!H)return null;
+  const n=T.h.length,t1=T.t0+(n-1)*T.dt,days={};
+  const val=H.time.map(t=>{
+    const u=Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10),+t.slice(11,13),+t.slice(14,16))/1000-off;
+    const k=t.slice(0,10);(days[k]=days[k]||{n:0,ok:0}).n++;
+    if(u<T.t0||u>t1)return null;
+    const f=(u-T.t0)/T.dt,i=Math.floor(f),a=T.h[i],b=T.h[Math.min(i+1,n-1)];days[k].ok++;
+    return a+(b-a)*(f-i)});
+  let used=0,all=0;
+  H.time.forEach((t,i)=>{const d=days[t.slice(0,10)];if(d.n===24&&d.ok===24){H.tide[i]=val[i]}});
+  Object.keys(days).forEach(k=>{all++;if(days[k].n===24&&days[k].ok===24)used++});
+  return used?{used,all}:null;
+}
+function tdLabel(){
+  if(!DATA||!DATA.td)return;
+  try{document.querySelectorAll(".rub .src").forEach(e=>{
+    if(e.textContent.indexOf("نموذج تقريبي، ماشي جدول رسمي")<0)return;
+    const b=e.querySelector("b"),up=b?b.textContent:"--:--";
+    e.innerHTML='المصدر: <bdi>TideCheck</bdi> (نموذج FES2022، ماشي قياس محلي)'+(DATA.td.used<DATA.td.all?"، والأيام الأخيرة من النموذج القديم":"")+'. آخر تحديث: <b>'+up+'</b>'})}catch(e){}
+}
+fetch("assets/tides.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.h||!j.t0)return;window.TD=j;
+  if(typeof DATA!=="undefined"&&DATA&&DATA.H){const td=applyTides(DATA.H,DATA.off||0);if(td){DATA.td=td;renderAll();tdLabel()}}
+}).catch(()=>{});
 /* ===== الأذان: الفجر = Fajer.mp3 ، الباقي = Adan.mp3 + زر الكتم ===== */
 (function(){
  const FILES={"الفجر":"assets/Fajer.mp3"},DEF="assets/Adan.mp3",MK="sayd-adhan-mute",LK="sayd-adhan-last";
