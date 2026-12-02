@@ -35,11 +35,18 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 <script src="firebase-config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-firebase.initializeApp(FB_CONFIG);
-const auth=firebase.auth(),db=firebase.firestore();
-$("go").onclick=()=>{$("err").textContent="";auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(e=>$("err").textContent="خطأ فالدخول")};
-$("out").onclick=()=>auth.signOut();
-auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("dash").hidden=!u;if(u)load()});
+const say=m=>{$("err").textContent=m};
+window.addEventListener("error",e=>say("خطأ فالسكريبت: "+e.message));
+if(typeof firebase==="undefined")say("مكتبة Firebase ما تحمّلاتش (شوف الإنترنت أو حاجب الإعلانات)");
+else if(typeof FB_CONFIG==="undefined")say("ملف firebase-config.js ما كايناش فـ GitHub (خاصو يكون حدا admin.html)");
+var auth,db;
+try{firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore()}catch(e){say("خطأ فالإعداد: "+e.message)}
+$("go").onclick=()=>{
+  if(!auth){return}
+  say("...كنتحقق");
+  auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(()=>say("")).catch(e=>say("خطأ فالدخول: "+e.code))};
+$("out").onclick=()=>auth&&auth.signOut();
+if(auth)auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("dash").hidden=!u;if(u)load().catch(e=>{$("login").hidden=false;$("dash").hidden=true;say("الدخول نجح ولكن القراءة مرفوضة: "+e.code+" (تأكد من الإيميل فـ Rules)")})});
 const ms=t=>t&&t.toMillis?t.toMillis():0;
 function top(el,map,n){
   el.textContent="";const a=Object.entries(map).sort((x,y)=>y[1]-x[1]).slice(0,n),m=a.length?a[0][1]:1;
