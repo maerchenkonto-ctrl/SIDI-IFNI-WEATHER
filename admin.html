@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – SIDI IFNI Outdoor</title>
+<style>
+:root{--bg:#0f1a2b;--card:#182740;--tx:#f2f5fa;--mu:#9fb0c8;--ac:#f0a444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Tahoma,sans-serif;padding:16px;max-width:900px;margin-inline:auto}
+h1{font-size:20px}h2{font-size:16px;margin:0 0 10px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.k{background:var(--card);border-radius:14px;padding:14px;text-align:center}.k b{display:block;font-size:28px;color:var(--ac)}.k span{color:var(--mu);font-size:13px}
+input,button{font:inherit;padding:10px;border-radius:10px;border:0;margin:4px 0;width:100%}
+button{background:var(--ac);color:#1a1a1a;font-weight:700;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}
+.bar{height:6px;background:var(--ac);border-radius:4px;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid #ffffff14}
+#err{color:#ff8a8a}.sm{color:var(--mu);font-size:12px}
+</style></head><body>
+<h1>📊 لوحة الإدارة</h1>
+<div id="login" class="card"><h2>تسجيل الدخول</h2>
+<input id="em" type="email" placeholder="Email" autocomplete="username">
+<input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button id="go">دخول</button><div id="err"></div></div>
+<div id="dash" hidden>
+ <div class="grid" id="kpi"></div><br>
+ <div class="card"><h2>الدول</h2><div id="countries"></div></div>
+ <div class="card"><h2>المدن</h2><div id="cities"></div></div>
+ <div class="card"><h2>آخر الزوار</h2><div style="overflow-x:auto"><table id="last"></table></div></div>
+ <button id="out" style="background:#33425e;color:#fff">خروج</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+firebase.initializeApp(FB_CONFIG);
+const auth=firebase.auth(),db=firebase.firestore();
+$("go").onclick=()=>{$("err").textContent="";auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(e=>$("err").textContent="خطأ فالدخول")};
+$("out").onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("dash").hidden=!u;if(u)load()});
+const ms=t=>t&&t.toMillis?t.toMillis():0;
+function top(el,map,n){
+  el.textContent="";const a=Object.entries(map).sort((x,y)=>y[1]-x[1]).slice(0,n),m=a.length?a[0][1]:1;
+  if(!a.length){el.textContent="—";return}
+  a.forEach(([k,v])=>{const r=document.createElement("div");r.className="row";
+    const s=document.createElement("span");s.textContent=k||"غير معروف";
+    const b=document.createElement("b");b.textContent=v;r.append(s,b);
+    const bar=document.createElement("div");bar.className="bar";bar.style.width=(v/m*100)+"%";
+    const w=document.createElement("div");w.style.width="100%";w.append(r,bar);el.append(w)})}
+async function load(){
+  const snap=await db.collection("devices").orderBy("last","desc").limit(2000).get();
+  const D=snap.docs.map(d=>d.data()),now=Date.now(),day=864e5;
+  const c={all:D.length,inst:D.filter(x=>x.installed).length,d1:D.filter(x=>now-ms(x.last)<day).length,
+    d7:D.filter(x=>now-ms(x.last)<7*day).length,visits:D.reduce((s,x)=>s+(x.visits||0),0)};
+  const K=[["الأجهزة (زوار)",c.all],["مثبّتين",c.inst],["نشطين اليوم",c.d1],["نشطين 7 أيام",c.d7],["مجموع الزيارات",c.visits]];
+  $("kpi").textContent="";K.forEach(([l,v])=>{const d=document.createElement("div");d.className="k";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.append(b,s);$("kpi").append(d)});
+  const co={},ci={};D.forEach(x=>{co[x.country||""]=(co[x.country||""]||0)+1;const k=(x.city||"")+(x.country?" – "+x.country:"");ci[k]=(ci[k]||0)+1});
+  top($("countries"),co,15);top($("cities"),ci,20);
+  const t=$("last");t.textContent="";
+  const h=t.insertRow();["آخر زيارة","المدينة","الدولة","الجهاز","مثبّت"].forEach(x=>{const th=document.createElement("th");th.textContent=x;h.append(th)});
+  D.slice(0,30).forEach(x=>{const r=t.insertRow();
+    [ms(x.last)?new Date(ms(x.last)).toLocaleString("ar-MA"):"",x.city||"",x.country||"",x.ua||"",x.installed?"✅":""].forEach(v=>r.insertCell().textContent=v)});
+}
+</script></body></html>

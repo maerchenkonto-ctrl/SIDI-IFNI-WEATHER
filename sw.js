@@ -1,8 +1,8 @@
-/* SIDI IFNI Outdoor – Service Worker v65
+/* SIDI IFNI Outdoor – Service Worker v66
    - الصفحة: من الكاش فورا والتحديث فالخلفية
    - assets/: كاش أولا (الأسماء ثابتة) + دعم Range للفيديو (iOS/Safari)
    - Leaflet والخطوط: stale-while-revalidate باش يخدمو حتى بلا إنترنت */
-const C="sidi-ifni-v65",X="sidi-ext-v1";
+const C="sidi-ifni-v66",X="sidi-ext-v1";
 const CORE=["./","manifest.json","icons/icon-192.png","icons/icon-512.png"];
 const HOME=["assets/i_pray_emblem.webp","assets/v_pray_emblem.mp4", "assets/i_a68b670720.webp", "assets/i_c485e594ac.webp", "assets/i_logo3.webp","assets/v_logo3.mp4", "assets/i_f8324fbb7f.webp", "assets/i_fbd3d45cc0.webp", "assets/i_7b0fff0782.webp", "assets/v_1e989e2777.mp4", "assets/v_61466eae5c.mp4", "assets/v_619f0eb20d.mp4", "assets/v_92b5777c96.mp4", "assets/Fajer.mp3", "assets/Adan.mp3", "assets/tides.json"];
 const EXT=/^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -71,6 +71,7 @@ self.addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
  const u=new URL(r.url);
  if(u.origin!==location.origin){if(EXT.test(r.url))e.respondWith(ext(e));return}
+ if(u.pathname.endsWith("/admin.html"))return;   /* الأدمن ديما من النت، ماشي من كاش الصفحة الرئيسية */
  if(r.mode==="navigate")return e.respondWith(nav(e));
  if(u.pathname.endsWith("/assets/tides.json"))return e.respondWith(netFirst(e));
  if(u.pathname.indexOf("/assets/")>-1)return e.respondWith(asset(e));
