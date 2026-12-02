@@ -17,7 +17,7 @@ button{background:var(--ac);color:#1a1a1a;font-weight:700;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid #ffffff14}
 #err{color:#ff8a8a}.sm{color:var(--mu);font-size:12px}
 </style></head><body>
-<h1>📊 لوحة الإدارة <small style="color:#9fb0c8;font-size:12px">v2</small></h1>
+<h1>📊 لوحة الإدارة</h1>
 <div id="login" class="card"><h2>تسجيل الدخول</h2>
 <input id="em" type="email" placeholder="Email" autocomplete="username">
 <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
@@ -32,26 +32,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-window.FB_CONFIG={apiKey:"AIzaSyD_iWInAEaeUuQkp6ntGHhaBkwAIkMwtFA",authDomain:"sidi-ifni-outdoor.firebaseapp.com",projectId:"sidi-ifni-outdoor",appId:"1:337967028634:web:8c208ba1638a4f1a1c0223"};
-/* نمسح الـ Service Worker القديم باش ما يبقاش كيعرض نسخة قديمة من هاد الصفحة */
-try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}catch(e){}
-</script>
+<script src="firebase-config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const say=m=>{$("err").textContent=m};
-say("الصفحة واجدة ✓ (v2)");
-window.addEventListener("error",e=>say("خطأ فالسكريبت: "+e.message));
-if(typeof firebase==="undefined")say("مكتبة Firebase ما تحمّلاتش (شوف الإنترنت أو حاجب الإعلانات)");
-else if(typeof FB_CONFIG==="undefined")say("ملف firebase-config.js ما كايناش فـ GitHub (خاصو يكون حدا admin.html)");
-var auth,db;
-try{firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore()}catch(e){say("خطأ فالإعداد: "+e.message)}
-$("go").onclick=()=>{
-  if(!auth){return}
-  say("...كنتحقق");
-  auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(()=>say("")).catch(e=>say("خطأ فالدخول: "+e.code))};
-$("out").onclick=()=>auth&&auth.signOut();
-if(auth)auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("dash").hidden=!u;if(u)load().catch(e=>{$("login").hidden=false;$("dash").hidden=true;say("الدخول نجح ولكن القراءة مرفوضة: "+e.code+" (تأكد من الإيميل فـ Rules)")})});
+firebase.initializeApp(FB_CONFIG);
+const auth=firebase.auth(),db=firebase.firestore();
+$("go").onclick=()=>{$("err").textContent="";auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(e=>$("err").textContent="خطأ فالدخول")};
+$("out").onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("dash").hidden=!u;if(u)load()});
 const ms=t=>t&&t.toMillis?t.toMillis():0;
 function top(el,map,n){
   el.textContent="";const a=Object.entries(map).sort((x,y)=>y[1]-x[1]).slice(0,n),m=a.length?a[0][1]:1;
