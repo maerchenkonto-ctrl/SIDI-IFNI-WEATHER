@@ -1137,7 +1137,7 @@ function tide5HTML(sf){
  v.push(H.tide[dayIdx(nd-1)[23]+1]??null);
  const T=nd*24,c=v.map(x=>x==null?null:x*100),ok=c.filter(x=>x!=null);
  let mn=Math.min(...ok,0),mx=Math.max(...ok,0);const pd=(mx-mn)*.2||10;mn-=pd;mx+=pd;
- const W=720,Hh=215,pt=38,pb=8,gh=Hh-pt-pb,X=i=>i/T*W,Y=x=>pt+gh-(x-mn)/(mx-mn)*gh,y0=Y(0),base=Hh-pb;
+ const big=sf==="b",W=720,Hh=big?290:215,pt=38,pb=big?58:8,gh=Hh-pt-pb,X=i=>i/T*W,Y=x=>pt+gh-(x-mn)/(mx-mn)*gh,y0=Y(0),base=Hh-pb;
  const P=c.map((x,i)=>x==null?null:[X(i),Y(x)]).filter(Boolean),d=smooth(P),area=`${d} L${r1(P[P.length-1][0])} ${r1(y0)} L${r1(P[0][0])} ${r1(y0)}Z`;
  let g=`<defs><linearGradient id="t5g${sf}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${pt}" y2="${r1(y0)}"><stop offset="0" stop-color="#8dff6e" stop-opacity=".95"/><stop offset="1" stop-color="#8dff6e" stop-opacity=".08"/></linearGradient><linearGradient id="t5r${sf}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${r1(y0)}" y2="${base}"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".08"/><stop offset="1" stop-color="#ff6b6b" stop-opacity=".95"/></linearGradient><clipPath id="t5u${sf}"><rect x="0" y="0" width="${W}" height="${r1(y0)}"/></clipPath><clipPath id="t5d${sf}"><rect x="0" y="${r1(y0)}" width="${W}" height="${r1(Hh-y0)}"/></clipPath></defs>`;
  for(let k=0;k<nd;k++){const x0=X(k*24),w=X(24),dt=new Date(sun.time[k]+"T12:00");
@@ -1149,9 +1149,14 @@ function tide5HTML(sf){
  if(nd&&sun.time[0]===cur.time.slice(0,10)){const nf=+cur.time.slice(11,13)+ +cur.time.slice(14,16)/60,i0=Math.min(23,Math.floor(nf)),f=nf-i0,a=c[i0],b=c[i0+1],x=X(nf);
   g+=`<line x1="${r1(x)}" x2="${r1(x)}" y1="34" y2="${base}" stroke="#fff" stroke-opacity=".7"/>`;
   if(a!=null&&b!=null)g+=`<circle cx="${r1(x)}" cy="${r1(Y(a+(b-a)*f))}" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="2"/>`}
- ev.forEach(e=>{const x=X(e.t),y=Y(e.v*100),an=x<30?"start":x>W-30?"end":"middle",yy=e.hi?Math.max(48,y-9):Math.min(Hh-4,y+21);
-  g+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#fff"/><text x="${r1(x)}" y="${r1(yy)}" text-anchor="${an}" font-size="19" font-weight="800" ${FT}>${hm(e.t%24)}</text>`});
- return`<div class="t5t">المد والجزر ل${nd} أيام</div><div class="t5d"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="منحنى المد والجزر ل${nd} أيام متتالية" style="direction:ltr">${g}</svg></div>`
+ ev.forEach(e=>{const x=X(e.t),y=Y(e.v*100),an=x<34?"start":x>W-34?"end":"middle";
+  g+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#fff"/>`;
+  if(big){const ty=e.hi?Math.max(60,y-28):Math.min(Hh-4,y+42),hy=e.hi?Math.max(76,y-10):Math.min(Hh-24,y+22);
+   g+=`<text x="${r1(x)}" y="${r1(hy)}" text-anchor="${an}" font-size="16" fill-opacity=".9" ${FT}>${hgt(e.v)}</text><text x="${r1(x)}" y="${r1(ty)}" text-anchor="${an}" font-size="20" font-weight="800" ${FT}>${hm(e.t%24)}</text>`}
+  else{const yy=e.hi?Math.max(48,y-9):Math.min(Hh-4,y+21);
+   g+=`<text x="${r1(x)}" y="${r1(yy)}" text-anchor="${an}" font-size="19" font-weight="800" ${FT}>${hm(e.t%24)}</text>`}});
+ if(big)g+=`<text x="4" y="${r1(y0-6)}" font-size="15" fill-opacity=".8" ${FT}>0</text>`;
+ return`${big?"":`<div class="t5t">المد والجزر ل${nd} أيام</div>`}<div class="t5d"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="منحنى المد والجزر ل${nd} أيام متتالية" style="direction:ltr">${g}</svg></div>`
 }
 function tide5(){const el=$("tide5");if(el)el.innerHTML=tide5HTML("a")}
 function renderAll(){
@@ -1218,7 +1223,7 @@ function renderPanel(){
     h=`<h2>نشاط السمك خلال النهار</h2>`+curve(idx.map(i=>SC[i]),{min:0,max:100,ticks:[[85,"عالي"],[50,"متوسط"],[15,"ضعيف"]],now:nowH,bands:so.bands,label:"نشاط السمك"})+solHTML(so)+`<p class="note">الأوقات الرئيسية والثانوية للقمر تقريبية. النقطة الحمراء = دابا.</p><ul class="tips">${tips(s,mo)}</ul>`;
   }else if(TAB==="tide"){
     const t=idx.map(i=>H.tide[i]).concat(H.tide[idx[idx.length-1]+1]??null),te=tideEvents(idx),ev=te.map(e=>e.name+" "+hm(e.t)+" · "+hgt(e.v)),rg=te.length>1?Math.max(...te.map(e=>e.v))-Math.min(...te.map(e=>e.v)):null;
-    h=`<h2>المد والجزر</h2>`+tideChart(t,te)+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><div class="tide5">${tide5HTML("b")}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية. ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
+    h=`<h2>المد والجزر</h2>`+`<div class="tide5">${tide5HTML("b")}</div>`+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية. ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
   }else if(TAB==="wave"){
     h=`<h2>علو الموج</h2>`+curve(idx.map(i=>H.wave[i]),{min:0,now:nowH,label:"علو الموج",fmt:x=>r1(x)+" م"})+cells([["الموج",H.wave[s]==null?"–":fmt(H.wave[s],1)+" م","الساعة "+hm(+H.time[s].slice(11,13))],["الفترة",fmt(H.per[s])+" ث","كل ما طالت، الموج أقوى"],[`حرارة الماء ${today?"حاليا":"على 12:00"}`,fmt(H.sea[s],1)+"°",sname(H.sea[s])]]).replace('class="grid"','class="grid" style="margin-top:12px"')+`<p class="note">تحت 1 متر مزيان للصيد من الشاطئ. فوق 2.5 متر خطير على الصخور.</p><h2 style="margin-top:18px">حرارة الماء خلال النهار</h2>`+curve(idx.map(i=>H.sea[i]),{now:nowH,label:"حرارة الماء خلال النهار",fmt:x=>x.toFixed(1)+"°"})+seaTable(idx)+`<div class="leg" style="direction:ltr">${["<14","14–15","16–17","18–19","20–21","22–24","25+"].map((l,i)=>`<span style="background:${(SC_[i]||[0,"#e8382f"])[1]};color:#06203f">${l}</span>`).join("")}</div><p class="note">حرارة سطح البحر من نموذج بحري، ممكن تختلف شوية قرب الشاطئ والصخور. الماء الدافي كيخلي بعض الأنواع تقرب، والبارد كيبعدها.</p>`;
   }else if(TAB==="wind"){
