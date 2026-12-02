@@ -69,6 +69,12 @@ h2{font-size:1rem;margin:0 0 10px;font-weight:800}
 .nav .ic{width:25px;height:25px}
 #geo{padding:5px 9px}#geo .ic{width:18px;height:18px;margin:0}
 .tabs button[aria-selected=true] .ic,.nav button[aria-current=page] .ic{stroke-width:2.2}
+.tide5{margin:12px auto 0;max-width:520px}
+.tide5 .t5d{background:rgba(6,32,63,.62);border:1px solid var(--gl);border-radius:16px;padding:8px 10px 6px;margin-top:10px}
+.tide5 .t5h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;font-size:.95rem;margin:0 2px 2px}
+.tide5 .t5h small{font-weight:600;opacity:.8}
+.tide5 svg{width:100%;height:auto;display:block;direction:ltr}
+.tide5 .t5t{margin:2px 2px 8px;font-weight:800;font-size:1rem}
 .tiderow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px auto 0;max-width:420px}
 .tiderow div{background:var(--g);border:1px solid var(--gl);border-radius:16px;padding:4px 12px;display:flex;align-items:center;gap:8px}
 .tiderow p{margin:0;min-width:0}
@@ -811,7 +817,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
   <div class="rubs" id="rubs">
     <details class="rub" id="rub-fish" data-k="fish" open><summary><span data-ic="fish"></span><b>نشاط السمك</b><em id="sm-fish"></em></summary><video id="fishVid" class="rubvid" src="assets/v_079a2f4eb9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="fishrow"></div><div class="card herochart" id="herochart"></div><p class="src">المصدر: حساب داخلي من توقعات الريح والموج والضغط والغيوم (<bdi>Open-Meteo</bdi>) وأوقات الشروق والغروب. تقديري وليس قياساً. آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="sun" open><summary><span data-sun="1"></span><b>الشمس</b><em id="sm-sun"></em></summary><video id="sunVid" class="rubvid" src="assets/v_45ea8d2ad9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="sunrow" id="sunrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (الشروق والغروب). آخر تحديث: <b>--:--</b></p></details>
-    <details class="rub" id="rub-tide" data-k="tide" open><summary><span data-ic="tide"></span><b>المد والجزر</b><em id="sm-tide"></em></summary><video id="tideVid" class="rubvid" src="assets/v_7a63eee356.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="tiderow"></div><p class="src">المصدر: <bdi>Windfinder</bdi> (محطة تامجروشت، 23 كم من سيدي إفني) ملي كتكون متوفرة، وإلا <bdi>Open-Meteo</bdi> Marine (نموذج تقريبي). آخر تحديث: <b>--:--</b></p></details>
+    <details class="rub" id="rub-tide" data-k="tide" open><summary><span data-ic="tide"></span><b>المد والجزر</b><em id="sm-tide"></em></summary><video id="tideVid" class="rubvid" src="assets/v_7a63eee356.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="tiderow"></div><div id="tide5" class="tide5"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (نموذج تقريبي، ماشي جدول رسمي). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" id="rub-wave" data-k="wave" open><summary><span data-ic="wave"></span><b>حالة الموج</b><em id="sm-wave"></em></summary><video id="waveVid" class="rubvid" src="assets/v_4800b1a9d9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="waverow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (علو الموج وفترته، توقع نموذج وليس قياس محلي). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="wind" open><summary><span data-ic="wind"></span><b>الريح</b><em id="sm-wind"></em></summary><video id="windVid" class="rubvid" src="assets/v_b2e985ed84.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="windrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (الريح عند 10 م، توقع نموذج وليس محطة محلية). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="temp" open><summary><span data-ic="temp"></span><b>الحرارة</b><em id="sm-temp"></em></summary><video id="tempVid" class="rubvid" src="assets/v_4ff40205a3.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="temprow"></div><div class="tiderow" id="searow"></div><p class="src">المصدر: حرارة الهواء من <bdi>Open-Meteo</bdi>، وحرارة الماء من <bdi>Open-Meteo</bdi> Marine. آخر تحديث: <b>--:--</b></p></details>
@@ -827,13 +833,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
     <button role="tab" data-t="moon"><span data-ic="moon"></span>القمر</button>
   </div>
   <div class="card" id="panel"></div>
-  <details class="card" id="wfbox"><summary style="cursor:pointer;font-weight:800">المد من Windfinder <span id="wfst" class="note"></span></summary>
-    <p class="note">المد والجزر مأخوذ من Windfinder (محطة تامجروشت، 23 كم من سيدي إفني) وكيغطي 10 أيام. باش تجدد: حل الصفحة، نسخ الجدول (Tide calendar) وجبسو هنا.</p>
-    <div class="btns"><a role="button" href="https://www.windfinder.com/tide/sidi_ifni" target="_blank" rel="noopener">حل Windfinder</a></div>
-    <textarea id="wfin" rows="5" style="width:100%;margin-top:10px;box-sizing:border-box;border-radius:12px;padding:8px;background:var(--g);color:#fff;border:1px solid var(--gl);font:inherit" placeholder="جبس هنا جدول المد ديال Windfinder"></textarea>
-    <div class="btns"><a role="button" id="wfsave" tabindex="0">حفظ</a><a role="button" id="wfclr" tabindex="0">رجّع الأصلي</a></div>
-    <p class="note" id="wfmsg"></p>
-  </details>
+  
 </div>
 <div id="v-map" hidden>
   <div id="mapBg" aria-hidden="true"><video id="mapBgVid" muted loop playsinline webkit-playsinline preload="none" poster="assets/i_7bc34bd647.jpg" src="assets/v_0257252ac0.mp4"></video></div>
@@ -1009,55 +1009,14 @@ async function load(){
     window.LERR=0;build(w,m);LAST=Date.now();
   }catch(e){if(my!==LREQ)return;window.LERR=1;try{updNext()}catch(_){}showErr("ما قدرناش نجبدو المعلومات. شوف الإنترنت وعاود.");$("verdict").textContent="ما كاين والو"}
 }
-/* ---------- المد من Windfinder (محطة تامجروشت) ---------- */
-const WF0={"2026-11-20":[["03:58","L",1.25],["10:05","H",2.66],["16:19","L",1.17],["22:31","H",2.79]],"2026-11-21":[["04:49","L",1.06],["10:59","H",2.82],["17:09","L",1.05],["23:19","H",2.94]],"2026-11-22":[["05:34","L",0.88],["11:49","H",3.0],["17:55","L",0.93]],"2026-11-23":[["00:04","H",3.07],["06:18","L",0.71],["12:35","H",3.14],["18:40","L",0.85]],"2026-11-24":[["00:48","H",3.17],["07:01","L",0.59],["13:21","H",3.24],["19:24","L",0.8]],"2026-11-25":[["01:32","H",3.23],["07:45","L",0.53],["14:06","H",3.28],["20:09","L",0.81]],"2026-11-26":[["02:17","H",3.23],["08:30","L",0.53],["14:53","H",3.25],["20:55","L",0.87]],"2026-11-27":[["03:03","H",3.17],["09:17","L",0.6],["15:41","H",3.17],["21:44","L",0.97]],"2026-11-28":[["03:51","H",3.07],["10:07","L",0.72],["16:31","H",3.04],["22:37","L",1.09]],"2026-11-29":[["04:43","H",2.93],["11:02","L",0.88],["17:25","H",2.9],["23:37","L",1.21]]};
-let WFU={};try{const w=JSON.parse(localStorage.getItem("sayd-wf")||"{}");if(w&&typeof w==="object")for(const k of Object.keys(w)){const a=w[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(a)&&a.every(x=>Array.isArray(x)&&/^\d\d:\d\d$/.test(x[0])&&(x[1]==="H"||x[1]==="L")&&isFinite(x[2])))WFU[k]=a}}catch(e){}
-const WFD=1.95; /* مستوى متوسط تقريبي باش نحولو أرقام Windfinder لـ 0 = المتوسط */
-const wfAll=()=>Object.assign({},WF0,WFU);
-const wfHas=idx=>!!(idx&&idx.length&&wfAll()[DATA.H.time[idx[0]].slice(0,10)]);
-function wfEvents(idx){if(!wfHas(idx))return null;const a=wfAll()[DATA.H.time[idx[0]].slice(0,10)],c={hi:0,lo:0},N=["الأول","الثاني","الثالث"];
-  return a.map(e=>{const p=e[0].split(":"),hi=e[1]==="H",k=hi?"hi":"lo";return{hi,t:+p[0]+ +p[1]/60,v:e[2]-WFD,name:(hi?"المد ":"الجزر ")+(N[c[k]++]||"")}})}
-function applyWF(H){
-  const all=wfAll(),ds=Object.keys(all).sort();if(!ds.length)return;
-  const base=d=>{const p=d.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])/60000};
-  const ev=[];ds.forEach(d=>all[d].forEach(e=>{const p=e[0].split(":");ev.push({t:base(d)+ +p[0]*60+ +p[1],hi:e[1]==="H",v:e[2]-WFD})}));
-  ev.sort((a,b)=>a.t-b.t);if(!ev.length)return;
-  const avg=hi=>{const x=ev.filter(e=>e.hi===hi);return x.length?x.reduce((s,e)=>s+e.v,0)/x.length:0};
-  const f=ev[0],l=ev[ev.length-1];
-  ev.unshift({t:f.t-372,hi:!f.hi,v:avg(!f.hi)});ev.push({t:l.t+372,hi:!l.hi,v:avg(!l.hi)});
-  let j=0;
-  H.time.forEach((ts,i)=>{const d=ts.slice(0,10);if(!all[d])return;
-    const t=base(d)+ +ts.slice(11,13)*60+ +ts.slice(14,16);
-    while(j<ev.length-2&&ev[j+1].t<=t)j++;
-    const a=ev[j],b=ev[j+1];if(t<a.t||t>b.t)return;
-    const p=(t-a.t)/(b.t-a.t);H.tide[i]=a.v+(b.v-a.v)*(1-Math.cos(Math.PI*p))/2})}
-function wfParse(txt){
-  const M={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12},now=new Date(),cm=now.getMonth()+1,out={},parts=[];
-  const re=/(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\s+([A-Z][a-z]{2})\s+(\d{1,2})/g;let m;
-  while((m=re.exec(txt)))parts.push({i:m.index,l:m[0].length,mo:M[m[1]],d:+m[2]});
-  parts.forEach((p,k)=>{if(!p.mo)return;
-    const blk=txt.slice(p.i+p.l,k+1<parts.length?parts[k+1].i:txt.length);
-    let y=now.getFullYear();if(p.mo<cm-6)y++;else if(p.mo>cm+6)y--;
-    const er=/(\d{1,2}):(\d{2})(?:(?!\d{1,2}:\d{2})[\s\S]){0,80}?(High|Low) tide(?:(?!\d{1,2}:\d{2})[\s\S]){0,60}?(\d+(?:\.\d+)?)\s*m\b/g,ev=[];let e;
-    while((e=er.exec(blk)))ev.push([e[1].padStart(2,"0")+":"+e[2],e[3]==="High"?"H":"L",+e[4]]);
-    if(ev.length)out[y+"-"+String(p.mo).padStart(2,"0")+"-"+String(p.d).padStart(2,"0")]=ev});
-  return out}
-function wfStatus(){const k=Object.keys(wfAll()).sort(),el=$("wfst");if(el)el.textContent=k.length?"("+k[0].slice(5)+" ← "+k[k.length-1].slice(5)+")":""}
-if($("wfsave")){
-  wfStatus();
-  $("wfsave").onclick=()=>{const r=wfParse($("wfin").value),n=Object.keys(r).length;
-    if(!n){$("wfmsg").textContent="ما لقيت حتى جدول مد فالنص. نسخ الصفحة كاملة من Windfinder وعاود.";return}
-    Object.assign(WFU,r);try{localStorage.setItem("sayd-wf",JSON.stringify(WFU))}catch(e){}
-    $("wfmsg").textContent="تحفظو "+n+" أيام.";$("wfin").value="";wfStatus();if(DATA)load()};
-  $("wfclr").onclick=()=>{WFU={};try{localStorage.removeItem("sayd-wf")}catch(e){}$("wfmsg").textContent="رجعنا للمعطيات الأصلية.";wfStatus();if(DATA)load()};
-}
+try{localStorage.removeItem("sayd-wf")}catch(e){}
 
 function build(w,m){try{const up=new Date().toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"});document.querySelectorAll(".rub .src b").forEach(e=>{e.textContent=up})}catch(e){}
   const wh=w.hourly,mh=m&&m.hourly,mi={};
   if(mh)mh.time.forEach((t,i)=>mi[t]=i);
   const g=k=>wh.time.map(t=>mh&&mi[t]!=null?mh[k][mi[t]]:null);
   const H={time:wh.time,temp:wh.temperature_2m,app:wh.apparent_temperature,vis:wh.visibility,wc:wh.weather_code,rh:wh.relative_humidity_2m,dew:wh.dew_point_2m,dir:wh.wind_direction_10m,pres:wh.pressure_msl,wind:wh.wind_speed_10m,gust:wh.wind_gusts_10m,cloud:wh.cloud_cover,rain:wh.precipitation_probability,wave:g("wave_height"),per:g("wave_period"),sea:g("sea_surface_temperature"),tide:g("sea_level_height_msl")};
-  applyWF(H);let n=H.time.findIndex(t=>t.slice(0,13)===w.current.time.slice(0,13));if(n<0)n=0;
+  let n=H.time.findIndex(t=>t.slice(0,13)===w.current.time.slice(0,13));if(n<0)n=0;
   DATA={H,sun:w.daily,cur:w.current,n,noMarine:!mh,SC:H.time.map((_,i)=>score(i,H,w.daily))};
   D=0;renderAll();
 }
@@ -1157,7 +1116,6 @@ const solHTML=so=>`<div class="sol"><div><small>أوقات رئيسية</small>$
 const cells=a=>`<div class="grid">${a.map(c=>`<div class="cell"><span>${c[0]}</span><strong>${c[1]}</strong><small>${c[2]||""}</small></div>`).join("")}</div>`;
 
 function tideEvents(idx){
-  const wf=wfEvents(idx);if(wf)return wf;
   const{H}=DATA,ev=[];
   idx.forEach((i,j)=>{
     const a=H.tide[i-1],b=H.tide[i],c=H.tide[i+1];if(a==null||b==null||c==null)return;
@@ -1169,6 +1127,32 @@ function tideEvents(idx){
   return ev.map(e=>{const k=e.hi?"hi":"lo";return{hi:e.hi,t:e.t,v:e.v,name:(e.hi?"المد ":"الجزر ")+(N[cnt[k]++]||"")}});
 }
 const hgt=v=>(v<0?"−":"+")+Math.round(Math.abs(v)*100)+" cm";
+
+/* ---------- منحنى المد والجزر ل5 أيام متتالية (منحنى واحد صغير) ---------- */
+function tide5(){
+ const el=$("tide5");if(!el||!DATA)return;const{H,sun,cur}=DATA,N=Math.min(5,sun.time.length),v=[],ev=[];
+ for(let d=0;d<N;d++){const idx=dayIdx(d);if(idx.length!==24){if(d===0)continue;break}
+  idx.forEach(i=>v.push(H.tide[i]));tideEvents(idx).forEach(e=>ev.push({hi:e.hi,t:d*24+e.t,v:e.v}))}
+ const nd=Math.floor(v.length/24);if(!nd||!v.some(x=>x!=null)){el.innerHTML="";return}
+ v.push(H.tide[dayIdx(nd-1)[23]+1]??null);
+ const T=nd*24,c=v.map(x=>x==null?null:x*100),ok=c.filter(x=>x!=null);
+ let mn=Math.min(...ok,0),mx=Math.max(...ok,0);const pd=(mx-mn)*.2||10;mn-=pd;mx+=pd;
+ const W=720,Hh=215,pt=38,pb=8,gh=Hh-pt-pb,X=i=>i/T*W,Y=x=>pt+gh-(x-mn)/(mx-mn)*gh,y0=Y(0),base=Hh-pb;
+ const P=c.map((x,i)=>x==null?null:[X(i),Y(x)]).filter(Boolean),d=smooth(P),area=`${d} L${r1(P[P.length-1][0])} ${r1(y0)} L${r1(P[0][0])} ${r1(y0)}Z`;
+ let g=`<defs><linearGradient id="t5g" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${pt}" y2="${r1(y0)}"><stop offset="0" stop-color="#8dff6e" stop-opacity=".95"/><stop offset="1" stop-color="#8dff6e" stop-opacity=".08"/></linearGradient><linearGradient id="t5r" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${r1(y0)}" y2="${base}"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".08"/><stop offset="1" stop-color="#ff6b6b" stop-opacity=".95"/></linearGradient><clipPath id="t5u"><rect x="0" y="0" width="${W}" height="${r1(y0)}"/></clipPath><clipPath id="t5d"><rect x="0" y="${r1(y0)}" width="${W}" height="${r1(Hh-y0)}"/></clipPath></defs>`;
+ for(let k=0;k<nd;k++){const x0=X(k*24),w=X(24),dt=new Date(sun.time[k]+"T12:00");
+  if(k%2)g+=`<rect x="${r1(x0)}" y="0" width="${r1(w)}" height="${Hh}" fill="#fff" fill-opacity=".06"/>`;
+  g+=`<text x="${r1(x0+w/2)}" y="24" text-anchor="middle" font-size="21" font-weight="800" ${FT}>${k===0?"اليوم":dt.toLocaleDateString("ar-MA",{weekday:"short"})+" "+dt.getDate()}</text>`;
+  if(k)g+=`<line x1="${r1(x0)}" x2="${r1(x0)}" y1="0" y2="${Hh}" stroke="#fff" stroke-opacity=".25"/>`}
+ g+=`<path d="${area}" fill="url(#t5g)" clip-path="url(#t5u)"/><path d="${area}" fill="url(#t5r)" clip-path="url(#t5d)"/>`;
+ g+=`<line x1="0" x2="${W}" y1="${r1(y0)}" y2="${r1(y0)}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="4 5"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
+ if(nd&&sun.time[0]===cur.time.slice(0,10)){const nf=+cur.time.slice(11,13)+ +cur.time.slice(14,16)/60,i0=Math.min(23,Math.floor(nf)),f=nf-i0,a=c[i0],b=c[i0+1],x=X(nf);
+  g+=`<line x1="${r1(x)}" x2="${r1(x)}" y1="34" y2="${base}" stroke="#fff" stroke-opacity=".7"/>`;
+  if(a!=null&&b!=null)g+=`<circle cx="${r1(x)}" cy="${r1(Y(a+(b-a)*f))}" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="2"/>`}
+ ev.forEach(e=>{const x=X(e.t),y=Y(e.v*100),an=x<30?"start":x>W-30?"end":"middle",yy=e.hi?Math.max(48,y-9):Math.min(Hh-4,y+21);
+  g+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#fff"/><text x="${r1(x)}" y="${r1(yy)}" text-anchor="${an}" font-size="19" font-weight="800" ${FT}>${hm(e.t%24)}</text>`});
+ el.innerHTML=`<div class="t5t">المد والجزر ل${nd} أيام</div><div class="t5d"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="منحنى المد والجزر ل${nd} أيام متتالية" style="direction:ltr">${g}</svg></div>`
+}
 function renderAll(){
   const{H,sun,cur,SC}=DATA,idx=dayIdx(D);
   // أيام
@@ -1195,7 +1179,7 @@ function renderAll(){
   $("sunrow").innerHTML=`<div><span class="bd" style="color:#ffd27a">${sunSym(1)}</span><p style="margin:0"><small>الشروق</small><b>${sun.sunrise[D].slice(11,16)}</b></p></div><div><span class="bd" style="color:#ffab85">${sunSym(0)}</span><p style="margin:0"><small>الغروب</small><b>${sun.sunset[D].slice(11,16)}</b></p></div>`;
   PRAY=[prayersOf(0),prayersOf(1)];updNext();
   const te=tideEvents(idx);
-  $("tiderow").hidden=!te.length;$("rub-tide").hidden=!te.length;
+  $("tiderow").hidden=!te.length;$("rub-tide").hidden=!te.length;try{tide5()}catch(e){}
   $("tiderow").innerHTML=te.map(e=>`<div><span class="bd" style="color:${e.hi?"#8ff0d4":"#b8c8ff"}">${ic(e.hi?"tideup":"tidedown")}</span><p><small>${e.name}</small><b>${hm(e.t)}</b><small>${B(hgt(e.v))}</small></p></div>`).join("");
   const sh=D===0?DATA.n:idx[12];
   const when=D===0?"حاليا":"على 12:00";
@@ -1233,7 +1217,7 @@ function renderPanel(){
     h=`<h2>نشاط السمك خلال النهار</h2>`+curve(idx.map(i=>SC[i]),{min:0,max:100,ticks:[[85,"عالي"],[50,"متوسط"],[15,"ضعيف"]],now:nowH,bands:so.bands,label:"نشاط السمك"})+solHTML(so)+`<p class="note">الأوقات الرئيسية والثانوية للقمر تقريبية. النقطة الحمراء = دابا.</p><ul class="tips">${tips(s,mo)}</ul>`;
   }else if(TAB==="tide"){
     const t=idx.map(i=>H.tide[i]).concat(H.tide[idx[idx.length-1]+1]??null),te=tideEvents(idx),ev=te.map(e=>e.name+" "+hm(e.t)+" · "+hgt(e.v)),rg=te.length>1?Math.max(...te.map(e=>e.v))-Math.min(...te.map(e=>e.v)):null;
-    h=`<h2>المد والجزر</h2>`+tideChart(t,te)+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. ${wfHas(idx)?"الأوقات والارتفاعات من Windfinder (محطة تامجروشت، 23 كم من سيدي إفني) وممكن تختلف شوية فسيدي إفني. الارتفاع محسوب مقارنة بمستوى متوسط تقريبي، والأوقات هي الأهم.":"هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية."} ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
+    h=`<h2>المد والجزر</h2>`+tideChart(t,te)+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية. ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
   }else if(TAB==="wave"){
     h=`<h2>علو الموج</h2>`+curve(idx.map(i=>H.wave[i]),{min:0,now:nowH,label:"علو الموج",fmt:x=>r1(x)+" م"})+cells([["الموج",H.wave[s]==null?"–":fmt(H.wave[s],1)+" م","الساعة "+hm(+H.time[s].slice(11,13))],["الفترة",fmt(H.per[s])+" ث","كل ما طالت، الموج أقوى"],[`حرارة الماء ${today?"حاليا":"على 12:00"}`,fmt(H.sea[s],1)+"°",sname(H.sea[s])]]).replace('class="grid"','class="grid" style="margin-top:12px"')+`<p class="note">تحت 1 متر مزيان للصيد من الشاطئ. فوق 2.5 متر خطير على الصخور.</p><h2 style="margin-top:18px">حرارة الماء خلال النهار</h2>`+curve(idx.map(i=>H.sea[i]),{now:nowH,label:"حرارة الماء خلال النهار",fmt:x=>x.toFixed(1)+"°"})+seaTable(idx)+`<div class="leg" style="direction:ltr">${["<14","14–15","16–17","18–19","20–21","22–24","25+"].map((l,i)=>`<span style="background:${(SC_[i]||[0,"#e8382f"])[1]};color:#06203f">${l}</span>`).join("")}</div><p class="note">حرارة سطح البحر من نموذج بحري، ممكن تختلف شوية قرب الشاطئ والصخور. الماء الدافي كيخلي بعض الأنواع تقرب، والبارد كيبعدها.</p>`;
   }else if(TAB==="wind"){
