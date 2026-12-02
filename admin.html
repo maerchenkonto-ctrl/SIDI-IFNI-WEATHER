@@ -17,11 +17,11 @@ button{background:var(--ac);color:#1a1a1a;font-weight:700;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid #ffffff14}
 #err{color:#ff8a8a}.sm{color:var(--mu);font-size:12px}
 </style></head><body>
-<h1>📊 لوحة الإدارة</h1>
+<h1>📊 لوحة الإدارة <small style="color:#9fb0c8;font-size:12px">v3</small></h1>
 <div id="login" class="card"><h2>تسجيل الدخول</h2>
 <input id="em" type="email" placeholder="Email" autocomplete="username">
 <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
-<button id="go">دخول</button><div id="err"></div></div>
+<button id="go">دخول</button><div id="err">⚠ السكريبت ما بداش بعد (إلا بقات هاد الرسالة، المتصفح كيتسنى تحميل شي ملف)</div></div>
 <div id="dash" hidden>
  <div class="grid" id="kpi"></div><br>
  <div class="card"><h2>الدول</h2><div id="countries"></div></div>
@@ -29,38 +29,70 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
  <div class="card"><h2>آخر الزوار</h2><div style="overflow-x:auto"><table id="last"></table></div></div>
  <button id="out" style="background:#33425e;color:#fff">خروج</button>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-firebase.initializeApp(FB_CONFIG);
-const auth=firebase.auth(),db=firebase.firestore();
-$("go").onclick=()=>{$("err").textContent="";auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(e=>$("err").textContent="خطأ فالدخول")};
-$("out").onclick=()=>auth.signOut();
-auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("dash").hidden=!u;if(u)load()});
-const ms=t=>t&&t.toMillis?t.toMillis():0;
-function top(el,map,n){
-  el.textContent="";const a=Object.entries(map).sort((x,y)=>y[1]-x[1]).slice(0,n),m=a.length?a[0][1]:1;
-  if(!a.length){el.textContent="—";return}
-  a.forEach(([k,v])=>{const r=document.createElement("div");r.className="row";
-    const s=document.createElement("span");s.textContent=k||"غير معروف";
-    const b=document.createElement("b");b.textContent=v;r.append(s,b);
-    const bar=document.createElement("div");bar.className="bar";bar.style.width=(v/m*100)+"%";
-    const w=document.createElement("div");w.style.width="100%";w.append(r,bar);el.append(w)})}
-async function load(){
-  const snap=await db.collection("devices").orderBy("last","desc").limit(2000).get();
-  const D=snap.docs.map(d=>d.data()),now=Date.now(),day=864e5;
-  const c={all:D.length,inst:D.filter(x=>x.installed).length,d1:D.filter(x=>now-ms(x.last)<day).length,
-    d7:D.filter(x=>now-ms(x.last)<7*day).length,visits:D.reduce((s,x)=>s+(x.visits||0),0)};
-  const K=[["الأجهزة (زوار)",c.all],["مثبّتين",c.inst],["نشطين اليوم",c.d1],["نشطين 7 أيام",c.d7],["مجموع الزيارات",c.visits]];
-  $("kpi").textContent="";K.forEach(([l,v])=>{const d=document.createElement("div");d.className="k";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.append(b,s);$("kpi").append(d)});
-  const co={},ci={};D.forEach(x=>{co[x.country||""]=(co[x.country||""]||0)+1;const k=(x.city||"")+(x.country?" – "+x.country:"");ci[k]=(ci[k]||0)+1});
-  top($("countries"),co,15);top($("cities"),ci,20);
-  const t=$("last");t.textContent="";
-  const h=t.insertRow();["آخر زيارة","المدينة","الدولة","الجهاز","مثبّت"].forEach(x=>{const th=document.createElement("th");th.textContent=x;h.append(th)});
-  D.slice(0,30).forEach(x=>{const r=t.insertRow();
-    [ms(x.last)?new Date(ms(x.last)).toLocaleString("ar-MA"):"",x.city||"",x.country||"",x.ua||"",x.installed?"✅":""].forEach(v=>r.insertCell().textContent=v)});
+window.FB_CONFIG={apiKey:"AIzaSyD_iWInAEaeUuQkp6ntGHhaBkwAIkMwtFA",authDomain:"sidi-ifni-outdoor.firebaseapp.com",projectId:"sidi-ifni-outdoor",appId:"1:337967028634:web:8c208ba1638a4f1a1c0223"};
+(function(){
+var $=function(id){return document.getElementById(id)};
+function say(m){$("err").textContent=m}
+say("الصفحة واجدة ✓ (v3) – كنحمّل Firebase...");
+window.addEventListener("error",function(e){say("خطأ فالسكريبت: "+e.message)});
+try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}catch(e){}
+
+/* تحميل غير متزامن مع مهلة وبديل (CDN ثاني) باش الصفحة ما تبقاش واقفة */
+function load(files,done){
+  var V="10.12.2",bases=["https://www.gstatic.com/firebasejs/"+V+"/","https://cdn.jsdelivr.net/npm/firebase@"+V+"/"];
+  function one(f,bi,next){
+    if(bi>=bases.length){say("ما قدرتش نحمّل "+f+" – شوف الإنترنت/VPN/حاجب الإعلانات");return}
+    var s=document.createElement("script"),ok=false;
+    var t=setTimeout(function(){if(!ok){s.onload=s.onerror=null;one(f,bi+1,next)}},9000);
+    s.onload=function(){ok=true;clearTimeout(t);next()};
+    s.onerror=function(){clearTimeout(t);one(f,bi+1,next)};
+    s.src=bases[bi]+f;document.head.appendChild(s);
+  }
+  var i=0;(function step(){if(i>=files.length)return done();one(files[i++],0,step)})();
 }
+
+var auth=null,db=null;
+load(["firebase-app-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js"],function(){
+  try{
+    firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();
+    say("Firebase واجد ✓ – دخل الإيميل والباسورد");
+    auth.onAuthStateChanged(function(u){
+      $("login").hidden=!!u;$("dash").hidden=!u;
+      if(u)show().catch(function(e){$("login").hidden=false;$("dash").hidden=true;say("الدخول نجح ولكن القراءة مرفوضة: "+e.code+" (تأكد من الإيميل فـ Rules)")});
+    });
+  }catch(e){say("خطأ فالإعداد: "+e.message)}
+});
+
+$("go").onclick=function(){
+  if(!auth){say("Firebase مازال كيتحمّل... عاود بعد شوية");return}
+  say("...كنتحقق");
+  auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(function(){say("")}).catch(function(e){say("خطأ فالدخول: "+e.code)});
+};
+$("out").onclick=function(){if(auth)auth.signOut()};
+
+var ms=function(t){return t&&t.toMillis?t.toMillis():0};
+function top(el,map,n){
+  el.textContent="";var a=Object.entries(map).sort(function(x,y){return y[1]-x[1]}).slice(0,n),m=a.length?a[0][1]:1;
+  if(!a.length){el.textContent="—";return}
+  a.forEach(function(p){var k=p[0],v=p[1];var r=document.createElement("div");r.className="row";
+    var s=document.createElement("span");s.textContent=k||"غير معروف";
+    var b=document.createElement("b");b.textContent=v;r.append(s,b);
+    var bar=document.createElement("div");bar.className="bar";bar.style.width=(v/m*100)+"%";
+    var w=document.createElement("div");w.style.width="100%";w.append(r,bar);el.append(w)})}
+async function show(){
+  var snap=await db.collection("devices").orderBy("last","desc").limit(2000).get();
+  var D=snap.docs.map(function(d){return d.data()}),now=Date.now(),day=864e5;
+  var c={all:D.length,inst:D.filter(function(x){return x.installed}).length,d1:D.filter(function(x){return now-ms(x.last)<day}).length,
+    d7:D.filter(function(x){return now-ms(x.last)<7*day}).length,visits:D.reduce(function(s,x){return s+(x.visits||0)},0)};
+  var K=[["الأجهزة (زوار)",c.all],["مثبّتين",c.inst],["نشطين اليوم",c.d1],["نشطين 7 أيام",c.d7],["مجموع الزيارات",c.visits]];
+  $("kpi").textContent="";K.forEach(function(p){var d=document.createElement("div");d.className="k";var b=document.createElement("b");b.textContent=p[1];var s=document.createElement("span");s.textContent=p[0];d.append(b,s);$("kpi").append(d)});
+  var co={},ci={};D.forEach(function(x){co[x.country||""]=(co[x.country||""]||0)+1;var k=(x.city||"")+(x.country?" – "+x.country:"");ci[k]=(ci[k]||0)+1});
+  top($("countries"),co,15);top($("cities"),ci,20);
+  var t=$("last");t.textContent="";
+  var h=t.insertRow();["آخر زيارة","المدينة","الدولة","الجهاز","مثبّت"].forEach(function(x){var th=document.createElement("th");th.textContent=x;h.append(th)});
+  D.slice(0,30).forEach(function(x){var r=t.insertRow();
+    [ms(x.last)?new Date(ms(x.last)).toLocaleString("ar-MA"):"",x.city||"",x.country||"",x.ua||"",x.installed?"✅":""].forEach(function(v){r.insertCell().textContent=v})});
+}
+})();
 </script></body></html>
