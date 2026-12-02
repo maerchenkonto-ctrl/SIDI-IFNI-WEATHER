@@ -728,6 +728,14 @@ body{padding-top:calc(var(--tickh) + env(safe-area-inset-top,0px))}
 #hwBg.on{opacity:1}
 .hw-card{--a:0deg;transform:translate(-50%,-50%) translate(calc(cos(var(--a))*33cqw),calc(sin(var(--a))*33cqw))}
 .hw-card[data-a="-90"]{--a:-90deg}.hw-card[data-a="0"]{--a:0deg}.hw-card[data-a="90"]{--a:90deg}.hw-card[data-a="180"]{--a:180deg}
+
+/* ===== الأذان ===== */
+.adhrow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 8px;direction:rtl}
+#adhBtn{width:100%;font:inherit;font-weight:800;font-size:.92rem;color:#fff;background:rgba(var(--rgb),.16);border:1px solid rgba(var(--rgb),.5);border-radius:14px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#adhBtn:active{transform:scale(.98)}
+#adhBtn[data-m="1"]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8)}
+#adhBtn[data-p="1"]{background:var(--ac);border-color:var(--ac);color:#0b2347}
+.adhrow small{font-size:.7rem;opacity:.75}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" media="print" onload="this.media='all'"><noscript><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"></noscript>
@@ -790,7 +798,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 <div id="v-fc">
   <div class="backbar" id="backbar"><b id="bkTitle"></b></div>
   <button type="button" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span id="backLbl">الرجوع</span></button>
-  <details class="rub" id="praycard" data-k="pray" open><summary><span data-ic="moon"></span><b>الصلاة</b><em id="sm-pray"><span class="pn">كنحسبو أوقات الصلاة…</span></em></summary><video id="prayVid" class="rubvid" src="assets/v_954d9b430d.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="praylist" id="praylist"><div><small>الفجر</small><b>--:--</b></div><div><small>الظهر</small><b>--:--</b></div><div><small>العصر</small><b>--:--</b></div><div><small>المغرب</small><b>--:--</b></div><div><small>العشاء</small><b>--:--</b></div></div><div class="ayah" id="ayah" dir="rtl"><span class="bs">بسم الله الرحمن الرحيم</span><span class="ay">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾</span><span class="bs">صدق الله العظيم</span><small>[النساء: 103]</small></div><p class="src">أوقات الصلاة محسوبة (الفجر 19° والعشاء 17°) وهي تقريبية، شوف التقويم الرسمي.</p></details>
+  <details class="rub" id="praycard" data-k="pray" open><summary><span data-ic="moon"></span><b>الصلاة</b><em id="sm-pray"><span class="pn">كنحسبو أوقات الصلاة…</span></em></summary><video id="prayVid" class="rubvid" src="assets/v_954d9b430d.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="praylist" id="praylist"><div><small>الفجر</small><b>--:--</b></div><div><small>الظهر</small><b>--:--</b></div><div><small>العصر</small><b>--:--</b></div><div><small>المغرب</small><b>--:--</b></div><div><small>العشاء</small><b>--:--</b></div></div><div class="adhrow"><button type="button" id="adhBtn" aria-pressed="false">🔔 الأذان شغال · كتم</button><small>الأذان كيشتغل غير والتطبيق مفتوح</small></div><div class="ayah" id="ayah" dir="rtl"><span class="bs">بسم الله الرحمن الرحيم</span><span class="ay">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾</span><span class="bs">صدق الله العظيم</span><small>[النساء: 103]</small></div><p class="src">أوقات الصلاة محسوبة (الفجر 19° والعشاء 17°) وهي تقريبية، شوف التقويم الرسمي.</p></details>
   <div class="finder">
     <label for="spot">اختر المكان أو المصيد</label>
     <div class="frow spot-picker">
@@ -1568,6 +1576,34 @@ tick();setInterval(()=>{if(document.hidden)return;tick();updNext()},1000);
 })();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>30*60000)load()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSpotMenu()});
+
+/* ===== الأذان: الفجر = Fajer.mp3 ، الباقي = Adan.mp3 + زر الكتم ===== */
+(function(){
+ const FILES={"الفجر":"assets/Fajer.mp3"},DEF="assets/Adan.mp3",MK="sayd-adhan-mute",LK="sayd-adhan-last";
+ const btn=document.getElementById("adhBtn");if(!btn)return;
+ let muted=false,au=null,unlocked=false,playing=false;
+ try{muted=localStorage.getItem(MK)==="1"}catch(e){}
+ const paint=()=>{btn.dataset.m=muted?"1":"0";btn.dataset.p=playing?"1":"0";btn.setAttribute("aria-pressed",String(muted));
+  btn.textContent=playing?"🔇 كتم الأذان (خدام دابا)":muted?"🔕 الأذان مكتوم · تفعيل":"🔔 الأذان شغال · كتم"};
+ const el=()=>{if(!au){au=new Audio();au.preload="auto";au.addEventListener("ended",()=>{playing=false;paint()})}return au};
+ const stop=()=>{if(au){try{au.pause();au.currentTime=0}catch(e){}}playing=false;paint()};
+ const EV=["pointerdown","touchstart","keydown"],off=()=>EV.forEach(e=>document.removeEventListener(e,unlock,true));
+ function unlock(){if(unlocked||playing)return;const a=el();
+  a.muted=true;a.src=DEF;const p=a.play();
+  if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;unlocked=true;off()}).catch(()=>{a.muted=false});
+  else{a.muted=false}}
+ EV.forEach(e=>document.addEventListener(e,unlock,{capture:true,passive:true}));
+ function play(name){if(muted)return;const a=el();a.muted=false;a.src=FILES[name]||DEF;a.currentTime=0;playing=true;paint();
+  const p=a.play();if(p&&p.catch)p.catch(()=>{playing=false;paint()})}
+ btn.addEventListener("click",()=>{muted=!muted;try{localStorage.setItem(MK,muted?"1":"0")}catch(e){}if(muted&&playing)stop();else paint();unlock()});
+ const dayKey=()=>{try{return new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Casablanca"})}catch(e){return new Date().toDateString()}};
+ function check(){if(muted||playing||!PRAY||!PRAY[0])return;let ns;
+  try{const a=CF.format(new Date()).split(":").map(Number);ns=a[0]*3600+a[1]*60+a[2]}catch(e){const t=new Date();ns=t.getHours()*3600+t.getMinutes()*60+t.getSeconds()}
+  for(const x of PRAY[0]){const t=x[1]*3600;if(ns>=t&&ns<t+60){const k=dayKey()+"|"+x[0];let last="";try{last=localStorage.getItem(LK)||""}catch(e){}
+   if(k!==last){try{localStorage.setItem(LK,k)}catch(e){}play(x[0])}break}}}
+ setInterval(check,1000);paint();
+ window.adhanTest=function(n){muted=false;play(n||"الفجر")};
+})();
 refreshSelect();load();
 </script>
 <script>(function(){function f(){var e=document.querySelector("#ayah .ay");if(!e)return;var p=e.parentElement,w=p.clientWidth-28;if(w<=0)return;var z=17;e.style.fontSize=z+"px";var n=0;while(e.scrollWidth>w&&z>9&&n++<40){z-=.5;e.style.fontSize=z+"px"}}
