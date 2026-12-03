@@ -33,6 +33,7 @@
      last:F.serverTimestamp(),visits:F.increment(extra&&extra.noVisit?0:1),
      country:g.country,city:g.city,standalone:!!standalone,
      ua:(/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iOS":"Desktop")};
+    if(!(extra&&extra.noVisit)){d.dv={};d.dv[new Date().toISOString().slice(0,10)]=F.increment(1)}
     if(isNew)d.first=F.serverTimestamp();
     if(standalone||(extra&&extra.installed))d.installed=true;
     return firebase.firestore().collection("devices").doc(id).set(d,{merge:true});
