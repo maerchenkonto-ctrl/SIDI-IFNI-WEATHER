@@ -1377,7 +1377,7 @@ function getPt(v){return new Promise((res,rej)=>{if(v!=="__me"){const c=SPOTS[v]
 const fmtDur=sec=>{const m=Math.round(sec/60);return m<60?m+" د":Math.floor(m/60)+" س "+pad(m%60)+" د"};
 let RTOK=0,RV=null,RG=null;
 function clearRoute(){if(RG&&map){RG.clearLayers();map.removeLayer(RG)}RG=null;if(RL&&map)map.removeLayer(RL);RM.forEach(m=>{try{map&&map.removeLayer(m)}catch(e){}});RL=null;RM=[]}
-$("rclear").onclick=()=>{RTOK++;if(map&&window.PG&&map.hasLayer(window.PG))map.removeLayer(window.PG);if(map&&window.PGS)for(const k in window.PGS)if(map.hasLayer(window.PGS[k].g))map.removeLayer(window.PGS[k].g);$("rfrom").value="";$("rto").value="";$("rres").textContent="";{const ri=$("roadinfo");if(ri)ri.hidden=true}routeSpots(false);clearRoute();if(map&&RV){map.setView(RV.c,RV.z,{animate:true});RV=null}};
+$("rclear").onclick=()=>{RTOK++;if(map&&window.PG&&map.hasLayer(window.PG))map.removeLayer(window.PG);if(map&&window.PGS)for(const k in window.PGS)if(map.hasLayer(window.PGS[k].g))map.removeLayer(window.PGS[k].g);$("rfrom").value="";$("rto").value="";$("rres").textContent="";{const ri=$("roadinfo");if(ri)ri.hidden=true}routeSpots(false);clearRoute();if(map&&RV){map.setView(RV.c,RV.z,{animate:true});RV=null}var up=function(){window.scrollTo(0,0)};up();setTimeout(up,80);setTimeout(up,300)};
 $("rswap").onclick=()=>{const f=$("rfrom"),t=$("rto");if(f.value==="__me")return;const a=f.value;f.value=t.value;t.value=a};
 
 /* ---------- قوائم منسدلة مخصصة: من / إلى ---------- */
