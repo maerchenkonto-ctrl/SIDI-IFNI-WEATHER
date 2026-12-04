@@ -873,7 +873,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
     <details class="rub" id="rub-fish" data-k="fish" open><summary><span class="rimg"><img src="assets/i_c5e5a48451.webp" alt="" width="80" height="80" decoding="async"></span><b>نشاط السمك</b><em id="sm-fish"></em></summary><video id="fishVid" class="rubvid" src="assets/v_079a2f4eb9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="fishrow"></div><div class="card herochart" id="herochart"></div><p class="src">المصدر: حساب داخلي من توقعات الريح والموج والضغط والغيوم (<bdi>Open-Meteo</bdi>) وأوقات الشروق والغروب. تقديري وليس قياساً. آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="sun" open><summary><span class="rimg"><img src="assets/i_07c5565766.webp" alt="" width="80" height="80" decoding="async"></span><b>الشمس</b><em id="sm-sun"></em></summary><video id="sunVid" class="rubvid" src="assets/v_45ea8d2ad9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="sunrow" id="sunrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (الشروق والغروب). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" id="rub-tide" data-k="tide" open><summary><span class="rimg"><img src="assets/i_a09e2e9a9c.webp" alt="" width="80" height="80" decoding="async"></span><b>المد والجزر</b><em id="sm-tide"></em></summary><video id="tideVid" class="rubvid" src="assets/v_7a63eee356.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="tiderow"></div><div id="tide5" class="tide5"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (نموذج تقريبي، ماشي جدول رسمي). آخر تحديث: <b>--:--</b></p></details>
-    <details class="rub" id="rub-wave" data-k="wave" open><summary><span class="rimg"><img src="assets/i_138c791689.webp" alt="" width="80" height="80" decoding="async"></span><b>حالة الموج</b><em id="sm-wave"></em></summary><video id="waveVid" class="rubvid" src="assets/v_4800b1a9d9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="waverow"></div><div id="wave5" class="tide5"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (علو الموج وفترته، توقع نموذج وليس قياس محلي). آخر تحديث: <b>--:--</b></p></details>
+    <details class="rub" id="rub-wave" data-k="wave" open><summary><span class="rimg"><img src="assets/i_138c791689.webp" alt="" width="80" height="80" decoding="async"></span><b>حالة الموج</b><em id="sm-wave"></em></summary><video id="waveVid" class="rubvid" src="assets/v_4800b1a9d9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="waverow"></div><div id="wave24" class="tide5"></div><div id="wave5" class="tide5"></div><div class="tiderow" id="percrow"></div><div id="per24" class="tide5"></div><div id="per5" class="tide5"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (علو الموج وفترته، توقع نموذج وليس قياس محلي). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="wind" open><summary><span class="rimg"><img src="assets/i_169ba069a8.webp" alt="" width="80" height="80" decoding="async"></span><b>الريح</b><em id="sm-wind"></em></summary><video id="windVid" class="rubvid" src="assets/v_b2e985ed84.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="windrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (الريح عند 10 م، توقع نموذج وليس محطة محلية). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="temp" open><summary><span class="rimg"><img src="assets/i_8a640c4a5c.webp" alt="" width="80" height="80" decoding="async"></span><b>الحرارة</b><em id="sm-temp"></em></summary><video id="tempVid" class="rubvid" src="assets/v_4ff40205a3.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="temprow"></div><div class="tiderow" id="searow"></div><p class="src">المصدر: حرارة الهواء من <bdi>Open-Meteo</bdi>، وحرارة الماء من <bdi>Open-Meteo</bdi> Marine. آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" id="rub-vis" data-k="vis" open><summary><span class="rimg"><img src="assets/i_9caf55198c.webp" alt="" width="80" height="80" decoding="async"></span><b>الرؤية والضباب</b><em id="sm-vis"></em></summary><video id="visVid" class="rubvid" src="assets/v_6d0694ef91.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="visrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (مدى الرؤية ورمز الطقس)، والضباب يُستنتج منهما. آخر تحديث: <b>--:--</b></p></details>
@@ -1252,9 +1252,9 @@ function wave5HTML(sf){
 
 /* ---------- منحنى وجدول الفترة ل7 أيام ---------- */
 const PER_C=["#3fd1a0","#9be06a","#f2d04b","#f59a42","#f0584a"],PER_T=[6,8,11,14];
-function perDays(){const{H,sun}=DATA,out=[];for(let d=0;d<Math.min(7,sun.time.length);d++){const idx=dayIdx(d);if(idx.length!==24){if(d===0)continue;break}const a=idx.map(i=>H.per[i]);const ok=a.filter(x=>x!=null);out.push({d,a,min:ok.length?Math.min(...ok):null,max:ok.length?Math.max(...ok):null,date:new Date(sun.time[d]+"T12:00")})}return out}
-function period7HTML(){
- if(!DATA)return"";const{H,sun,cur}=DATA,days=perDays();if(!days.length)return"";
+function perDays(n){const{H,sun}=DATA,out=[];for(let d=0;d<Math.min(n||7,sun.time.length);d++){const idx=dayIdx(d);if(idx.length!==24){if(d===0)continue;break}const a=idx.map(i=>H.per[i]);const ok=a.filter(x=>x!=null);out.push({d,a,min:ok.length?Math.min(...ok):null,max:ok.length?Math.max(...ok):null,date:new Date(sun.time[d]+"T12:00")})}return out}
+function period7HTML(n){
+ if(!DATA)return"";const{H,sun,cur}=DATA,days=perDays(n);if(!days.length)return"";
  const v=[],pk=[];days.forEach((o,k)=>{let bi=0,bv=-1;o.a.forEach((x,j)=>{v.push(x);if(x!=null&&x>bv){bv=x;bi=j}});if(bv>=0)pk.push({t:k*24+bi,v:bv})});
  const nd=days.length,last=H.per[dayIdx(days[nd-1].d)[23]+1];v.push(last??null);
  const ok=v.filter(x=>x!=null);if(!ok.length)return"";
@@ -1274,7 +1274,8 @@ function period7HTML(){
   if(a!=null&&b!=null)g+=`<circle cx="${r1(x)}" cy="${r1(Y(a+(b-a)*f))}" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="2"/>`}
  pk.forEach(e=>{const x=X(e.t),y=Y(e.v),an=x<34?"start":x>W-34?"end":"middle";
   g+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#fff"/><text x="${r1(x)}" y="${r1(Math.max(60,y-9))}" text-anchor="${an}" font-size="19" font-weight="800" ${FT}>${fmt(e.v)} s</text>`});
- return`<div class="tide5"><div class="t5d"><svg viewBox="0 0 720 ${Hh}" role="img" aria-label="منحنى الفترة ل${nd} أيام" style="direction:ltr">${g}</svg></div></div><p class="note" style="margin:6px 2px 0">الرقم فوق كل يوم = أطول فترة فالنهار. النقطة الحمراء = دابا.</p>`
+ if(n)return`<div class="t5t">الفترة ل${nd} أيام</div><div class="t5d"><svg viewBox="0 0 720 ${Hh}" role="img" aria-label="منحنى الفترة ل${nd} أيام" style="direction:ltr">${g}</svg></div>`;
+  return`<div class="tide5"><div class="t5d"><svg viewBox="0 0 720 ${Hh}" role="img" aria-label="منحنى الفترة ل${nd} أيام" style="direction:ltr">${g}</svg></div></div><p class="note" style="margin:6px 2px 0">الرقم فوق كل يوم = أطول فترة فالنهار. النقطة الحمراء = دابا.</p>`
 }
 function period7Table(){
  const days=perDays();if(!days.length)return"";const cc=x=>x==null?"rgba(255,255,255,.14)":col(x,PER_T);
@@ -1282,7 +1283,33 @@ function period7Table(){
  days.forEach(o=>{h+=`<tr><td class="l">${o.d===0?"اليوم":o.date.toLocaleDateString("ar-MA",{weekday:"long"})} ${o.date.getDate()}</td><td style="background:${cc(o.min)};color:#06203f">${fmt(o.min)} s</td><td style="background:${cc(o.max)};color:#06203f">${fmt(o.max)} s</td></tr>`});
  return h+"</table></div>"
 }
-function wave5(){const el=$("wave5");if(el)el.innerHTML=wave5HTML("a")}
+/* ---------- مبيان 24 ساعة (الموج / الفترة) ---------- */
+function day24HTML(arr,o){
+  if(!DATA)return"";const{H,cur}=DATA,idx=dayIdx(D);if(idx.length!==24)return"";
+  const v=idx.map(i=>arr[i]);if(!v.some(x=>x!=null))return"";
+  v.push(arr[idx[23]+1]??null);
+  const ok=v.filter(x=>x!=null),mx=Math.max(o.min,Math.max(...ok)*1.3),W=720,Hh=190,pt=34,pb=24,gh=Hh-pt-pb,X=i=>i/24*W,Y=x=>pt+gh-x/mx*gh,y0=Y(0);
+  const P=v.map((x,i)=>x==null?null:[X(i),Y(x)]).filter(Boolean);if(P.length<2)return"";
+  const d=smooth(P),area=`${d} L${r1(P[P.length-1][0])} ${r1(y0)} L${r1(P[0][0])} ${r1(y0)}Z`;
+  const C=["#3fd1a0","#9be06a","#f2d04b","#f59a42","#f0584a"],B=[0].concat(o.th,[1e9]);let st="";
+  for(let k=4;k>=0;k--){if(B[k]>=mx)continue;const top=Math.min(B[k+1],mx);st+=`<stop offset="${r1((mx-top)/mx)}" stop-color="${C[k]}"/><stop offset="${r1((mx-B[k])/mx)}" stop-color="${C[k]}"/>`}
+  let g=`<defs><linearGradient id="${o.id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${r1(Y(mx))}" y2="${r1(y0)}">${st}</linearGradient></defs>`;
+  [0,6,12,18].forEach(h=>{g+=`<line x1="${r1(X(h))}" x2="${r1(X(h))}" y1="${pt}" y2="${r1(y0)}" stroke="#fff" stroke-opacity=".18"/><text x="${r1(X(h))}" y="${Hh-6}" text-anchor="${h?"middle":"start"}" font-size="15" fill-opacity=".85" ${FT}>${String(h).padStart(2,"0")}</text>`});
+  g+=`<path d="${area}" fill="url(#${o.id})" fill-opacity=".8"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
+  let bi=0,bv=-1;v.slice(0,24).forEach((x,j)=>{if(x!=null&&x>bv){bv=x;bi=j}});
+  if(bv>=0){const x=X(bi),y=Y(bv),an=x<34?"start":x>W-34?"end":"middle";g+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#fff"/><text x="${r1(x)}" y="${r1(Math.max(26,y-9))}" text-anchor="${an}" font-size="18" font-weight="800" ${FT}>${fmt(bv,o.dec)} ${o.u}</text>`}
+  if(D===0){const nf=+cur.time.slice(11,13)+ +cur.time.slice(14,16)/60,i0=Math.min(23,Math.floor(nf)),f=nf-i0,a=v[i0],b=v[i0+1],x=X(nf);
+   g+=`<line x1="${r1(x)}" x2="${r1(x)}" y1="${pt}" y2="${r1(y0)}" stroke="#fff" stroke-opacity=".7"/>`;
+   if(a!=null&&b!=null)g+=`<circle cx="${r1(x)}" cy="${r1(Y(a+(b-a)*f))}" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="2"/>`}
+  return`<div class="t5t">${o.t}</div><div class="t5d"><svg viewBox="0 0 720 ${Hh}" role="img" aria-label="${o.t}" style="direction:ltr">${g}</svg></div>`
+}
+function wave5(){
+  const put=(id,f)=>{const el=$(id);if(el){try{el.innerHTML=f()}catch(e){el.innerHTML=""}}};
+  put("wave24",()=>day24HTML(DATA.H.wave,{id:"w24g",min:1.2,th:[1,1.6,2.2,3],u:"m",dec:1,t:"تطور علو الموج ف 24 ساعة"}));
+  put("wave5",()=>wave5HTML("a"));
+  put("per24",()=>day24HTML(DATA.H.per,{id:"p24g",min:12,th:[6,8,11,14],u:"s",dec:0,t:"تطور الفترة ف 24 ساعة"}));
+  put("per5",()=>period7HTML(5));
+}
 function renderAll(){
   const{H,sun,cur,SC}=DATA,idx=dayIdx(D);
   // أيام
@@ -1333,7 +1360,8 @@ function renderAll(){
   const PC=[6,8,11,14],PL=["< 6 s","6 – 8 s","8 – 11 s","11 – 14 s","> 14 s"],PK=["#3fd1a0","#9be06a","#f2d04b","#f59a42","#f0584a"];
   const ppl=idx.map(i=>H.per[i]).filter(x=>x!=null),prng=ppl.length?B(Math.min(...ppl).toFixed(0)+" – "+Math.max(...ppl).toFixed(0)+" s"):"–";
   const pCard=pN==null?"":`<div class="perc">${D===0?`<span class="bf" style="background:${col(pN,PC)};color:#06203f;font-size:.9rem">${B(fmt(pN)+" s")}</span>`:""}<p><b>الفترة / الكورنتي ${D===0?"حاليا":"تتراوح بين "+prng} <button type="button" class="pinfo" aria-label="تعريف الفترة" >i</button></b></p></div>`;
-  $("waverow").innerHTML=wN==null?"":`<div><span class="bf" style="background:${col(wN,WC)};color:#06203f;font-size:.9rem">${B(fmt(wN,1)+" m")}</span><p><small>علو الموج ${when}</small></p></div><div><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><p><small>علو الموج اليوم</small><b style="direction:ltr;text-align:start">${wl.length?Math.min(...wl).toFixed(1)+" – "+Math.max(...wl).toFixed(1)+" m":"–"}</b></p></div>${pCard}`;
+  $("waverow").innerHTML=wN==null?"":`<div><span class="bf" style="background:${col(wN,WC)};color:#06203f;font-size:.9rem">${B(fmt(wN,1)+" m")}</span><p><small>علو الموج ${when}</small></p></div><div><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><p><small>علو الموج اليوم</small><b style="direction:ltr;text-align:start">${wl.length?Math.min(...wl).toFixed(1)+" – "+Math.max(...wl).toFixed(1)+" m":"–"}</b></p></div>`;
+  $("percrow").hidden=pN==null;$("percrow").innerHTML=pCard;
   $("sm-wave").innerHTML=wN==null?"":`${B(fmt(wN,1)+" م")} · ${wname(wN)}`}
   const nowK=D===0?+cur.time.slice(11,13):-1,S=(id,a,f)=>$(id).innerHTML=strip(a,f,nowK);
 
