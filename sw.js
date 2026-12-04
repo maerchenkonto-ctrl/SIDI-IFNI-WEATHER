@@ -1,10 +1,10 @@
-/* SIDI IFNI Outdoor – Service Worker v71
+/* SIDI IFNI Outdoor – Service Worker v72
    - الصفحة: من الكاش فورا والتحديث فالخلفية
    - assets/: كاش أولا (الأسماء ثابتة) + دعم Range للفيديو (iOS/Safari)
    - Leaflet والخطوط: stale-while-revalidate باش يخدمو حتى بلا إنترنت */
-const C="sidi-ifni-v71",X="sidi-ext-v1";
+const C="sidi-ifni-v72",X="sidi-ext-v1";
 const CORE=["./","manifest.json","icons/icon-192.png","icons/icon-512.png"];
-const HOME=["assets/i_pray_emblem.webp","assets/v_pray_emblem.mp4", "assets/i_a68b670720.webp", "assets/i_c485e594ac.webp", "assets/i_logo3.webp","assets/v_logo3.mp4", "assets/i_f8324fbb7f.webp", "assets/i_fbd3d45cc0.webp", "assets/i_7b0fff0782.webp", "assets/v_1e989e2777.mp4", "assets/v_61466eae5c.mp4", "assets/v_619f0eb20d.mp4", "assets/v_92b5777c96.mp4", "assets/Fajer.mp3", "assets/Adan.mp3", "assets/tides.json", "assets/i_5517c04322.webp", "assets/i_d4d2dc6552.webp", "assets/i_9078b21cef.webp", "assets/i_a05c336612.webp", "assets/i_9d25efc1c6.webp", "assets/i_eb8e2f96c8.webp", "assets/i_ef86b4ab36.webp", "assets/i_9ac47c3371.webp"];
+const HOME=["assets/i_pray_emblem.webp","assets/v_pray_emblem.mp4", "assets/i_a68b670720.webp", "assets/i_c485e594ac.webp", "assets/i_logo3.webp","assets/v_logo3.mp4", "assets/i_f8324fbb7f.webp", "assets/i_fbd3d45cc0.webp", "assets/i_7b0fff0782.webp", "assets/v_1e989e2777.mp4", "assets/v_61466eae5c.mp4", "assets/v_619f0eb20d.mp4", "assets/v_92b5777c96.mp4", "assets/Fajer.mp3", "assets/Adan.mp3", "assets/tides.json", "assets/i_a09e2e9a9c.webp", "assets/i_c5e5a48451.webp", "assets/i_e493e71f55.webp", "assets/i_07c5565766.webp", "assets/i_169ba069a8.webp", "assets/i_8a640c4a5c.webp", "assets/i_9caf55198c.webp", "assets/i_138c791689.webp"];
 const EXT=/^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const sig=r=>r.headers.get("etag")||r.headers.get("last-modified")||r.headers.get("content-length")||"";
 const busy=new Set();
