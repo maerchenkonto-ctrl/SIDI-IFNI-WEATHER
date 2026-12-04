@@ -467,10 +467,11 @@ th.l,td.l{z-index:3!important;overflow:hidden}
 .rub .ayah .bs{display:block;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;font-size:.8rem;line-height:1.6;font-weight:700;color:rgba(255,255,255,.9)}
 .rub .ayah .ay{white-space:nowrap!important;font-size:.85rem;line-height:1.9}
 .rub .ayah small{display:block;margin-top:2px;font-size:.78rem;color:#ffd27a}
-/* ===== ساعة ديجيتال فراس كل بطاقة ===== */
-.rub>summary{grid-template-columns:auto 1fr auto auto!important}
-.rub>summary::after{grid-column:4!important}
-.rub>summary .clk{grid-column:3;grid-row:1/3;align-self:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:800;font-size:.95rem;letter-spacing:.02em;line-height:1;color:#0b2a55;background:rgba(255,255,255,.82);border:1.5px solid rgba(11,42,85,.45);border-radius:999px;padding:7px 11px;text-shadow:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* ===== عناوين البطاقات واضحة ===== */
+.rub>summary b{font-size:1.3rem!important;white-space:nowrap;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.rub>summary em{font-size:.92rem!important;line-height:1.5;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.bdial{display:block;flex:none;width:76px;height:76px;border-radius:50%;background:rgba(7,32,74,.62);box-shadow:0 0 0 1.5px rgba(255,255,255,.5),0 3px 10px rgba(0,0,0,.35)}
+.bdial svg{width:100%;height:100%;display:block}
 /* ===== بطاقة حالة الموج ===== */
 #rubs .rub[data-k=wave]>.rubvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-1;pointer-events:none;opacity:.5}
 #v-fc[data-k=wave]{--rgb:60,170,255;--ac:#5cc2ff}
@@ -1072,15 +1073,17 @@ document.addEventListener("touchstart",()=>{go();const b=document.getElementById
 function sunSym(up,na){const rays=[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-15.5L-2.6-11.2H2.6Z" fill="#f5a31a" transform="rotate(${a})"/>`).join("");
   const ar=up?'<path d="M0 12V-12M-6-5L0-12L6-5" />':'<path d="M0-12V12M-6 5L0 12L6 5" />';
   return `<svg class="ssym${na?" na":""}" viewBox="0 0 ${na?44:64} 40" aria-hidden="true"><defs><radialGradient id="sg${up}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe47a"/><stop offset="1" stop-color="#f7a823"/></radialGradient></defs><g transform="translate(22 20)">${rays}<circle r="9.5" fill="url(#sg${up})" stroke="#e08a0b" stroke-width=".8"/><circle cx="-3" cy="-3.5" r="3" fill="#fff" opacity=".25"/></g>${na?"":`<g transform="translate(52 20)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ar}</g>`}</svg>`}
-function dial(sc){
-  setHero();
-  const n=90,on=Math.round(sc/100*n);
-  let s=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffa21f" stop-opacity=".4"/><stop offset="1" stop-color="#ffa21f" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gl)"/>`;
-  for(let k=0;k<n;k++){const a=k*(360/n)*Math.PI/180,m=k%5===0,r0=m?71:77,sn=Math.sin(a),cs=Math.cos(a);
+function dialInner(sc,n){
+  const on=Math.round(sc/100*n);
+  let s="";
+  for(let k=0;k<n;k++){const a=k*(360/n)*Math.PI/180,m=k%(n/18)===0,r0=m?71:77,sn=Math.sin(a),cs=Math.cos(a);
     s+=`<line x1="${r1(100+r0*sn)}" y1="${r1(100-r0*cs)}" x2="${r1(100+90*sn)}" y2="${r1(100-90*cs)}" stroke="${k<on?"#ffa21f":"#fff"}" stroke-opacity="${k<on?1:.3}" stroke-width="${m?2.8:1.8}" stroke-linecap="round" style="animation-delay:${k*9}ms"/>`}
   const st=sc>=80?"★★★":sc>=62?"★★":sc>=42?"★":"";
-  s+=`<text x="100" y="116" text-anchor="middle" font-size="58" font-weight="700" fill="#fff">${sc}</text><text x="100" y="142" text-anchor="middle" font-size="16" fill="#ffc15a" letter-spacing="3">${st}</text>`;
-  $("dial").innerHTML=s;
+  return s+`<text x="100" y="116" text-anchor="middle" font-size="58" font-weight="700" fill="#fff">${sc}</text><text x="100" y="142" text-anchor="middle" font-size="16" fill="#ffc15a" letter-spacing="3">${st}</text>`}
+function dial(sc){
+  setHero();
+  const gl=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffa21f" stop-opacity=".4"/><stop offset="1" stop-color="#ffa21f" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gl)"/>`;
+  $("dial").innerHTML=gl+dialInner(sc,90);
 }
 const FISH=(x,y,z,c)=>`<g transform="translate(${r1(x)} ${r1(y)}) scale(${z/24})"><g fill="${c}" transform="translate(1.3 3.9) scale(.01341)">${FISHP}</g></g>`;
 function zoneBg(o,W,pt,gh){const z=o.zone;if(!z)return"";const x0=r1(z.from/24*W),x1=r1(z.to/24*W),c=z.color||"#8be36a",b=pt+gh;
@@ -1238,7 +1241,7 @@ function renderAll(){
   $("where").innerHTML=`${esc(state.name)} · دابا ${B(cur.time.slice(11,16))}`;
   {const cf=col(100-day,[25,45,65,85]);
   $("sm-fish").innerHTML=`أحسن وقت ${B(hm(bi))} – ${B(hm(bi+2))}`;
-  $("fishrow").innerHTML=`<div><span class="bf" style="background:${cf};color:#06203f">${day}</span><p><small>نقطة النهار</small><b>${$("verdict").textContent}</b><small>من ${B(100)}</small></p></div><div><span class="bd" style="color:#8be36a">${ic("fish")}</span><p><small>أحسن وقت</small><b>${B(hm(bi))} – ${B(hm(bi+2))}</b><small>أعلى نشاط فالنهار</small></p></div>`;}
+  $("fishrow").innerHTML=`<div><span class="bdial"><svg viewBox="0 0 200 200" role="img" aria-label="نقطة نشاط السمك">${dialInner(day,90)}</svg></span><p><small>نقطة النهار</small><b>${$("verdict").textContent}</b><small>من ${B(100)}</small></p></div><div><span class="bd" style="color:#8be36a">${ic("fish")}</span><p><small>أحسن وقت</small><b>${B(hm(bi))} – ${B(hm(bi+2))}</b><small>أعلى نشاط فالنهار</small></p></div>`;}
   {const za=idx.map(i=>SC[i]),ns=day>=80?3:day>=62?2:day>=42?1:0;let zone=null;
   if(ns){const pk=Math.max(za[bi],za[Math.min(23,bi+1)]);let lo=bi,hi=Math.min(23,bi+1);while(lo>0&&za[lo-1]>=pk-8)lo--;while(hi<23&&za[hi+1]>=pk-8)hi++;zone={from:lo,to:Math.min(24,hi+1),fish:ns};
   $("best").textContent=`أحسن وقت: ${hm(zone.from)} – ${hm(zone.to)}`;
@@ -1598,10 +1601,7 @@ let t=0;const sched=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(pin)};
 window.addEventListener("resize",sched);sched();
 })();
 (function(){
-const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Casablanca",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
-const cl=[];document.querySelectorAll("#rubs .rub>summary").forEach(sm=>{const c=document.createElement("span");c.className="clk";c.setAttribute("aria-hidden","true");sm.appendChild(c);cl.push(c)});
-const tick=()=>{let t="";try{t=f.format(new Date())}catch(e){t=new Date().toTimeString().slice(0,8)}cl.forEach(c=>{c.textContent=t})};
-tick();setInterval(()=>{if(document.hidden)return;tick();updNext()},1000);
+setInterval(()=>{if(document.hidden)return;updNext()},1000);
 })();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>30*60000)load()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSpotMenu()});
