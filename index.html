@@ -1298,7 +1298,7 @@ function renderAll(){
   {const wN=H.wave[sh],pN=H.per[sh],wl=idx.map(i=>H.wave[i]).filter(x=>x!=null),WC=[1,1.6,2.2,3];
   $("waverow").hidden=wN==null;$("rub-wave").hidden=wN==null;try{wave5()}catch(e){}
   const PC=[6,8,11,14],PL=["< 6 s","6 – 8 s","8 – 11 s","11 – 14 s","> 14 s"],PK=["#3fd1a0","#9be06a","#f2d04b","#f59a42","#f0584a"];
-  const pCard=pN==null?"":`<div class="perc"><span class="bf" style="background:${col(pN,PC)};color:#06203f;font-size:.9rem">${B(fmt(pN)+" s")}</span><p><b>الفترة / الكورنتي <button type="button" class="pinfo" aria-label="تعريف الفترة" >i</button></b></p></div>`;
+  const pCard=pN==null?"":`<div class="perc"><span class="bf" style="background:${col(pN,PC)};color:#06203f;font-size:.9rem">${B(fmt(pN)+" s")}</span><p><b>الفترة / الكورنتي ${when} <button type="button" class="pinfo" aria-label="تعريف الفترة" >i</button></b></p></div>`;
   $("waverow").innerHTML=wN==null?"":`<div><span class="bf" style="background:${col(wN,WC)};color:#06203f;font-size:.9rem">${B(fmt(wN,1)+" m")}</span><p><small>علو الموج ${when}</small></p></div><div><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><p><small>علو الموج اليوم</small><b style="direction:ltr;text-align:start">${wl.length?Math.min(...wl).toFixed(1)+" – "+Math.max(...wl).toFixed(1)+" m":"–"}</b></p></div>${pCard}`;
   $("sm-wave").innerHTML=wN==null?"":`${B(fmt(wN,1)+" م")} · ${wname(wN)}`}
   const nowK=D===0?+cur.time.slice(11,13):-1,S=(id,a,f)=>$(id).innerHTML=strip(a,f,nowK);
