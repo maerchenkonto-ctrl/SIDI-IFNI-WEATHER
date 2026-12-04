@@ -472,6 +472,8 @@ th.l,td.l{z-index:3!important;overflow:hidden}
 .rub>summary em{font-size:.92rem!important;line-height:1.5;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .bdial{display:block;flex:none;width:76px;height:76px;border-radius:50%;background:rgba(7,32,74,.62);box-shadow:0 0 0 1.5px rgba(255,255,255,.5),0 3px 10px rgba(0,0,0,.35)}
 .bdial svg{width:100%;height:100%;display:block}
+.tiderow .bd.bdfisher,#fishrow .bd.bdfisher{display:block;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:none!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.5),0 3px 10px rgba(0,0,0,.35)}
+#fishrow .bdfisher img{width:100%;height:100%;object-fit:cover;display:block}
 /* ===== بطاقة حالة الموج ===== */
 #rubs .rub[data-k=wave]>.rubvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-1;pointer-events:none;opacity:.5}
 #v-fc[data-k=wave]{--rgb:60,170,255;--ac:#5cc2ff}
@@ -1241,7 +1243,7 @@ function renderAll(){
   $("where").innerHTML=`${esc(state.name)} · دابا ${B(cur.time.slice(11,16))}`;
   {const cf=col(100-day,[25,45,65,85]);
   $("sm-fish").innerHTML=`أحسن وقت ${B(hm(bi))} – ${B(hm(bi+2))}`;
-  $("fishrow").innerHTML=`<div><span class="bdial"><svg viewBox="0 0 200 200" role="img" aria-label="نقطة نشاط السمك">${dialInner(day,90)}</svg></span><p><small>نقطة النهار</small><b>${$("verdict").textContent}</b><small>من ${B(100)}</small></p></div><div><span class="bd" style="color:#8be36a">${ic("fish")}</span><p><small>أحسن وقت</small><b>${B(hm(bi))} – ${B(hm(bi+2))}</b><small>أعلى نشاط فالنهار</small></p></div>`;}
+  $("fishrow").innerHTML=`<div><span class="bdial"><svg viewBox="0 0 200 200" role="img" aria-label="نقطة نشاط السمك">${dialInner(day,90)}</svg></span><p><b>${$("verdict").textContent}</b></p></div><div><span class="bd bdfisher"><img src="assets/i_fisher.webp" alt="" width="76" height="76" decoding="async"></span><p><b>${B(hm(bi))} – ${B(hm(bi+2))}</b><small>أعلى نشاط فالنهار</small></p></div>`;}
   {const za=idx.map(i=>SC[i]),ns=day>=80?3:day>=62?2:day>=42?1:0;let zone=null;
   if(ns){const pk=Math.max(za[bi],za[Math.min(23,bi+1)]);let lo=bi,hi=Math.min(23,bi+1);while(lo>0&&za[lo-1]>=pk-8)lo--;while(hi<23&&za[hi+1]>=pk-8)hi++;zone={from:lo,to:Math.min(24,hi+1),fish:ns};
   $("best").textContent=`أحسن وقت: ${hm(zone.from)} – ${hm(zone.to)}`;
