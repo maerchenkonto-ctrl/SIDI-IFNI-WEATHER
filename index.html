@@ -480,6 +480,17 @@ th.l,td.l{z-index:3!important;overflow:hidden}
 #fishrow b,#fishrow small{text-align:center;white-space:nowrap}
 #fishrow b{font-size:1.15rem;font-weight:700}
 /* ===== بطاقة حالة الموج ===== */
+#rubs .rub[data-k=wave] .tiderow .perc{grid-column:1/-1;justify-content:center;flex-direction:column;text-align:center;padding:14px 12px}
+#rubs .rub[data-k=wave] .tiderow .perc .bf{width:84px;height:84px;font-size:1.5rem!important;font-weight:800}
+#rubs .rub[data-k=wave] .tiderow .perc p{flex:none;text-align:center}
+#rubs .rub[data-k=wave] .tiderow .perc b{text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;unicode-bidi:normal;direction:rtl}
+.pinfo{width:26px;height:26px;border-radius:50%;border:2px solid #000;background:transparent;color:#000;font:700 .9rem/1 serif;font-style:italic;display:inline-grid;place-items:center;padding:0;cursor:pointer}
+#rubs .rub[data-k=wave] .tiderow .pdef{grid-column:1/-1;background:#0f1b33;color:#fff;border:1px solid #f2b73b;border-radius:16px;padding:14px;text-shadow:none;text-align:start;font-size:.82rem;line-height:1.7}
+#rubs .rub[data-k=wave] .tiderow .pdef[hidden]{display:none}
+#rubs .rub[data-k=wave] .tiderow .pdef p{margin:0 0 10px}
+#rubs .rub[data-k=wave] .tiderow .pdef strong{color:#f2b73b}
+.pleg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:.66rem;text-align:center}
+.pleg i{display:block;height:7px;border-radius:4px;margin-bottom:4px}
 #rubs .rub[data-k=wave]>.rubvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-1;pointer-events:none;opacity:.5}
 #v-fc[data-k=wave]{--rgb:60,170,255;--ac:#5cc2ff}
 #rubs .rub[data-k=wave]{--rgb:11,42,85;--ac:#0b2a55;--mut:rgba(0,0,0,.85);color:#000;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(110,200,255,.55),rgba(238,246,255,.78))!important;box-shadow:none!important}
@@ -1205,6 +1216,7 @@ function tide5HTML(sf){
 }
 function tide5(){const el=$("tide5");if(el)el.innerHTML=tide5HTML("a")}
 /* ---------- منحنى علو الموج ل5 أيام متتالية ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pinfo");if(!b)return;e.preventDefault();window._pinfoOpen=!window._pinfoOpen;const r=b.closest(".tiderow"),d=r&&r.querySelector(".pdef");if(d)d.hidden=!window._pinfoOpen;b.setAttribute("aria-expanded",!!window._pinfoOpen)});
 function wave5HTML(sf){
  if(!DATA)return"";const{H,sun,cur}=DATA,N=Math.min(5,sun.time.length),v=[],pk=[];
  for(let d=0;d<N;d++){const idx=dayIdx(d);if(idx.length!==24){if(d===0)continue;break}
@@ -1280,7 +1292,9 @@ function renderAll(){
   $("sm-vis").innerHTML=fh.length?"ضباب "+rangeTxt(fh):mh_.length?"احتمال ضباب":"ما كاين ضباب";
   {const wN=H.wave[sh],pN=H.per[sh],wl=idx.map(i=>H.wave[i]).filter(x=>x!=null),WC=[1,1.6,2.2,3];
   $("waverow").hidden=wN==null;$("rub-wave").hidden=wN==null;try{wave5()}catch(e){}
-  $("waverow").innerHTML=wN==null?"":`<div><span class="bf" style="background:${col(wN,WC)};color:#06203f;font-size:.9rem">${fmt(wN,1)}</span><p><small>علو الموج ${when} ${B("m")}</small><b>${wname(wN)}</b><small>${pN==null?"":"الفترة "+B(fmt(pN)+" ث")}</small></p></div><div><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><p><small>الموج اليوم</small><b style="direction:ltr;text-align:start">${wl.length?Math.min(...wl).toFixed(1)+" – "+Math.max(...wl).toFixed(1)+" m":"–"}</b><small>أدنى – أعلى</small></p></div>`;
+  const PC=[6,8,11,14],PL=["< 6 s","6 – 8 s","8 – 11 s","11 – 14 s","> 14 s"],PK=["#3fd1a0","#9be06a","#f2d04b","#f59a42","#f0584a"];
+  const pCard=pN==null?"":`<div class="perc"><span class="bf" style="background:${col(pN,PC)};color:#06203f;font-size:.9rem">${B(fmt(pN)+" s")}</span><p><b>الفترة <button type="button" class="pinfo" aria-label="تعريف الفترة" aria-expanded="${!!window._pinfoOpen}">i</button></b></p></div><aside class="pdef" ${window._pinfoOpen?"":"hidden"}><p><strong>الفترة:</strong> هي الوقت بالثواني اللي كيدوز بين موجة وموجة. كل ما كبرات الفترة (10 ثواني وأكثر) الموج كيكون أقوى وكيضرب بزاف على الصخور. وكل ما صغرات (أقل من 6 ثواني) الموج كيكون قصير ومتقارب.</p><div class="pleg" style="direction:ltr">${PK.map((c,i)=>`<span><i style="background:${c}"></i>${PL[i]}</span>`).join("")}</div></aside>`;
+  $("waverow").innerHTML=wN==null?"":`<div><span class="bf" style="background:${col(wN,WC)};color:#06203f;font-size:.9rem">${B(fmt(wN,1)+" m")}</span><p><small>علو الموج ${when}</small><b>${wname(wN)}</b></p></div><div><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><p><small>علو الموج اليوم</small><b style="direction:ltr;text-align:start">${wl.length?Math.min(...wl).toFixed(1)+" – "+Math.max(...wl).toFixed(1)+" m":"–"}</b></p></div>${pCard}`;
   $("sm-wave").innerHTML=wN==null?"":`${B(fmt(wN,1)+" م")} · ${wname(wN)}`}
   const nowK=D===0?+cur.time.slice(11,13):-1,S=(id,a,f)=>$(id).innerHTML=strip(a,f,nowK);
 
