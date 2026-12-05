@@ -1791,7 +1791,7 @@ function go(g){try{closeSpotMenu()}catch(e){}try{if(inDetail)closeDetail()}catch
  else if(g==="fc"){setView("fc");var fz=function(){var f=document.querySelector("#v-fc .finder");if(f)f.scrollIntoView({block:"start"})};fz();setTimeout(fz,80);setTimeout(fz,400)}
  else{setView(g);window.scrollTo(0,0)}}
 function hide(){H.hidden=true;document.body.style.overflow="";sound(0)}
-window.showHome=function(){H.hidden=false;document.body.style.overflow="hidden";window.scrollTo(0,0);size();render()};
+window.showHome=function(){try{if(typeof closeSpotMenu==="function")closeSpotMenu()}catch(e){}H.hidden=false;document.body.style.overflow="hidden";window.scrollTo(0,0);size();render()};
 function open(c){c.classList.add("press");setTimeout(function(){c.classList.remove("press");hide();go(c.dataset.go)},170)}
 cross.addEventListener("pointerdown",function(e){if(e.button>0)return;initAudio();cancel();var r=cross.getBoundingClientRect();
  drag={id:e.pointerId,cx:r.left+r.width/2,cy:r.top+r.height/2,x0:e.clientX,y0:e.clientY,moved:0,t:performance.now(),card:e.target.closest(".hw-card"),wt:!e.target.closest(".hw-card")&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<wheel.offsetWidth*.48};drag.a=ang(e);vel=0;try{cross.setPointerCapture(e.pointerId)}catch(_){}});
