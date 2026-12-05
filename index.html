@@ -922,8 +922,8 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
     <h2>الحوايج لي خاص تكون معاك</h2>
     <div class="kitmsg" id="kitMsg" role="status" aria-live="polite"></div>
     <div class="check" id="check"></div>
-    <div class="btns"><a id="shopBtn" role="button" aria-disabled="true" tabindex="-1">الشوب</a><a role="button" aria-disabled="true" tabindex="-1">واتساب</a></div>
-    <p class="note">المعطيات من Open-Meteo. كتعطي فكرة، ماشي ضمان. شوف البحر بعينيك قبل ما تنزل للصخور، وما تصيدش بوحدك فالبحر الخشين.</p>
+    
+    
   </div>
 </div>
 </main>
@@ -1461,6 +1461,8 @@ function tips(s,mo){
 
 /* ---------- تحكم ---------- */
 $("shop").href=SHOP_URL;
+(function(){const b=$("shopBtn");if(b&&SHOP_URL&&SHOP_URL!=="#"){b.href=SHOP_URL;b.target="_blank";b.rel="noopener";b.removeAttribute("aria-disabled");b.removeAttribute("tabindex")}
+const w=$("waBtn");if(w)w.href="https://wa.me/212700313451?text="+encodeURIComponent("سلام، بغيت نسول على معدات الصيد")})();
 $("dates").onclick=e=>{const b=e.target.closest("button");if(!b)return;HOFF=Math.max(-2,Math.min(2,HOFF+ +b.dataset.o));try{localStorage.setItem("sayd-hoff",HOFF)}catch(err){}renderAll()};
 $("days").onclick=e=>{const b=e.target.closest("button");if(b){D=+b.dataset.d;renderAll()}};
 const K2T={fish:"fish",sun:"fish",tide:"tide",wave:"wave",wind:"wind",temp:"wx",vis:"vis"},T2K={period:"wave",fish:"fish",tide:"tide",wave:"wave",wind:"wind",vis:"vis",wx:"temp",moon:"fish"},TTL={period:"الفترة / الكورنتي",fish:"نشاط السمك",tide:"المد والجزر",wave:"علو الموج",wind:"الريح والهبات",vis:"الرؤية والضباب",wx:"الحرارة والطقس",moon:"القمر والسولونار"};
