@@ -1474,6 +1474,7 @@ window.addEventListener("popstate",closeDetail);
 $("rubs").addEventListener("click",e=>{const d=e.target.closest(".rub");if(!d)return;e.preventDefault();if(e.target.closest(".pinfo")){openDetail("period");return}if(d.dataset.k==="sun")return;openDetail(K2T[d.dataset.k])});
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(inDetail){TAB=b.dataset.t;syncDetail();renderAll()}else openDetail(b.dataset.t)};
 function setView(v){
+  try{closeSpotMenu()}catch(e){}
   const wasMap=!$("v-map").hidden;
   ["fc","map","kit","pray"].forEach(k=>$("v-"+k).hidden=k!==v);
   document.querySelectorAll("#nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v===v)||0);
@@ -1785,7 +1786,7 @@ function snap(){var from=phi,to=Math.round(phi/90)*90,t0=performance.now(),dur=3
 function inertia(){cancel();var last=performance.now();
  (function step(now){var dt=Math.min(40,now-last);last=now;if(Math.abs(vel)>.012){phi+=vel*dt;vel*=Math.exp(-dt/320);render();sound(Math.abs(vel));raf=requestAnimationFrame(step)}else snap()})(last)}
 function ang(e){return Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)/RAD}
-function go(g){try{if(inDetail)closeDetail()}catch(e){}
+function go(g){try{closeSpotMenu()}catch(e){}try{if(inDetail)closeDetail()}catch(e){}
  if(g==="pray"){setView("pray");var pc=document.getElementById("praycard");if(pc)pc.open=true;var tp=function(){window.scrollTo(0,0)};tp();setTimeout(tp,80);setTimeout(tp,400)}
  else if(g==="fc"){setView("fc");var fz=function(){var f=document.querySelector("#v-fc .finder");if(f)f.scrollIntoView({block:"start"})};fz();setTimeout(fz,80);setTimeout(fz,400)}
  else{setView(g);window.scrollTo(0,0)}}
