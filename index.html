@@ -1667,11 +1667,11 @@ function loadPlaces(){
     const T=j.types||{},G={};
     j.places.forEach(p=>{
       const ty=T[p.t];if(!ty||typeof p.lat!=="number"||typeof p.lng!=="number")return;
-      const g=G[p.t]||(G[p.t]=L.layerGroup().addTo(map));
+      const g=G[p.t]||(G[p.t]=L.layerGroup(),ty.on!==false&&G[p.t].addTo(map),G[p.t]);
       const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"plc",html:ty.ic,iconSize:[28,28],iconAnchor:[14,14]}),title:p.n});
       const box=document.createElement("div");box.dir="rtl";
       const h=document.createElement("b");h.textContent=p.n;box.appendChild(h);
-      if(ty.one&&ty.one!==p.n){const d=document.createElement("div");d.textContent=ty.one;box.appendChild(d)}
+      {const lb=p.one||ty.one;if(lb&&lb!==p.n){const d=document.createElement("div");d.textContent=lb;box.appendChild(d)}}
       if(p.note){const d=document.createElement("div");d.textContent=p.note;box.appendChild(d)}
       const a=document.createElement("a");a.href="https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng;
       a.target="_blank";a.rel="noopener";a.textContent="الموقع ف Google Maps";a.style.display="block";a.style.marginTop="6px";
