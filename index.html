@@ -1671,7 +1671,7 @@ function loadPlaces(){
       const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"plc",html:ty.ic,iconSize:[28,28],iconAnchor:[14,14]}),title:p.n});
       const box=document.createElement("div");box.dir="rtl";
       const h=document.createElement("b");h.textContent=p.n;box.appendChild(h);
-      {const lb=p.one||ty.one;if(lb&&lb!==p.n){const d=document.createElement("div");d.textContent=lb;box.appendChild(d)}}
+      {const lb=p.one!==undefined?p.one:ty.one;if(lb&&lb!==p.n){const d=document.createElement("div");d.textContent=lb;box.appendChild(d)}}
       if(p.note){const d=document.createElement("div");d.textContent=p.note;box.appendChild(d)}
       const a=document.createElement("a");a.href="https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng;
       a.target="_blank";a.rel="noopener";a.textContent="الموقع ف Google Maps";a.style.display="block";a.style.marginTop="6px";
