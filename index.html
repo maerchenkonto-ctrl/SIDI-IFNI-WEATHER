@@ -784,6 +784,7 @@ body{padding-top:calc(var(--tickh) + env(safe-area-inset-top,0px))}
 #v-fc.detail{padding-bottom:110px}
 main{padding-bottom:150px}
 #nav{width:min(430px,96vw)!important}#nav button b{font-size:.74rem}#nav button img{width:44px;height:44px}#backBtn,#backBtn2{right:max(16px,calc((100vw - min(430px,96vw))/2 + 6px))}
+.plc{background:#fff;border:2px solid #0b7a9e;border-radius:50%;text-align:center;line-height:24px;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" media="print" onload="this.media='all'"><noscript><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"></noscript>
@@ -1659,6 +1660,26 @@ function drawPiste2(){if(!map||typeof L==="undefined")return;
   fetch("https://router.project-osrm.org/route/v1/driving/"+S[1]+","+S[0]+";"+A[1]+","+A[0]+"?overview=full&geometries=geojson").then(r=>r.json()).then(j=>{if(!j.routes||!j.routes[0])return;const c=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);c.push(A);o.paved=L.polyline(c,{color:"#2979ff",weight:7,opacity:1,lineCap:"round",lineJoin:"round"}).addTo(paved);info.paved=d.kV||km(c);o.paved.bindTooltip(pre+"طريق معبدة · "+fk(info.paved)+" km",{sticky:true});G.items.forEach(x=>x.piste.bringToFront())}).catch(()=>{});
   L.circleMarker(A,{radius:6,color:"#fff",weight:2,fillColor:"#2979ff",fillOpacity:1}).addTo(g).bindTooltip(pre+"نهاية الطريق المعبدة",{direction:"top"});
   L.circleMarker(B,{radius:6,color:"#fff",weight:2,fillColor:"#ff9800",fillOpacity:1}).addTo(g).bindTooltip(pre+d.end,{direction:"top"})})}
+/* ---------- خدمات المنطقة (بيار، مساجد...) من assets/places.json ---------- */
+function loadPlaces(){
+  fetch("assets/places.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!Array.isArray(j.places)||!window.PL_CTRL||!map)return;
+    const T=j.types||{},G={};
+    j.places.forEach(p=>{
+      const ty=T[p.t];if(!ty||typeof p.lat!=="number"||typeof p.lng!=="number")return;
+      const g=G[p.t]||(G[p.t]=L.layerGroup().addTo(map));
+      const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"plc",html:ty.ic,iconSize:[28,28],iconAnchor:[14,14]}),title:p.n});
+      const box=document.createElement("div");box.dir="rtl";
+      const h=document.createElement("b");h.textContent=p.n;box.appendChild(h);
+      if(ty.one&&ty.one!==p.n){const d=document.createElement("div");d.textContent=ty.one;box.appendChild(d)}
+      if(p.note){const d=document.createElement("div");d.textContent=p.note;box.appendChild(d)}
+      const a=document.createElement("a");a.href="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lng;
+      a.target="_blank";a.rel="noopener";a.textContent="الطريق ف Google Maps";a.style.display="block";a.style.marginTop="6px";
+      box.appendChild(a);m.bindPopup(box);m.addTo(g)});
+    for(const k in G)window.PL_CTRL.addOverlay(G[k],ty_lbl(T[k],k))
+  }).catch(()=>{})
+}
+function ty_lbl(t,k){return (t.ic||"")+" "+(t.label||k)}
 function initMap(){
   mapReady=true;
   if(typeof L==="undefined"){$("map").outerHTML='<p class="note">الخريطة ما تحملاتش. شوف الإنترنت.</p>';return}
@@ -1666,8 +1687,8 @@ function initMap(){
   {const esri="Tiles © Esri",sat=L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:esri}),L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19})]),
    carto=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}),
    osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
-  sat.addTo(map);L.control.layers({"🛰️ قمر صناعي":sat,"🗺️ خريطة واضحة":carto,"OpenStreetMap":osm},null,{position:"topright",collapsed:true}).addTo(map)}
-  layer=L.layerGroup().addTo(map);drawMarkers();drawPiste();drawPiste2();const zl=()=>$("map").classList.toggle("zlow",map.getZoom()<10);map.on("zoomend",zl);zl();
+  sat.addTo(map);window.PL_CTRL=L.control.layers({"🛰️ قمر صناعي":sat,"🗺️ خريطة واضحة":carto,"OpenStreetMap":osm},null,{position:"topright",collapsed:true}).addTo(map)}
+  layer=L.layerGroup().addTo(map);drawMarkers();loadPlaces();drawPiste();drawPiste2();const zl=()=>$("map").classList.toggle("zlow",map.getZoom()<10);map.on("zoomend",zl);zl();
   const add=e=>{const n=(prompt("سمية السبوط؟")||"").trim().slice(0,40);if(!n||n==="__proto__"||SPOTS[n])return;const c=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];MINE[n]=c;SPOTS[n]=c;saveMine();drawMarkers();refreshSelect();pick(n)};
   map.on("contextmenu",add);map.on("dblclick",add);
 }
