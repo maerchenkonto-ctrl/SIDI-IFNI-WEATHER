@@ -1697,7 +1697,7 @@ let saved={};try{saved=JSON.parse(localStorage.getItem("sayd-check")||"{}")}catc
 $("check").innerHTML=ITEMS.map((t,i)=>`<label${saved[i]?' class="on"':""}><input type="checkbox" data-i="${i}" ${saved[i]?"checked":""}> ${t}</label>`).join("");
 function kitMsg(){var el=$("kitMsg");if(!el)return;var miss=[];ITEMS.forEach(function(t,i){if(!saved[i])miss.push(t)});
  if(!miss.length){el.className="kitmsg ok";el.innerHTML="<b>🎉 مبروك! أنت الآن في أتمّ الاستعداد لخوض المغامرة! 🎣⛺</b>كلشي واجد؟ توكّل على الله، واستمتع بمغامرتك، والله يسهّل عليك ويحفظك في الطريق ❤️";return}
- if(miss.length===1){el.className="kitmsg warn";el.innerHTML="<b>⚠️ راك نسيتي هاد الغرض: "+miss[0]+".</b>تأكد من إضافته قبل الانطلاق!";return}
+ if(miss.length===1){el.className="kitmsg warn";el.innerHTML="<b>⚠️ راك نسيتي: "+miss[0]+".</b>تأكد من إضافته قبل الانطلاق!";return}
  var shown=miss.slice(0,6),rest=miss.length-shown.length;
  el.className="kitmsg warn";el.innerHTML="<b>⚠️ انتبه! باقي ما كمّلتيش تجهيزاتك!</b>راك نسيتي بعض اللوازم الضرورية:<ul>"+shown.map(function(t){return"<li>"+t+"</li>"}).join("")+(rest>0?"<li>و "+rest+" أغراض أخرى...</li>":"")+"</ul>راجع اللائحة وتأكد من كلشي قبل ما تنطلق، باش تكون مغامرتك ممتعة وآمنة! 🎣"}
 $("check").onchange=e=>{saved[e.target.dataset.i]=e.target.checked;e.target.closest("label").classList.toggle("on",e.target.checked);try{localStorage.setItem("sayd-check",JSON.stringify(saved))}catch(err){}kitMsg();if(e.target.checked&&ITEMS.every(function(t,i){return saved[i]})){try{window.scrollTo({top:0,behavior:"smooth"})}catch(err){window.scrollTo(0,0)}}};
