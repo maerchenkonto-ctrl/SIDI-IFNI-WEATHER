@@ -1673,8 +1673,8 @@ function loadPlaces(){
       const h=document.createElement("b");h.textContent=p.n;box.appendChild(h);
       if(ty.one&&ty.one!==p.n){const d=document.createElement("div");d.textContent=ty.one;box.appendChild(d)}
       if(p.note){const d=document.createElement("div");d.textContent=p.note;box.appendChild(d)}
-      const a=document.createElement("a");a.href="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lng;
-      a.target="_blank";a.rel="noopener";a.textContent="الطريق ف Google Maps";a.style.display="block";a.style.marginTop="6px";
+      const a=document.createElement("a");a.href="https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng;
+      a.target="_blank";a.rel="noopener";a.textContent="الموقع ف Google Maps";a.style.display="block";a.style.marginTop="6px";
       box.appendChild(a);m.bindPopup(box);m.addTo(g)});
     for(const k in G)window.PL_CTRL.addOverlay(G[k],ty_lbl(T[k],k))
   }).catch(()=>{})
