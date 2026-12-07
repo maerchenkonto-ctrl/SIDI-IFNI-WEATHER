@@ -401,7 +401,7 @@ th.l,td.l{z-index:3!important;overflow:hidden}
 #rub-vis .tiderow div{background:rgba(255,255,255,.78)!important;border:1px solid rgba(11,42,85,.28)!important;text-shadow:none}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;z-index:0;background:#0b3a80}
 .hero video[hidden]{display:none}
-.hero.tall{height:auto;aspect-ratio:9/16}
+.hero.tall{height:auto;aspect-ratio:710/1224}
 .hero.tall video,.hero.tall img{object-position:50% 50%}
 @media(min-width:600px){.hero.tall{height:auto;max-width:420px;margin-left:auto;margin-right:auto}}
 
@@ -864,7 +864,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
       <button id="geo" type="button" aria-label="بلاصتي"><span data-ic="pin"></span></button>
     </div>
   </div>
-  <div class="hero" id="hero"><img id="heroImg" src="assets/i_cc9180a7f6.webp" alt="خريطة المصيد – سيدي إفني" width="720" height="1280"><video id="heroVid" src="assets/v_01b330705a.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><video id="heroVid2" hidden src="assets/v_cae6cf8761.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="mk" id="mk" aria-label="SIDI IFNI"><span class="ring"></span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 33S2 20.5 2 12a10 10 0 0 1 20 0c0 8.500-10 21-10 21z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg><b id="mkTxt">SIDI IFNI</b></div><div class="dialwrap"><svg id="dial" viewBox="0 0 200 200" role="img" aria-label="نقطة نشاط السمك"></svg></div></div>
+  <div class="hero" id="hero"><img id="heroImg" src="assets/i_cfd24b4f57.webp" alt="خريطة المصيد – سيدي إفني" width="710" height="1224"><video id="heroVid" src="assets/v_19c48ecac8.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><video id="heroVid2" hidden src="assets/v_cae6cf8761.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="mk" id="mk" aria-label="SIDI IFNI"><span class="ring"></span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 33S2 20.5 2 12a10 10 0 0 1 20 0c0 8.500-10 21-10 21z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg><b id="mkTxt">SIDI IFNI</b></div><div class="dialwrap"><svg id="dial" viewBox="0 0 200 200" role="img" aria-label="نقطة نشاط السمك"></svg></div></div>
   <div class="days" id="days"></div>
   <div class="dates" id="dates"></div>
   <div class="dial">
@@ -1089,7 +1089,7 @@ const dayIdx=d=>{const date=DATA.sun.time[d];const a=[];DATA.H.time.forEach((t,i
 /* ---------- رسم ---------- */
 function arrow(d,c){return d==null?"":`<svg class="${c||""}" viewBox="0 0 24 24" style="transform:rotate(${(d+180)%360}deg)" aria-hidden="true"><path d="M12 2l6 17-6-4-6 4z" fill="currentColor"/></svg>`}
 function col(v,a){const c=["#3fd1a0","#9be06a","#f2d04b","#f59a42","#f0584a"];let i=0;while(i<a.length&&v>a[i])i++;return c[i]}
-const HEROS={"شعبة حليليفة":{img:"assets/i_2129de758b.webp",x:50,y:50,t:"شعبة حليليفة",nomk:1},"سيدي وارزك":{img:"assets/i_58a7645695.webp",x:50,y:50,t:"سيدي وارزك",nomk:1},"بو لغاسول":{img:"assets/i_f319ce13f9.webp",x:50,y:50,t:"بو لغاسول",nomk:1},"أركسيس":{img:"assets/i_9523d956eb.webp",x:50,y:50,t:"أركسيس",nomk:1},"شعبة كريزيمة":{img:"assets/i_f1090c0ebc.webp",x:50,y:50,t:"شعبة كريزيمة",nomk:1},"لمهرود":{img:"assets/i_84bfdeeb3e.webp",x:50,y:50,t:"لمهرود",nomk:1},"تختيرة":{img:"assets/i_252d739a64.webp",x:50,y:50,t:"تختيرة",nomk:1},"توكضيض":{img:"assets/i_92d650a7ea.webp",x:50,y:50,t:"توكضيض",nomk:1},"سيدي إفني":{img:"assets/i_cc9180a7f6.webp",x:80.3,y:18.4,t:"SIDI IFNI"},"الشعاب":{img:"assets/i_11422a5126.webp",x:59.6,y:28.1,t:"الشعاب"},"بومرسال":{img:"assets/i_0dc9a817ab.webp",x:50,y:50,t:"بومرسال",nomk:1},"تازروت":{img:"assets/i_8e3943c26c.webp",x:50,y:50,t:"تازروت",nomk:1},"لكريمة":{img:"assets/i_cc6e4783f5.webp",x:50,y:50,t:"لكريمة",nomk:1}};
+const HEROS={"شعبة حليليفة":{img:"assets/i_2129de758b.webp",x:50,y:50,t:"شعبة حليليفة",nomk:1},"سيدي وارزك":{img:"assets/i_58a7645695.webp",x:50,y:50,t:"سيدي وارزك",nomk:1},"بو لغاسول":{img:"assets/i_f319ce13f9.webp",x:50,y:50,t:"بو لغاسول",nomk:1},"أركسيس":{img:"assets/i_9523d956eb.webp",x:50,y:50,t:"أركسيس",nomk:1},"شعبة كريزيمة":{img:"assets/i_f1090c0ebc.webp",x:50,y:50,t:"شعبة كريزيمة",nomk:1},"لمهرود":{img:"assets/i_84bfdeeb3e.webp",x:50,y:50,t:"لمهرود",nomk:1},"تختيرة":{img:"assets/i_252d739a64.webp",x:50,y:50,t:"تختيرة",nomk:1},"توكضيض":{img:"assets/i_92d650a7ea.webp",x:50,y:50,t:"توكضيض",nomk:1},"سيدي إفني":{img:"assets/i_cfd24b4f57.webp",x:80.3,y:18.4,t:"SIDI IFNI"},"الشعاب":{img:"assets/i_11422a5126.webp",x:59.6,y:28.1,t:"الشعاب"},"بومرسال":{img:"assets/i_0dc9a817ab.webp",x:50,y:50,t:"بومرسال",nomk:1},"تازروت":{img:"assets/i_8e3943c26c.webp",x:50,y:50,t:"تازروت",nomk:1},"لكريمة":{img:"assets/i_cc6e4783f5.webp",x:50,y:50,t:"لكريمة",nomk:1}};
 function setHero(){const h=HEROS[state.name],hero=$("hero"),im=$("heroImg"),mk=$("mk");
   hero.classList.toggle("tall",!!h&&state.name==="سيدي إفني");
   if(!h){hero.classList.add("noimg");im.hidden=true;mk.hidden=true;$("heroVid").hidden=true;if($("heroVid2"))$("heroVid2").hidden=true;return}
