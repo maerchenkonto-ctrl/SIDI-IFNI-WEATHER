@@ -453,6 +453,13 @@ th.l,td.l{z-index:3!important;overflow:hidden}
 #rubs .rub[data-k=tide]>.rubvid{opacity:.5}
 #rubs .rub[data-k=wind]>.rubvid{opacity:.5}
 #rubs .rub[data-k=temp]>.rubvid{opacity:.5}
+#rubs .rub[data-k=temp] .tiderow div.tc{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;padding:12px 8px 14px;border-radius:22px}
+#rubs .rub[data-k=temp] .tiderow .tc small{font-size:.9rem;font-weight:700;line-height:1.3;text-align:center;color:#0b2a55;width:100%}
+#rubs .rub[data-k=temp] .tiderow .tc small.sb{font-size:.82rem;margin-top:auto}
+#rubs .rub[data-k=temp] .tiderow .tc b{font-size:1.25rem;font-weight:800;text-align:center;unicode-bidi:plaintext;color:#0b2a55;margin:0}
+#rubs .rub[data-k=temp] .tiderow .tc .bf{width:62px;min-width:62px;height:62px;padding:0;display:grid;place-items:center;font-size:1.35rem;font-weight:800}
+#rubs .rub[data-k=temp] .tiderow .tc .bd{width:62px;height:62px;background:rgba(11,42,85,.35);box-shadow:0 0 0 1.5px rgba(11,42,85,.55)}
+#rubs .rub[data-k=temp] .tiderow .tc .bd .ic{width:34px;height:34px;color:#0b2a55;stroke:#0b2a55}
 .rub .src{margin:8px 6px 2px;font-size:.72rem;line-height:1.55;opacity:.85;text-shadow:none;font-weight:400}
 .rub .src b{font-weight:600}
 
@@ -1379,10 +1386,10 @@ function renderAll(){
   const sh=D===0?DATA.n:idx[12];
   const when=D===0?"حاليا":"على 12:00";
   const tNow=D===0?cur.temperature_2m:H.temp[sh],tApp=D===0?cur.apparent_temperature:H.app[sh],tl=idx.map(i=>H.temp[i]).filter(x=>x!=null);
-  $("temprow").innerHTML=`<div>${tchip(tNow)}<p><small>الحرارة ${when}</small><b>${tname(tNow)}</b><small>كتحس بيها ${B(fmt(tApp)+"°")}</small></p></div><div><span class="bd" style="color:#ffd27a">${ic("temp")}</span><p><small>حرارة النهار</small><b style="direction:ltr;text-align:start">${tl.length?Math.round(Math.min(...tl))+"° – "+Math.round(Math.max(...tl))+"°":"–"}</b><small>أدنى – أعلى</small></p></div>`;
+  $("temprow").innerHTML=`<div class="tc"><small>الحرارة ${when}</small>${tchip(tNow)}<b>${tname(tNow)}</b></div><div class="tc"><small>حرارة النهار</small><span class="bd" style="color:#ffd27a">${ic("temp")}</span><b style="direction:ltr">${tl.length?Math.round(Math.min(...tl))+"° – "+Math.round(Math.max(...tl))+"°":"–"}</b><small class="sb">أدنى – أعلى</small></div>`;
   const sNow=H.sea[sh],sl=idx.map(i=>H.sea[i]).filter(x=>x!=null);
   $("searow").hidden=sNow==null;
-  $("searow").innerHTML=sNow==null?"":`<div>${schip(sNow)}<p><small>حرارة الماء ${when}</small><b>${sname(sNow)}</b><small>سطح البحر</small></p></div><div><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><p><small>حرارة الماء اليوم</small><b style="direction:ltr;text-align:start">${sl.length?Math.min(...sl).toFixed(1)+"° – "+Math.max(...sl).toFixed(1)+"°":"–"}</b><small>أدنى – أعلى</small></p></div>`;
+  $("searow").innerHTML=sNow==null?"":`<div class="tc"><small>حرارة الماء ${when}</small>${schip(sNow)}<b>${sname(sNow)}</b></div><div class="tc"><small>حرارة الماء اليوم</small><span class="bd" style="color:#8fe3ff">${ic("wave")}</span><b style="direction:ltr">${sl.length?Math.min(...sl).toFixed(1)+"° – "+Math.max(...sl).toFixed(1)+"°":"–"}</b><small class="sb">أدنى – أعلى</small></div>`;
   const fh=idx.map((i,k)=>FOG(i)?k:-1).filter(k=>k>=0),mh_=idx.map((i,k)=>MIST(i)?k:-1).filter(k=>k>=0),vN=H.vis[sh],vl=idx.map(i=>H.vis[i]).filter(x=>x!=null);
   $("visrow").hidden=vN==null;$("rub-vis").hidden=vN==null;
   $("visrow").innerHTML=vN==null?"":(()=>{const k0=D===0?idx.indexOf(sh):-1,nF=D===0&&FOG(sh),nM=D===0&&MIST(sh),pf=fh.find(k=>k>k0),pm=mh_.find(k=>k>k0),l1=B(vN>=10000?"10km >":vtxt(vN)+"km"),l2=nF?"هناك ضباب":pf!=null?"ضباب متوقع ابتداءً من الساعة "+B(hm(pf)):nM?"ضباب قليل":pm!=null?"ضباب قليل متوقع ابتداءً من الساعة "+B(hm(pm)):"لا ضباب ولا احتمال ضباب اليوم";return`<div style="grid-column:1/-1;justify-content:center;text-align:center"><p style="text-align:center"><b style="text-align:center;font-size:1.5rem">${l1}</b><small style="text-align:center;font-size:1rem;font-weight:700">${l2}</small></p></div>`})();
