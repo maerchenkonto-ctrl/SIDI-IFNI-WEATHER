@@ -788,6 +788,16 @@ body{padding-top:calc(var(--tickh) + env(safe-area-inset-top,0px))}
 main{padding-bottom:150px}
 #nav{width:min(430px,96vw)!important}#nav button b{font-size:.74rem}#nav button img{width:44px;height:44px}#backBtn,#backBtn2{right:max(16px,calc((100vw - min(430px,96vw))/2 + 6px))}
 .plc{background:#fff;border:2px solid #0b7a9e;border-radius:50%;text-align:center;line-height:24px;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+
+/* ===== شريط التبويبات (أيقونات 3D) بنفس ألوان الشريط السفلي ===== */
+.tabs{background:linear-gradient(180deg,#f6f7ff,#dfe5fb);border-radius:30px;padding:8px 6px;gap:0;box-shadow:0 0 0 1.5px rgba(96,150,255,.6),0 8px 26px rgba(24,84,214,.5),0 0 22px rgba(70,130,255,.35);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;flex:1 0 0;min-width:56px;padding:7px 2px 6px;border-radius:24px;background:none;color:#0b1f5c;font-family:inherit;font-weight:800;font-size:.64rem;line-height:1.25;white-space:normal;text-align:center;box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s}
+.tabs button img{width:40px;height:40px;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(20,50,140,.28))}
+.tabs button:not(:last-child)::after{content:"";position:absolute;left:0;top:26%;height:44%;width:1.5px;background:linear-gradient(180deg,transparent,#9db2ee,transparent)}
+.tabs button[aria-selected=true]::after,.tabs button:has(+ button[aria-selected=true])::after{display:none}
+.tabs button[aria-selected=true],#v-fc.detail .tabs button[aria-selected=true]{background:linear-gradient(180deg,#ffd54d,#ffa51e);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 5px 16px rgba(255,150,20,.6);color:#0b1f5c;font-weight:800}
+.tabs button:active img{transform:scale(.92)}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" media="print" onload="this.media='all'"><noscript><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"></noscript>
@@ -883,13 +893,12 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
     <details class="rub" id="rub-vis" data-k="vis" open><summary><span class="rimg"><img src="assets/i_9caf55198c.webp" alt="" width="80" height="80" decoding="async"></span><b>الرؤية والضباب</b><em id="sm-vis"></em></summary><video id="visVid" class="rubvid" src="assets/v_6d0694ef91.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="visrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (مدى الرؤية ورمز الطقس)، والضباب يُستنتج منهما. آخر تحديث: <b>--:--</b></p></details>
   </div>
   <div class="tabs" id="tabs" role="tablist">
-    <button role="tab" data-t="fish"><span data-ic="fish"></span>النشاط</button>
-    <button role="tab" data-t="tide"><span data-ic="tide"></span>المد</button>
-    <button role="tab" data-t="wave"><span data-ic="wave"></span>البحر</button>
-    <button role="tab" data-t="wind"><span data-ic="wind"></span>الريح</button>
-    <button role="tab" data-t="vis"><span data-ic="fog"></span>الرؤية</button>
-    <button role="tab" data-t="wx"><span data-ic="wx"></span>الطقس</button>
-    <button role="tab" data-t="moon"><span data-ic="moon"></span>القمر</button>
+    <button role="tab" data-t="fish"><img src="assets/t_fish.webp" alt="" width="40" height="40" decoding="async">نشاط السمك</button>
+    <button role="tab" data-t="tide"><img src="assets/t_tide.webp" alt="" width="40" height="40" decoding="async">المد والجزر</button>
+    <button role="tab" data-t="wave"><img src="assets/t_wave.webp" alt="" width="40" height="40" decoding="async">علو الموج والفترة</button>
+    <button role="tab" data-t="wind"><img src="assets/t_wind.webp" alt="" width="40" height="40" decoding="async">سرعة الرياح</button>
+    <button role="tab" data-t="vis"><img src="assets/t_fog.webp" alt="" width="40" height="40" decoding="async">الضباب والرؤية</button>
+    <button role="tab" data-t="wx"><img src="assets/t_temp.webp" alt="" width="40" height="40" decoding="async">حرارة الماء والهواء</button>
   </div>
   <div class="card" id="panel"></div>
   
@@ -1395,7 +1404,7 @@ function renderPanel(){
     h=`<h2>الرؤية والضباب</h2>`+curve(idx.map(i=>H.vis[i]==null?null:Math.min(H.vis[i]/1000,15)),{min:0,now:nowH,label:"الرؤية بالكيلومتر",fmt:x=>Math.round(x)+" km"})+visTable(idx)+`<div class="leg" style="direction:ltr">${[["<0.2","#e2594a"],["0.2–1","#f59a42"],["1–4","#f2d04b"],["4–10","#9be06a"],["10+","#3fd1a0"]].map(x=>`<span style="background:${x[1]};color:#06203f">${x[0]}</span>`).join("")}</div><p class="note">الرؤية بالكيلومتر. ● ضباب (رؤية أقل من 1 km ولا رمز ضباب فالتوقعات)، ○ احتمال ضباب (رطوبة عالية والحرارة قريبة من نقطة الندى). المنحنى كيوقف فـ15 km. الضباب كيخلي الصخور خطيرة، حتى إلا كان البحر هادي.</p>`;
   }else if(TAB==="wx"){
     const off=H.dir[s]>=45&&H.dir[s]<=135,dp=s>=3?H.pres[s]-H.pres[s-3]:null,k=D;
-    h=`<h2>الحرارة خلال النهار</h2>`+curve(idx.map(i=>H.temp[i]),{now:nowH,label:"الحرارة خلال النهار",fmt:x=>Math.round(x)+"°"})+tempTable(idx)+`<div class="leg" style="direction:ltr">${["<8","8–13","14–18","19–23","24–28","29–33","34+"].map((l,i)=>`<span style="background:${(TC[i]||[0,"#e8382f"])[1]};color:#06203f">${l}</span>`).join("")}</div><h2 style="margin-top:18px">الطقس</h2>`+cells([[`الريح ${today?"حاليا":"على 12:00"} (bft)`,`${bchip(H.wind[s])} ${arrow(H.dir[s],"arr")}`,`${bname(H.wind[s])} · ${fmt(H.wind[s])} كم/س · من ${dirName(H.dir[s])} · ${off?"من البر":"من البحر"}`],[`الهبات ${today?"حاليا":"على 12:00"} (bft)`,bchip(H.gust[s]),`${bname(H.gust[s])} · ${fmt(H.gust[s])} كم/س`],[`الحرارة ${today?"حاليا":"على 12:00"}`,fmt(today?cur.temperature_2m:H.temp[s])+"°",`كتحس بيها ${fmt(today?cur.apparent_temperature:H.app[s])}°`],["الضغط",fmt(H.pres[s])+" hPa",dp==null?"":dp<-1?"كينزل":dp>1?"كيطلع":"مستقر"],["السحاب",fmt(H.cloud[s])+"٪","شتا "+fmt(H.rain[s])+"٪"],[ic("sunrise")+" الشروق",sun.sunrise[k].slice(11,16),"UV "+fmt(sun.uv_index_max[k])],[ic("sunset")+" الغروب",sun.sunset[k].slice(11,16),""]])+table(idx);
+    h=`<h2>الحرارة خلال النهار</h2>`+curve(idx.map(i=>H.temp[i]),{now:nowH,label:"الحرارة خلال النهار",fmt:x=>Math.round(x)+"°"})+tempTable(idx)+`<div class="leg" style="direction:ltr">${["<8","8–13","14–18","19–23","24–28","29–33","34+"].map((l,i)=>`<span style="background:${(TC[i]||[0,"#e8382f"])[1]};color:#06203f">${l}</span>`).join("")}</div><h2 style="margin-top:18px">الطقس</h2>`+cells([[`الريح ${today?"حاليا":"على 12:00"} (bft)`,`${bchip(H.wind[s])} ${arrow(H.dir[s],"arr")}`,`${bname(H.wind[s])} · ${fmt(H.wind[s])} كم/س · من ${dirName(H.dir[s])} · ${off?"من البر":"من البحر"}`],[`الهبات ${today?"حاليا":"على 12:00"} (bft)`,bchip(H.gust[s]),`${bname(H.gust[s])} · ${fmt(H.gust[s])} كم/س`],...(H.sea&&H.sea[s]!=null?[["حرارة الماء",fmt(H.sea[s])+"°","حرارة سطح البحر"]]:[]),[`الحرارة ${today?"حاليا":"على 12:00"}`,fmt(today?cur.temperature_2m:H.temp[s])+"°",`كتحس بيها ${fmt(today?cur.apparent_temperature:H.app[s])}°`],["الضغط",fmt(H.pres[s])+" hPa",dp==null?"":dp<-1?"كينزل":dp>1?"كيطلع":"مستقر"],["السحاب",fmt(H.cloud[s])+"٪","شتا "+fmt(H.rain[s])+"٪"],[ic("sunrise")+" الشروق",sun.sunrise[k].slice(11,16),"UV "+fmt(sun.uv_index_max[k])],[ic("sunset")+" الغروب",sun.sunset[k].slice(11,16),""]])+table(idx);
   }else{
     h=`<h2>القمر والسولونار</h2>`+cells([["المرحلة",mo.name,`مضيء ${mo.lit}٪`],["المد والجزر",mo.big?"قوي":"عادي","كيتأثر بالقمر"]])+solHTML(so)+`<p class="note">السمك غالبا كيتغذى أكثر فالأوقات الرئيسية (القمر فوق الراس أو تحت الرجل) وفالثانوية (طلوع وغروب القمر). الحساب تقريبي.</p>`;
   }
@@ -1470,7 +1479,7 @@ $("shop").href=SHOP_URL;
 const w=$("waBtn");if(w)w.href="https://wa.me/212700313451?text="+encodeURIComponent("سلام، بغيت نسول على معدات الصيد")})();
 $("dates").onclick=e=>{const b=e.target.closest("button");if(!b)return;HOFF=Math.max(-2,Math.min(2,HOFF+ +b.dataset.o));try{localStorage.setItem("sayd-hoff",HOFF)}catch(err){}renderAll()};
 $("days").onclick=e=>{const b=e.target.closest("button");if(b){D=+b.dataset.d;renderAll()}};
-const K2T={fish:"fish",sun:"fish",tide:"tide",wave:"wave",wind:"wind",temp:"wx",vis:"vis"},T2K={period:"wave",fish:"fish",tide:"tide",wave:"wave",wind:"wind",vis:"vis",wx:"temp",moon:"fish"},TTL={period:"الفترة / الكورنتي",fish:"نشاط السمك",tide:"المد والجزر",wave:"علو الموج",wind:"الريح والهبات",vis:"الرؤية والضباب",wx:"الحرارة والطقس",moon:"القمر والسولونار"};
+const K2T={fish:"fish",sun:"fish",tide:"tide",wave:"wave",wind:"wind",temp:"wx",vis:"vis"},T2K={period:"wave",fish:"fish",tide:"tide",wave:"wave",wind:"wind",vis:"vis",wx:"temp",moon:"fish"},TTL={period:"الفترة / الكورنتي",fish:"نشاط السمك",tide:"المد والجزر",wave:"علو الموج",wind:"الريح والهبات",vis:"الرؤية والضباب",wx:"حرارة الماء والهواء",moon:"القمر والسولونار"};
 let inDetail=false,ORG=null,ORGY=0;try{history.scrollRestoration="manual"}catch(err){}
 function fishBgSync(){const v=document.getElementById("fishBgVid");if(!v)return;const on=inDetail;document.body.classList.toggle("fishdet",on);if(on){const M={period:"waveVid",fish:"fishVid",tide:"tideVid",wave:"waveVid",wind:"windVid",vis:"visVid",wx:"tempVid",moon:"fishVid"},id=M[TAB]||"fishVid";if(v.dataset.s!==id){const s=document.getElementById(id);if(s){v.dataset.s=id;v.src=s.currentSrc||s.src;try{v.load()}catch(e){}}}try{v.playbackRate=.75}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}
 function syncDetail(){$("v-fc").dataset.k=T2K[TAB];$("bkTitle").textContent=TTL[TAB];fishBgSync()}
