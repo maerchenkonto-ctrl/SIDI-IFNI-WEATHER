@@ -1202,7 +1202,7 @@ function tideEvents(idx){
   const cnt={hi:0,lo:0},N=["الأول","الثاني","الثالث"];
   return ev.map(e=>{const k=e.hi?"hi":"lo";return{hi:e.hi,t:e.t,v:e.v,name:(e.hi?"المد ":"الجزر ")+(N[cnt[k]++]||"")}});
 }
-const hgt=v=>(v<0?"−":"+")+Math.round(Math.abs(v)*100)+" cm";
+const hgt=v=>(v<0?"-":"+")+Math.round(Math.abs(v)*100)+"cm";
 
 /* ---------- منحنى المد والجزر ل5 أيام متتالية (منحنى واحد صغير) ---------- */
 function tide5HTML(sf){
@@ -1385,8 +1385,8 @@ function renderPanel(){
   if(TAB==="fish"){
     h=`<h2>نشاط السمك خلال النهار</h2>`+curve(idx.map(i=>SC[i]),{min:0,max:100,ticks:[[85,"عالي"],[50,"متوسط"],[15,"ضعيف"]],now:nowH,bands:so.bands,label:"نشاط السمك"})+solHTML(so)+`<p class="note">الأوقات الرئيسية والثانوية للقمر تقريبية. النقطة الحمراء = دابا.</p><ul class="tips">${tips(s,mo)}</ul>`;
   }else if(TAB==="tide"){
-    const t=idx.map(i=>H.tide[i]).concat(H.tide[idx[idx.length-1]+1]??null),te=tideEvents(idx),ev=te.map(e=>e.name+" "+hm(e.t)+" · "+hgt(e.v)),rg=te.length>1?Math.max(...te.map(e=>e.v))-Math.min(...te.map(e=>e.v)):null;
-    h=`<h2>المد والجزر</h2>`+`<div class="tide5">${tide5HTML("b")}</div>`+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${rg!=null?"مدى المد والجزر اليوم: "+Math.round(rg*100)+" cm. ":""}القيم بالسنتيمتر نسبة لمتوسط سطح البحر (0 = المتوسط)، بحال Windguru. الأخضر = فوق المتوسط، والأحمر = تحت. ${DATA.td?"المصدر: TideCheck (نموذج FES2022)، وأرقامو قريبة بزاف من Windguru. هي توقعات فلكية ماشي قياس حقيقي.":"هي تقدير من نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية."} ${mo.big?"القمر قريب من بدر أو جديد: المد والجزر قوي.":""}</p>`;
+    const t=idx.map(i=>H.tide[i]).concat(H.tide[idx[idx.length-1]+1]??null),te=tideEvents(idx.concat(Array.from({length:24},(_,k)=>idx[idx.length-1]+1+k).filter(i=>H.tide[i+1]!=null))),ev=te.filter(e=>e.t<24||(e.hi&&e.name.endsWith("الثاني"))).map(e=>e.name+" "+hm(e.t%24)+(e.t>=24?" (غدا)":"")+" · \u2066"+hgt(e.v)+"\u2069");
+    h=`<h2>المد والجزر</h2>`+`<div class="tide5">${tide5HTML("b")}</div>`+`<div class="ev">${ev.map(e=>`<div>${e}</div>`).join("")||"<div>ما كايناش معلومات</div>"}</div><p class="note">${DATA.td?"المصدر: TideCheck (نموذج FES2022)، وأرقامو قريبة بزاف من Windguru. هي توقعات فلكية ماشي قياس حقيقي.":"المصدر: نموذج بحري، ماشي جدول رسمي وممكن تختلف على أرقام Windguru شوية."}</p>`;
   }else if(TAB==="wave"){
     h=`<h2>علو الموج والفترة</h2><div class="tide5">${day24HTML(H.wave,{id:"w24d",min:1.2,th:[1,1.6,2.2,3],u:"m",dec:1,t:"تطور علو الموج ف 24 ساعة"})}</div><div class="tide5">${wave5HTML("b")}</div>`+cells([["الموج",H.wave[s]==null?"–":"\u2066"+fmt(H.wave[s],1)+" m\u2069","الساعة "+hm(+H.time[s].slice(11,13))],["الفترة","\u2066"+fmt(H.per[s])+" s\u2069","كل ما طالت، الموج أقوى"]]).replace('class="grid"','class="grid" style="margin-top:12px"')+`<p class="note">تحت 1 متر مزيان للصيد من الشاطئ. فوق 2.5 متر خطير على الصخور.</p>`+`<div class="tide5">${day24HTML(H.per,{id:"p24d",min:12,th:[6,8,11,14],u:"s",dec:0,t:"تطور الفترة ف 24 ساعة"})}</div><div class="tide5">${period7HTML(5)}</div>`;
   }else if(TAB==="period"){
