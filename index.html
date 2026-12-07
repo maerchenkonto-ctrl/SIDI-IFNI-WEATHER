@@ -1343,9 +1343,9 @@ function renderAll(){
   $("herochart").innerHTML=hc;const ch=$("herochart").querySelector(".chart");if(ch){const zc=ch.dataset.zc;if(zc!==""&&zc!=null){requestAnimationFrame(()=>{ch.scrollLeft=+zc*ch.scrollWidth-ch.clientWidth/2})}else if(D===0){const nf=+cur.time.slice(11,13)+ +cur.time.slice(14,16)/60;requestAnimationFrame(()=>{ch.scrollLeft=nf/24*ch.scrollWidth-ch.clientWidth/2})}}}
   $("sunrow").innerHTML=`<div><span class="bd" style="color:#ffd27a">${sunSym(1)}</span><p style="margin:0"><small>الشروق</small><b>${sun.sunrise[D].slice(11,16)}</b></p></div><div><span class="bd" style="color:#ffab85">${sunSym(0)}</span><p style="margin:0"><small>الغروب</small><b>${sun.sunset[D].slice(11,16)}</b></p></div>`;
   PRAY=[prayersOf(0),prayersOf(1)];updNext();
-  const te=tideEvents(idx);
+  const te=tideEvents(idx),te2=tideEvents(idx.concat(Array.from({length:24},(_,k)=>idx[idx.length-1]+1+k).filter(i=>H.tide[i+1]!=null))).filter(e=>e.t<24||(e.hi&&e.name.endsWith("الثاني")));
   $("tiderow").hidden=!te.length;$("rub-tide").hidden=!te.length;
-  $("tiderow").innerHTML=te.map(e=>`<div><span class="bd" style="color:${e.hi?"#8ff0d4":"#b8c8ff"}">${ic(e.hi?"tideup":"tidedown")}</span><p><small>${e.name}</small><b>${hm(e.t)}</b><small>${B(hgt(e.v))}</small></p></div>`).join("");
+  $("tiderow").innerHTML=te2.map(e=>`<div><span class="bd" style="color:${e.hi?"#8ff0d4":"#b8c8ff"}">${ic(e.hi?"tideup":"tidedown")}</span><p><small>${e.name}${e.t>=24?" (غدا)":""}</small><b>${hm(e.t%24)}</b><small>${B(hgt(e.v))}</small></p></div>`).join("");
   const sh=D===0?DATA.n:idx[12];
   const when=D===0?"حاليا":"على 12:00";
   const tNow=D===0?cur.temperature_2m:H.temp[sh],tApp=D===0?cur.apparent_temperature:H.app[sh],tl=idx.map(i=>H.temp[i]).filter(x=>x!=null);
