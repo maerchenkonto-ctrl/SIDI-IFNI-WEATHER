@@ -871,6 +871,34 @@ main{padding-bottom:150px}
 
 /* العناوين فالمنتصف */
 .rub:not([data-k=pray])>summary b,#rubs .rub:not([data-k=pray])>summary b,#rub-fish>summary b,#rub-vis>summary b{grid-row:1/3!important;grid-column:2!important;align-self:center!important;justify-self:center!important;text-align:center!important;white-space:normal!important;line-height:1.35}
+
+/* ===== بطاقة نشاط السمك: صفحتين (ساعة النشاط | المنحنى) ===== */
+.fcard{margin:12px 0 10px}
+.fc-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+.fc-tabs button{font:inherit;font-weight:700;font-size:.95rem;padding:9px 20px;border-radius:999px;border:0;background:#eef3f8;color:#0b2a55;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.fc-tabs button[aria-selected=true]{background:#081a33;color:#fff}
+.fc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.fc-track::-webkit-scrollbar{display:none}
+.fc-pane{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always}
+.fc-dots{display:flex;justify-content:center;gap:7px;margin:10px 0 4px}
+.fc-dots i{width:10px;height:10px;border-radius:99px;background:rgba(0,0,0,.28);transition:width .2s,background .2s}
+.fc-dots i.on{width:28px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.fc-hint{margin:2px 0 0;text-align:center;font-size:.8rem;font-weight:700;color:#000;text-shadow:0 0 3px #fff,0 0 2px #fff}
+#v-fc.detail #fishcard{display:none}
+.dp{margin:12px 0 10px;padding:12px 10px 14px;border-radius:22px;background:linear-gradient(180deg,#7b8c9b,#66798a);border:1px solid rgba(0,0,0,.18);color:#fff}
+.dp>svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.dp-leg{background:#36434f;border-radius:20px;padding:14px 10px 12px;margin:10px 0 0;text-align:center}
+.dp-leg h4{margin:0 0 10px;font-size:1.02rem;font-weight:800;color:#fff}
+.dp-leg ul{list-style:none;margin:0;padding:0;display:flex;justify-content:space-around;gap:4px}
+.dp-leg li{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.dp-leg li i{display:block;width:46px;height:16px;border-radius:99px;border:2px solid rgba(255,255,255,.55)}
+.dp-leg li b{font-size:.98rem;font-weight:800;color:#fff;white-space:nowrap}
+.dp-leg li small{font-size:.8rem;font-weight:600;color:#cbd5e1;white-space:nowrap}
+.dp-best{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 0;padding:12px 16px;border-radius:22px;background:#131c29;border:3px solid #b6f23a;box-shadow:0 0 14px rgba(182,242,58,.55)}
+.dp-best>span{font-size:3rem;line-height:1}
+.dp-best div{text-align:right}
+.dp-best small{display:block;font-size:1.1rem;font-weight:800;color:#fff}
+.dp-best b{display:block;font-size:2.1rem;font-weight:800;color:#fcd116;line-height:1.25}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" media="print" onload="this.media='all'"><noscript><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"></noscript>
@@ -957,7 +985,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
   </div>
   <div class="warn" id="warn" role="alert" hidden></div>
   <div class="rubs" id="rubs">
-    <details class="rub" id="rub-fish" data-k="fish" open><summary><span class="rimg"><img src="assets/i_c5e5a48451.webp" alt="" width="80" height="80" decoding="async"></span><b>نشاط السمك</b><em id="sm-fish"></em></summary><video id="fishVid" class="rubvid" src="assets/v_079a2f4eb9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="fishrow"></div><div class="card herochart" id="herochart"></div><p class="src">المصدر: حساب داخلي من توقعات الريح والموج والضغط والغيوم (<bdi>Open-Meteo</bdi>) وأوقات الشروق والغروب. تقديري وليس قياساً. آخر تحديث: <b>--:--</b></p></details>
+    <details class="rub" id="rub-fish" data-k="fish" open><summary><span class="rimg"><img src="assets/i_c5e5a48451.webp" alt="" width="80" height="80" decoding="async"></span><b>نشاط السمك</b><em id="sm-fish"></em></summary><video id="fishVid" class="rubvid" src="assets/v_079a2f4eb9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="fishrow"></div><div class="fcard" id="fishcard"><div class="fc-tabs" role="tablist"><button type="button" role="tab" data-p="0" aria-selected="true">ساعة النشاط</button><button type="button" role="tab" data-p="1" aria-selected="false">المنحنى</button></div><div class="fc-track" id="fcTrack"><section class="fc-pane" id="dialPane"></section><section class="fc-pane"><div class="card herochart" id="herochart"></div></section></div><div class="fc-dots" id="fcDots"><i class="on"></i><i></i></div><p class="fc-hint">مرر يمين/يسار باش تبدل بين الساعة والمنحنى</p></div><p class="src">المصدر: حساب داخلي من توقعات الريح والموج والضغط والغيوم (<bdi>Open-Meteo</bdi>) وأوقات الشروق والغروب. تقديري وليس قياساً. آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" data-k="sun" open><summary><span class="rimg"><img src="assets/i_07c5565766.webp" alt="" width="80" height="80" decoding="async"></span><b>الشروق والغروب</b><em id="sm-sun"></em></summary><video id="sunVid" class="rubvid" src="assets/v_45ea8d2ad9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="sunrow" id="sunrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> (الشروق والغروب). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" id="rub-tide" data-k="tide" open><summary><span class="rimg"><img src="assets/i_a09e2e9a9c.webp" alt="" width="80" height="80" decoding="async"></span><b>المد والجزر</b><em id="sm-tide"></em></summary><video id="tideVid" class="rubvid" src="assets/v_7a63eee356.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="tiderow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (نموذج تقريبي، ماشي جدول رسمي). آخر تحديث: <b>--:--</b></p></details>
     <details class="rub" id="rub-wave" data-k="wave" open><summary><span class="rimg"><img src="assets/i_138c791689.webp" alt="" width="80" height="80" decoding="async"></span><b>علو الموج والفترة</b><em id="sm-wave"></em></summary><video id="waveVid" class="rubvid" src="assets/v_4800b1a9d9.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="tiderow" id="waverow"></div><div class="tiderow" id="percrow"></div><p class="src">المصدر: <bdi>Open-Meteo</bdi> Marine (علو الموج وفترته، توقع نموذج وليس قياس محلي). آخر تحديث: <b>--:--</b></p></details>
@@ -1209,6 +1237,35 @@ function zoneFx(o,W,pt,gh){const z=o.zone;if(!z)return"";const x0=z.from/24*W,w=
   for(let k=0;k<n;k++)g+=FISH(x0+w/2+(k-(n-1)/2)*sp-zz/2,b-54+(k%2?10:0),zz,c);
   return g+`<text x="${r1(x0+w/2)}" y="${b-10}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}" font-family="Readex Pro,Cairo,sans-serif">${pad(z.from)}:00 – ${pad(z.to)}:00</text>`}
 const ylab=(a,Hh)=>`<div class="ylab" aria-hidden="true">${a.map(x=>`<span style="top:${(x[0]/Hh*100).toFixed(2)}%">${x[1]}</span>`).join("")}</div>`;
+
+/* ---------- ساعة النشاط (24 ساعة) ---------- */
+function _hx(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=p(a),Bc=p(b);return"#"+A.map((v,i)=>Math.round(v+(Bc[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+const DST=[[20,"#f97316"],[52,"#fbbf24"],[71,"#c6e01a"],[90,"#4cd137"]];
+function dcol(s){if(s<=DST[0][0])return DST[0][1];for(let k=0;k<DST.length-1;k++){const a=DST[k],b=DST[k+1];if(s<=b[0])return _hx(a[1],b[1],(s-a[0])/(b[0]-a[0]))}return DST[DST.length-1][1]}
+function dlv(s){return s>=80?{n:"عالي بزاف",c:"#4cd137",bg:"#14702c",bd:"#4ade80"}:s>=62?{n:"عالي",c:"#c6e01a",bg:"#5d7a0b",bd:"#d9f25a"}:s>=42?{n:"متوسط",c:"#fbbf24",bg:"#8a5a05",bd:"#fcd34d"}:{n:"ضعيف",c:"#f97316",bg:"#9a3a05",bd:"#fb923c"}}
+function renderDialPane(za,day,zone,bi){
+  const el=document.getElementById("dialPane");if(!el)return;
+  const cx=250,cy=230,P=(r,h)=>{const a=(h-12)*15*Math.PI/180;return[cx+r*Math.sin(a),cy-r*Math.cos(a)]};
+  const arc=(r,h0,h1)=>{const a=P(r,h0),b=P(r,h1);return`M${r1(a[0])} ${r1(a[1])}A${r} ${r} 0 ${(h1-h0)*15>180?1:0} 1 ${r1(b[0])} ${r1(b[1])}`};
+  const lv=dlv(day),N=120;let s=`<defs><radialGradient id="fdFace" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#25689a"/><stop offset="1" stop-color="#0d2c52"/></radialGradient><clipPath id="fdClip"><circle cx="${cx}" cy="${cy}" r="119"/></clipPath></defs>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="184" fill="#1e293b" fill-opacity=".5"/>`;
+  for(let k=0;k<N;k++){const h0=k*24/N,f=(k+.5)*24/N,i0=Math.min(23,Math.floor(f)),i1=Math.min(23,i0+1),sc=za[i0]+(za[i1]-za[i0])*(f-i0);
+    s+=`<path d="${arc(158,h0,h0+24/N+.12)}" fill="none" stroke="${dcol(sc)}" stroke-width="28"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="143" fill="#2c3e53"/>`;
+  for(let h=0;h<24;h++){const M=h%3===0,a=P(M?126:134,h),b=P(142,h);s+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#fff" stroke-opacity="${M?1:.55}" stroke-width="${M?3:1.6}" stroke-linecap="round"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="120" fill="url(#fdFace)"/>`;
+  const fr=zone?[zone.from,zone.to]:[bi,bi+2];
+  if(fr[1]-fr[0]<24)s+=`<path d="${arc(179,fr[0],fr[1])}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  const tf=`font-family="Readex Pro,Cairo,sans-serif" font-weight="800" font-size="19" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke"`;
+  s+=`<text x="${cx}" y="38" text-anchor="middle" ${tf}>12:00</text><text x="${cx}" y="440" text-anchor="middle" ${tf}>00:00</text><text x="8" y="${cy+7}" text-anchor="start" ${tf}>06:00</text><text x="492" y="${cy+7}" text-anchor="end" ${tf}>18:00</text>`;
+  s+=`<g clip-path="url(#fdClip)" opacity=".85">${typeof FISH==="function"?FISH(cx-36,cy-92,72,"#cfe6f5"):""}</g>`;
+  const ff=`font-family="Readex Pro,Cairo,sans-serif"`;
+  s+=`<text x="${cx}" y="${cy+34}" text-anchor="middle" ${ff} font-weight="800" font-size="74" fill="${lv.c}">${day}<tspan font-size="30" dx="3">%</tspan></text><text x="${cx}" y="${cy+72}" text-anchor="middle" ${ff} font-weight="800" font-size="23" fill="#fff">نشاط السمك</text>`;
+  if(D===0&&DATA&&DATA.cur){const nf=Math.min(23.99,+DATA.cur.time.slice(11,13)+ +DATA.cur.time.slice(14,16)/60),i0=Math.floor(nf),i1=Math.min(23,i0+1),sc=za[i0]+(za[i1]-za[i0])*(nf-i0),q=P(158,nf);
+    s+=`<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="15" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="7" fill="${dcol(sc)}"/>`}
+  const L=[["ضعيف","أقل من 42","#f97316"],["متوسط","42 – 61","#fbbf24"],["عالي","62 – 79","#c6e01a"],["عالي بزاف","80 وأكثر","#4cd137"]];
+  el.innerHTML=`<div class="dp"><svg viewBox="0 0 500 450" style="direction:ltr" role="img" aria-label="ساعة نشاط السمك على 24 ساعة">${s}</svg><div class="dp-leg"><h4>شنو كتعني الألوان</h4><ul>${L.map(x=>`<li><i style="background:${x[2]}"></i><b>${x[0]}</b><small>${/\d/.test(x[1])&&!x[1].startsWith("أقل")&&!x[1].endsWith("وأكثر")?B(x[1]):x[1].replace(/(\d+)/,m=>B(m))}</small></li>`).join("")}</ul></div><div class="dp-best"><span>🏆</span><div><small>أحسن وقت للصيد:</small><b>${B(hm(fr[0])+" – "+hm(fr[1]))}</b></div></div></div>`;
+}
 function curve(v,o){
   const W=720,Hh=260,pt=50,pb=30,gh=Hh-pt-pb,N=v.length,ok=v.filter(x=>x!=null);
   if(!ok.length)return'<p class="note">ما كايناش معلومات لهاد اليوم.</p>';
@@ -1419,7 +1476,7 @@ function renderAll(){
   $("sm-fish").innerHTML=`أحسن وقت ${B(hm(zone.from))} – ${B(hm(zone.to))}`;
   const fb=$("fishrow").querySelectorAll("b")[1];if(fb)fb.innerHTML=`${B(hm(zone.from))} – ${B(hm(zone.to))}`}
   const hc=curve(za,{zone,min:0,max:100,ticks:[[85,"عالي"],[50,"متوسط"],[15,"ضعيف"]],now:D===0?Math.min(23,+cur.time.slice(11,13)):-1,label:"نشاط السمك"}).replace('id="ag"','id="agh"').replace("url(#ag)","url(#agh)");
-  $("herochart").innerHTML=hc;const ch=$("herochart").querySelector(".chart");if(ch){const zc=ch.dataset.zc;if(zc!==""&&zc!=null){requestAnimationFrame(()=>{ch.scrollLeft=+zc*ch.scrollWidth-ch.clientWidth/2})}else if(D===0){const nf=+cur.time.slice(11,13)+ +cur.time.slice(14,16)/60;requestAnimationFrame(()=>{ch.scrollLeft=nf/24*ch.scrollWidth-ch.clientWidth/2})}}}
+  $("herochart").innerHTML=hc;try{renderDialPane(za,day,zone,bi)}catch(e){console.error(e)}const ch=$("herochart").querySelector(".chart");if(ch){const zc=ch.dataset.zc;if(zc!==""&&zc!=null){requestAnimationFrame(()=>{ch.scrollLeft=+zc*ch.scrollWidth-ch.clientWidth/2})}else if(D===0){const nf=+cur.time.slice(11,13)+ +cur.time.slice(14,16)/60;requestAnimationFrame(()=>{ch.scrollLeft=nf/24*ch.scrollWidth-ch.clientWidth/2})}}}
   $("sunrow").innerHTML=`<div class="sunc su"><p style="margin:0"><small>الشروق</small><b>${sun.sunrise[D].slice(11,16)}</b></p></div><div class="sunc sd"><p style="margin:0"><small>الغروب</small><b>${sun.sunset[D].slice(11,16)}</b></p></div>`;
   PRAY=[prayersOf(0),prayersOf(1)];updNext();
   const te=tideEvents(idx),te2=tideEvents(idx.concat(Array.from({length:24},(_,k)=>idx[idx.length-1]+1+k).filter(i=>H.tide[i+1]!=null))).filter(e=>e.t<24||(e.hi&&e.name.endsWith("الثاني")));
@@ -1939,5 +1996,13 @@ document.addEventListener("visibilitychange",function(){
 })()</script>
 <script src="firebase-config.js"></script>
 <script src="track.js" defer></script>
+<script>
+(function(){const tr=document.getElementById("fcTrack");if(!tr)return;
+const tabs=[...document.querySelectorAll(".fc-tabs button")],dots=[...document.querySelectorAll("#fcDots i")],panes=[...tr.querySelectorAll(".fc-pane")];
+function ui(i){tabs.forEach((b,k)=>b.setAttribute("aria-selected",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i))}
+let t;tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const w=tr.clientWidth||1;ui(Math.max(0,Math.min(panes.length-1,Math.round(Math.abs(tr.scrollLeft)/w))))},40)},{passive:true});
+tabs.forEach((b,k)=>b.addEventListener("click",()=>{ui(k);panes[k].scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})}));
+})();
+</script>
 </body>
 </html>
