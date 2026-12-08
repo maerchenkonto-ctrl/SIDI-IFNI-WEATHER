@@ -1263,17 +1263,16 @@ function renderDialPane(za,day,zone,bi){
   const cx=250,cy=230,P=(r,h)=>{const a=(h-12)*15*Math.PI/180;return[cx+r*Math.sin(a),cy-r*Math.cos(a)]};
   const arc=(r,h0,h1)=>{const a=P(r,h0),b=P(r,h1);return`M${r1(a[0])} ${r1(a[1])}A${r} ${r} 0 ${(h1-h0)*15>180?1:0} 1 ${r1(b[0])} ${r1(b[1])}`};
   const lv=dlv(day),N=120;let s=`<defs><radialGradient id="fdFace" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#25689a"/><stop offset="1" stop-color="#0d2c52"/></radialGradient><clipPath id="fdClip"><circle cx="${cx}" cy="${cy}" r="119"/></clipPath></defs>`;
-  s+=`<circle cx="${cx}" cy="${cy}" r="184" fill="#1e293b" fill-opacity=".5"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="152" fill="none" stroke="#1e293b" stroke-width="64" stroke-opacity=".5"/>`;
   for(let k=0;k<N;k++){const h0=k*24/N,f=(k+.5)*24/N,i0=Math.min(23,Math.floor(f)),i1=Math.min(23,i0+1),sc=za[i0]+(za[i1]-za[i0])*(f-i0);
     s+=`<path d="${arc(158,h0,h0+24/N+.12)}" fill="none" stroke="${dcol(sc)}" stroke-width="28"/>`}
-  s+=`<circle cx="${cx}" cy="${cy}" r="143" fill="#2c3e53"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="131.5" fill="none" stroke="#2c3e53" stroke-width="23"/>`;
   for(let h=0;h<24;h++){const M=h%3===0,a=P(M?126:134,h),b=P(142,h);s+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#fff" stroke-opacity="${M?1:.55}" stroke-width="${M?3:1.6}" stroke-linecap="round"/>`}
-  s+=`<circle cx="${cx}" cy="${cy}" r="120" fill="url(#fdFace)" fill-opacity=".35"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="120" fill="url(#fdFace)" fill-opacity=".2"/>`;
   const fr=zone?[zone.from,zone.to]:[bi,bi+2];
   if(fr[1]-fr[0]<24)s+=`<path d="${arc(179,fr[0],fr[1])}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
   const tf=`font-family="Readex Pro,Cairo,sans-serif" font-weight="800" font-size="19" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke"`;
   s+=`<text x="${cx}" y="38" text-anchor="middle" ${tf}>12:00</text><text x="${cx}" y="440" text-anchor="middle" ${tf}>00:00</text><text x="8" y="${cy+7}" text-anchor="start" ${tf}>06:00</text><text x="492" y="${cy+7}" text-anchor="end" ${tf}>18:00</text>`;
-  s+=`<g clip-path="url(#fdClip)" opacity=".85">${typeof FISH==="function"?FISH(cx-92,cy-84,60,"#cfe6f5"):""}</g>`;
   const ff=`font-family="Readex Pro,Cairo,sans-serif"`;
   s+=`<text x="${cx}" y="${cy+34}" text-anchor="middle" ${ff} font-weight="800" font-size="74" fill="${lv.c}">${day}<tspan font-size="30" dx="3">%</tspan></text><text x="${cx}" y="${cy+72}" text-anchor="middle" ${ff} font-weight="800" font-size="23" fill="#fff">نشاط السمك</text>`;
   if(D===0&&DATA&&DATA.cur){const nf=Math.min(23.99,+DATA.cur.time.slice(11,13)+ +DATA.cur.time.slice(14,16)/60),i0=Math.floor(nf),i1=Math.min(23,i0+1),sc=za[i0]+(za[i1]-za[i0])*(nf-i0),q=P(158,nf);
