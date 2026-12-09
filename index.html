@@ -866,6 +866,12 @@ main{padding-bottom:150px}
 #rubs .rub[data-k=wind] .wcell .wic .wcirc{position:absolute;right:-12px;bottom:-4px;width:42px;height:42px;border:2.5px solid #fff}
 #rubs .rub[data-k=wind] .wcell .wic .wcirc i{font-size:1.05rem}
 #rubs .rub[data-k=wind] .wcell .wic .wcirc em{font-size:.5rem;margin-top:0}
+#rubs .rub[data-k=vis] #visrow>div.vbn{background-color:#9cc8f5!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border:2px solid rgba(255,255,255,.95)!important;border-radius:24px!important;min-height:116px;padding:14px 12px!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;justify-content:center!important}
+#rubs .rub[data-k=vis] #visrow>div.vbn-clear{background-image:url(assets/f_clear.webp)!important}
+#rubs .rub[data-k=vis] #visrow>div.vbn-mist{background-image:url(assets/f_mist.webp)!important}
+#rubs .rub[data-k=vis] #visrow>div.vbn-fog{background-image:url(assets/f_fog.webp)!important}
+#rubs .rub[data-k=vis] #visrow>div.vbn p{width:100%}
+#rubs .rub[data-k=vis] #visrow>div.vbn b,#rubs .rub[data-k=vis] #visrow>div.vbn small{color:#fff!important;text-align:center!important;text-shadow:0 0 6px rgba(0,25,70,.95),0 2px 4px rgba(0,25,70,.9),0 0 14px rgba(0,25,70,.7)!important}
 #rubs .rub[data-k=wind] .wcell .wn{display:block;font-size:1.3rem!important;font-weight:800!important;text-align:center!important;unicode-bidi:normal!important;direction:rtl!important;line-height:1.3}
 #rubs .rub[data-k=wind] .wcell .wd{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.95rem!important;font-weight:700;color:#000!important;text-align:center!important}
 
@@ -1518,7 +1524,7 @@ function renderAll(){
   $("searow").innerHTML=sNow==null?"":tileSeaNow(sNow,when)+tileSeaDay(sl);
   const fh=idx.map((i,k)=>FOG(i)?k:-1).filter(k=>k>=0),mh_=idx.map((i,k)=>MIST(i)?k:-1).filter(k=>k>=0),vN=H.vis[sh],vl=idx.map(i=>H.vis[i]).filter(x=>x!=null);
   $("visrow").hidden=vN==null;$("rub-vis").hidden=vN==null;
-  $("visrow").innerHTML=vN==null?"":(()=>{const k0=D===0?idx.indexOf(sh):-1,nF=D===0&&FOG(sh),nM=D===0&&MIST(sh),pf=fh.find(k=>k>k0),pm=mh_.find(k=>k>k0),l1=B(vN>=10000?"10km >":vtxt(vN)+"km"),l2=nF?"هناك ضباب":pf!=null?"ضباب متوقع ابتداءً من الساعة "+B(hm(pf)):nM?"ضباب قليل":pm!=null?"ضباب قليل متوقع ابتداءً من الساعة "+B(hm(pm)):"لا ضباب ولا احتمال ضباب اليوم";return`<div style="grid-column:1/-1;justify-content:center;text-align:center"><p style="text-align:center"><b style="text-align:center;font-size:1.5rem">${l1}</b><small style="text-align:center;font-size:1rem;font-weight:700">${l2}</small></p></div>`})();
+  $("visrow").innerHTML=vN==null?"":(()=>{const k0=D===0?idx.indexOf(sh):-1,nF=D===0&&FOG(sh),nM=D===0&&MIST(sh),pf=fh.find(k=>k>k0),pm=mh_.find(k=>k>k0),l1=B(vN>=10000?"10km >":vtxt(vN)+"km"),l2=nF?"هناك ضباب":pf!=null?"ضباب متوقع ابتداءً من الساعة "+B(hm(pf)):nM?"ضباب قليل":pm!=null?"ضباب قليل متوقع ابتداءً من الساعة "+B(hm(pm)):"لا ضباب ولا احتمال ضباب اليوم";const st=(nF||pf!=null)?"fog":(nM||pm!=null)?"mist":"clear";return`<div class="vbn vbn-${st}" style="grid-column:1/-1;justify-content:center;text-align:center"><p style="text-align:center"><b style="text-align:center;font-size:1.5rem">${l1}</b><small style="text-align:center;font-size:1rem;font-weight:700">${l2}</small></p></div>`})();
   $("windrow").innerHTML=(()=>{const wc=(t,v,ic)=>{const b=bft(v);return`<div class="wcell"><p><small class="wt">${t} ${when}</small><span class="wic"><img src="assets/${ic}.webp" alt="" width="92" height="92" decoding="async"><span class="wcirc" style="background:${b==null?"#ccc":BC[b]};color:${b==null?"#06203f":bink(b)}"><i>${b==null?"–":b}</i><em>bft</em></span></span><b class="wn">${bname(v)}</b><small class="wd">${arrow(H.dir[sh],"arr")} ${dirName(H.dir[sh])}</small></p></div>`};return wc("الريح",H.wind[sh],"w_wind")+wc("الهبات",H.gust[sh],"w_gust")})();
   const fi=te.find(e=>e.hi),lo_=te.find(e=>!e.hi);
   $("sm-sun").innerHTML=`${B(sun.sunrise[D].slice(11,16))} ← ${B(sun.sunset[D].slice(11,16))}`;
