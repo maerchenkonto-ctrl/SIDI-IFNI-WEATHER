@@ -984,8 +984,11 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wgt .cl3 i{flex:1;font-style:normal;font-size:.62rem;line-height:14px;height:14px;box-shadow:inset 0 0 0 1px #f3f4f6}
 .wgt td.tdc{padding:0;height:auto;box-shadow:none;background:#fff;overflow:visible}
 .wgt td.tdc svg{display:block;width:auto;height:200px;margin:0;max-width:none}
-.wg-tools{display:flex;gap:6px;flex:none;direction:ltr}
-.wg-tools button{max-width:none;min-width:36px;height:34px;display:flex;align-items:center;justify-content:center;background:#e8edf7;color:#0d3a7c;border:0;border-radius:999px;padding:0 11px;font-size:1.15rem;font-weight:800;line-height:1}
+.wg-top{gap:8px;padding:8px 10px}
+#wgBack{padding:6px 12px;font-size:.92rem}
+.wg-ttl{order:2}.wg-ttl b{white-space:nowrap;font-size:1rem}
+.wg-tools{order:3;display:flex;gap:5px;flex:none;direction:ltr}
+.wg-tools button{max-width:none;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#e8edf7;color:#0d3a7c;border:0;border-radius:999px;padding:0 8px;font-size:1.05rem;font-weight:800;line-height:1}
 .wg-tools button:disabled{opacity:.35}
 .wgt tr.h1 th{height:64px}
 .wgt tr.h2 th{top:64px}
@@ -1007,6 +1010,7 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 #v-wg.dark .wgt tr.h2 th{background:#0a0a0a;color:#9aa3b5;box-shadow:inset 0 -1px 0 #222}
 #v-wg.dark .wgt tr.h2 th.now{background:#1d3a7a;color:#fff}
 #v-wg.dark .wgt td[style*="transparent"]{color:#ddd!important}
+#v-wg.dark .wgt td[style*="#e5e7eb"]{background:#1a1f2b!important;color:#ddd!important}
 #v-wg.dark .wgt .wga{color:#fff}
 #v-wg.dark .wgt td.tdc{background:#000}
 #v-wg.dark .wgt td.tdc svg text{fill:#eee}
@@ -2237,7 +2241,7 @@ function wgBuild(){
   $("wgScroll").innerHTML=h;
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
-  $("wgSub").textContent=state.name+(up?" · آخر تحديث "+up:"");
+  $("wgSub").textContent=state.name;
   return nw;
 }
 function wgOpen(){
