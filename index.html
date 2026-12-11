@@ -984,6 +984,34 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wgt .cl3 i{flex:1;font-style:normal;font-size:.62rem;line-height:14px;height:14px;box-shadow:inset 0 0 0 1px #f3f4f6}
 .wgt td.tdc{padding:0;height:auto;box-shadow:none;background:#fff;overflow:visible}
 .wgt td.tdc svg{display:block;width:auto;height:200px;margin:0;max-width:none}
+.wg-tools{display:flex;gap:6px;flex:none;direction:ltr}
+.wg-tools button{max-width:none;min-width:36px;height:34px;display:flex;align-items:center;justify-content:center;background:#e8edf7;color:#0d3a7c;border:0;border-radius:999px;padding:0 11px;font-size:1.15rem;font-weight:800;line-height:1}
+.wg-tools button:disabled{opacity:.35}
+.wgt tr.h1 th{height:64px}
+.wgt tr.h2 th{top:64px}
+.wgt .wgh{display:block;font-weight:700;color:#0d3a7c;font-size:.74rem;direction:rtl}
+.wgt .wga{width:calc(18px*var(--z,1));height:calc(18px*var(--z,1))}
+#v-wg.dark{background:#000;color:#e6e9f0}
+#v-wg.dark .wg-top,#v-wg.dark .wg-days{background:#0a0a0a;border-color:#222}
+#v-wg.dark .wg-ttl b{color:#8fb8ff}
+#v-wg.dark .wg-ttl small,#v-wg.dark .wg-note{color:#9aa3b5}
+#v-wg.dark .wg-days button,#v-wg.dark .wg-tools button{background:#1b2333;color:#cfe0ff}
+#v-wg.dark .wgt td{box-shadow:inset 0 0 0 1px #000}
+#v-wg.dark .wgt td.wgd{box-shadow:inset 2px 0 0 #5b6475,inset 0 0 0 1px #000}
+#v-wg.dark .wgt th.wgl{background:#0a0a0a;color:#e6e9f0}
+#v-wg.dark .wgt th.wgl small{color:#8d97ab}
+#v-wg.dark .wgt tr.h1 th{background:#0a0a0a;color:#8fb8ff;box-shadow:inset 2px 0 0 #5b6475,inset 0 -1px 0 #222}
+#v-wg.dark .wgt tr.h1 th.wgl{background:#0a0a0a;box-shadow:none}
+#v-wg.dark .wgt tr.h1 small{color:#9aa3b5}
+#v-wg.dark .wgt .wgh{color:#e0b84a}
+#v-wg.dark .wgt tr.h2 th{background:#0a0a0a;color:#9aa3b5;box-shadow:inset 0 -1px 0 #222}
+#v-wg.dark .wgt tr.h2 th.now{background:#1d3a7a;color:#fff}
+#v-wg.dark .wgt td[style*="transparent"]{color:#ddd!important}
+#v-wg.dark .wgt .wga{color:#fff}
+#v-wg.dark .wgt td.tdc{background:#000}
+#v-wg.dark .wgt td.tdc svg text{fill:#eee}
+#v-wg.dark .wgt td.tdc svg path[stroke="#000"]{stroke:#fff}
+#v-wg.dark .wgnowl{background:rgba(120,170,255,.8)}
 .wg-note{padding:10px 14px 24px;color:#5b6475;font-size:.76rem;direction:rtl;text-align:start;position:sticky;left:0;max-width:100vw;white-space:normal}
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
 /* بطاقة كولشي فواحد: ذهبية ولامعة */
@@ -1144,7 +1172,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 <button type="button" id="backBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button>
 
 <div id="v-wg" hidden role="dialog" aria-modal="true" aria-label="كولشي فواحد">
-  <div class="wg-top"><button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button><div class="wg-ttl"><b>كولشي فواحد</b><small id="wgSub"></small></div></div>
+  <div class="wg-top"><button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button><div class="wg-ttl"><b>كولشي فواحد</b><small id="wgSub"></small></div><div class="wg-tools"><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
   <div class="wg-days" id="wgDays"></div>
   <div class="wg-scroll" id="wgScroll"></div>
 </div>
@@ -2141,7 +2169,9 @@ tabs.forEach((b,k)=>b.addEventListener("click",()=>{ui(k);panes[k].scrollIntoVie
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const CW=44,LW=100;
+let CW=44;const LW=100,CW0=44,CWMIN=16,CWMAX=88;
+try{const z=+localStorage.getItem("sayd-wgzoom");if(z>=CWMIN&&z<=CWMAX)CW=z}catch(e){}
+const FHM=new Intl.DateTimeFormat("ar-MA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long"});
 let isOpen=false,prevOv="";
 function mix(a,b,t){t=Math.max(0,Math.min(1,t));const p=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));const A=p(a),B=p(b);return"rgb("+A.map((x,k)=>Math.round(x+(B[k]-x)*t)).join(",")+")"}
 const waveBg=h=>mix("#e6e8ff","#8a94f5",h/3.5);
@@ -2176,12 +2206,13 @@ function wgBuild(){
   const R=(label,sub,f)=>`<tr><th class="wgl">${label}${sub?`<small>${sub}</small>`:""}</th>${H.time.map((_,i)=>f(i)).join("")}</tr>`;
   const bf=a=>i=>{const v=a[i],b=bft(v);return b==null?td(i,"#e5e7eb","#555","–"):td(i,BC[b],bink(b),`<span title="${fmt(v)} km/h">${b}</span>`)};
   const P="#e5e7eb";
-  let h=`<div class="wg-in"><table class="wgt"><colgroup><col style="width:${LW}px"><col span="${N}" style="width:${CW}px"></colgroup>`;
+  let h=`<div class="wg-in"><table class="wgt" style="--z:${(CW/CW0).toFixed(2)};font-size:${Math.max(.55,Math.min(1.15,.85*CW/CW0)).toFixed(2)}rem"><colgroup><col style="width:${LW}px"><col span="${N}" style="width:${CW}px"></colgroup>`;
   h+=`<tr class="h1"><th class="wgl">${B("")}</th>${groups.map(g=>{
       const di=sun.time.indexOf(g.d),dt=new Date(g.d+"T12:00");
       let nm;try{nm=dt.toLocaleDateString("ar-MA-u-nu-latn",{weekday:"long",day:"numeric",month:"numeric"})}catch(e){nm=g.d}
       if(di===0)nm="اليوم · "+nm;
-      const st=di>=0?`<small>↑ ${sun.sunrise[di].slice(11,16)} · ↓ ${sun.sunset[di].slice(11,16)}</small>`:"";
+      let hj="";try{hj=FHM.format(hijri(dt))}catch(e){}
+      const st=(hj?`<span class="wgh">${hj}</span>`:"")+(di>=0?`<small>↑ ${sun.sunrise[di].slice(11,16)} · ↓ ${sun.sunset[di].slice(11,16)}</small>`:"");
       return`<th colspan="${g.n}"><span class="wgdt">${nm}${st}</span></th>`}).join("")}</tr>`;
   h+=`<tr class="h2"><th class="wgl">الساعة</th>${H.time.map((t,i)=>`<th class="${i===nw?"now":""}">${t.slice(11,13)}h</th>`).join("")}</tr>`;
   h+=R("الريح","bft",bf(H.wind));
@@ -2221,6 +2252,26 @@ function wgClose(){
   if(!isOpen)return;isOpen=false;$("v-wg").hidden=true;document.body.style.overflow=prevOv;
 }
 window.wgOpen=wgOpen;window.wgIsOpen=()=>isOpen;
+function wgZoom(f){
+  const sc=$("wgScroll"),old=CW,c=(sc.scrollLeft+sc.clientWidth/2-LW/2)/old;
+  CW=Math.max(CWMIN,Math.min(CWMAX,Math.round(CW*f)));
+  if(CW===old)return;
+  try{localStorage.setItem("sayd-wgzoom",CW)}catch(e){}
+  const top=sc.scrollTop;
+  try{wgBuild()}catch(e){console.error(e);return}
+  sc.scrollTop=top;sc.scrollLeft=Math.max(0,c*CW+LW/2-sc.clientWidth/2);
+  wgZState();
+}
+function wgZState(){$("wgZm").disabled=CW<=CWMIN;$("wgZp").disabled=CW>=CWMAX}
+$("wgZm").onclick=()=>wgZoom(1/1.25);
+$("wgZp").onclick=()=>wgZoom(1.25);
+function wgDark(on,save){
+  $("v-wg").classList.toggle("dark",on);$("wgDk").textContent=on?"☀️":"🌙";$("wgDk").setAttribute("aria-pressed",on);
+  if(save){try{localStorage.setItem("sayd-wgdark",on?"1":"0")}catch(e){}}
+}
+$("wgDk").onclick=()=>wgDark(!$("v-wg").classList.contains("dark"),true);
+try{wgDark(localStorage.getItem("sayd-wgdark")==="1",false)}catch(e){}
+wgZState();
 $("wgBack").onclick=()=>{if(history.state&&history.state.wg){try{history.back();return}catch(e){}}wgClose()};
 window.addEventListener("popstate",()=>{if(isOpen)wgClose()});
 $("wgDays").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("wgScroll").scrollTo({left:+b.dataset.i*CW,behavior:"smooth"})});
