@@ -2000,8 +2000,9 @@ function applyTides(H,off){
     const f=(u-T.t0)/T.dt,i=Math.floor(f),a=T.h[i],b=T.h[Math.min(i+1,n-1)];days[k].ok++;
     return a+(b-a)*(f-i)});
   let used=0,all=0;
-  H.time.forEach((t,i)=>{const d=days[t.slice(0,10)];if(d.n===24&&d.ok===24){H.tide[i]=val[i]}});
-  Object.keys(days).forEach(k=>{all++;if(days[k].n===24&&days[k].ok===24)used++});
+  /* إلا النهار فيه ولو ساعات من tides.json كنستعملوها، والساعات الناقصة كتبقى خاوية (ماشي نخلطو مع Marine) */
+  H.time.forEach((t,i)=>{const d=days[t.slice(0,10)];if(d.ok>0){H.tide[i]=val[i]}});
+  Object.keys(days).forEach(k=>{all++;if(days[k].ok>0)used++});
   return used?{used,all}:null;
 }
 function tdLabel(){
