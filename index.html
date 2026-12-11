@@ -952,6 +952,24 @@ main{padding-bottom:150px}
 #rubs .rub[data-k=temp] .tiderow .tc .ti-snow .tn{font-size:1rem!important}
 
 /* ===== صفحة كولشي فواحد (بحال Windguru) ===== */
+.rub[data-k=qibla]{--rgb:40,200,120;--ac:#3be08f}
+.qico{width:34px;height:34px;display:grid;place-items:center;font-size:1.2rem;border-radius:50%;background:rgba(var(--rgb),.30);box-shadow:0 0 0 1.5px rgba(var(--rgb),.7);flex:none}
+.qwrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:2px}
+.qdial{width:min(80vw,310px);aspect-ratio:1;margin-top:6px}
+.qdial svg{width:100%;height:100%;display:block;overflow:visible}
+.qdial .qglow{opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 6px #3be08f)}
+.qdial.ok .qglow{opacity:1}
+.qdial.ok #qK{filter:drop-shadow(0 0 5px #3be08f)}
+.qmsg{text-align:center;font-weight:800;font-size:1.02rem;min-height:1.5em;color:#fff}
+.qmsg.ok{color:#3be08f}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.qgrid div{background:rgba(255,255,255,.07);border-radius:14px;padding:8px 4px;text-align:center}
+.qgrid small{display:block;color:var(--mut);font-size:.7rem}
+.qgrid b{display:block;font-size:1.05rem;direction:ltr}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.qbtns button{max-width:none;flex:1 1 140px;border:0;border-radius:999px;padding:10px 14px;font-weight:800;color:#fff;background:rgba(var(--rgb),.28);box-shadow:0 0 0 1.5px rgba(var(--rgb),.6)}
+.qbtns button[hidden]{display:none}
+.qnote{font-size:.74rem;color:var(--mut);text-align:center;line-height:1.55;margin:0}
 .wgbtn{display:block;margin:6px auto 2px;max-width:none;background:var(--pill);color:var(--ink);border:0;border-radius:999px;padding:7px 26px;font-weight:800;font-size:.92rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #v-wg{position:fixed;left:0;right:0;bottom:0;top:calc(var(--tickh) + env(safe-area-inset-top,0px));z-index:250;display:flex;flex-direction:column;background:#f3f4f6;color:#1b2233;direction:rtl}
 #v-wg[hidden]{display:none!important}
@@ -1162,6 +1180,27 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 </div>
 <div id="v-pray" hidden>
   <details class="rub" id="praycard" data-k="pray" open><summary><span class="rimg"><img src="assets/i_e493e71f55.webp" alt="" width="80" height="80" decoding="async"></span><b>الصلاة</b><em id="sm-pray"><span class="pn">كنحسبو أوقات الصلاة…</span></em></summary><video id="prayVid" class="rubvid" src="assets/v_954d9b430d.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video><div class="praylist" id="praylist"><div><small>الفجر</small><b>--:--</b></div><div><small>الظهر</small><b>--:--</b></div><div><small>العصر</small><b>--:--</b></div><div><small>المغرب</small><b>--:--</b></div><div><small>العشاء</small><b>--:--</b></div></div><div class="adhrow"><button type="button" id="adhBtn" aria-pressed="false">🔔 كتم الأذان</button><small>الأذان كيشتغل غير ملي يكون التطبيق مفتوح</small></div><div class="ayah" id="ayah" dir="rtl"><span class="bs">بسم الله الرحمن الرحيم</span><span class="ay">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾</span><span class="bs">صدق الله العظيم</span><small>[النساء: 103]</small></div><p class="src">أوقات الصلاة محسوبة (الفجر 19° والعشاء 17°) وهي تقريبية، شوف التقويم الرسمي.</p></details>
+  <details class="rub" id="qiblacard" data-k="qibla" open><summary><span class="qico">🕋</span><b>القبلة</b><em id="sm-qibla">—</em></summary>
+  <div class="qwrap">
+    <div class="qdial" id="qDial"><svg viewBox="0 0 300 300" role="img" aria-label="بوصلة القبلة">
+      <circle cx="150" cy="150" r="140" fill="rgba(4,14,36,.72)" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+      <circle class="qglow" cx="150" cy="150" r="140" fill="none" stroke="#3be08f" stroke-width="5"/>
+      <g id="qRot">
+        <circle cx="150" cy="150" r="104" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+        <g id="qK"><line x1="150" y1="150" x2="150" y2="58" stroke="#f5c451" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+          <rect x="138" y="28" width="24" height="24" rx="4" fill="#111" stroke="#f5c451" stroke-width="2"/><rect x="138" y="34" width="24" height="5" fill="#f5c451"/><rect x="147" y="42" width="6" height="10" rx="1.5" fill="#f5c451"/></g>
+      </g>
+      <polygon points="150,150 141,168 159,168" fill="none"/>
+      <polygon points="150,112 140,150 160,150" fill="#3be08f" opacity=".95"/><polygon points="150,188 142,150 158,150" fill="rgba(255,255,255,.35)"/>
+      <circle cx="150" cy="150" r="7" fill="#0b1f46" stroke="#fff" stroke-width="2"/>
+      <polygon points="141,-4 159,-4 150,14" fill="#f5c451"/>
+    </svg></div>
+    <div class="qmsg" id="qMsg" aria-live="polite">اضغط "تشغيل البوصلة"</div>
+    <div class="qgrid"><div><small>زاوية القبلة</small><b id="qDeg">--</b></div><div><small>المسافة لمكة</small><b id="qKm">--</b></div><div><small>اتجاه التيليفون</small><b id="qHd">--</b></div></div>
+    <div class="qbtns"><button type="button" id="qOn">🧭 تشغيل البوصلة</button><button type="button" id="qGps">📍 حدّد موقعي (GPS)</button><button type="button" id="qReset" hidden>↩ رجع للموقع ديال الصفحة</button></div>
+    <p class="qnote" id="qLoc"></p>
+    <p class="qnote">كتخدم بلا إنترنت. امسك التيليفون مسطّح وبعيد على الحديد والمغناطيس، وإلا بانت البوصلة غير مضبوطة حرّكو على شكل 8. النتيجة تقريبية.</p>
+  </div></details>
 </div>
 <div id="v-kit" hidden>
   <div class="card">
@@ -2279,6 +2318,55 @@ wgZState();
 $("wgBack").onclick=()=>{if(history.state&&history.state.wg){try{history.back();return}catch(e){}}wgClose()};
 window.addEventListener("popstate",()=>{if(isOpen)wgClose()});
 $("wgDays").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("wgScroll").scrollTo({left:+b.dataset.i*CW,behavior:"smooth"})});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const card=$("qiblacard");if(!card)return;
+const R=Math.PI/180,KA=[21.422487,39.826206],NS="http://www.w3.org/2000/svg";
+const brg=(a,b,c,d)=>{const y=Math.sin((d-b)*R)*Math.cos(c*R),x=Math.cos(a*R)*Math.sin(c*R)-Math.sin(a*R)*Math.cos(c*R)*Math.cos((d-b)*R);return(Math.atan2(y,x)/R+360)%360};
+const dst=(a,b,c,d)=>{const h=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const decl=(la,lo)=>(la>20&&la<37&&lo>-18&&lo<-1)?-6:0;
+const comp=(a,b,g)=>{a*=R;b*=R;g*=R;const cA=Math.cos(a),sA=Math.sin(a),sB=Math.sin(b),cB=Math.cos(b),sG=Math.sin(g),cG=Math.cos(g),rA=-cA*sG-sA*sB*cG,rB=-sA*sG+cA*sB*cG;let h=Math.atan(rA/rB);if(rB<0)h+=Math.PI;else if(rA<0)h+=2*Math.PI;return h/R};
+// علامات البوصلة
+let t="";for(let i=0;i<36;i++){const l=i%3===0;t+=`<line x1="150" y1="${l?12:12}" x2="150" y2="${l?26:20}" stroke="${i===0?"#ff5a5a":"rgba(255,255,255,"+(l?.8:.4)+")"}" stroke-width="${l?2.5:1.5}" transform="rotate(${i*10} 150 150)"/>`}
+[["N",0,"#ff5a5a"],["E",90,"#fff"],["S",180,"#fff"],["W",270,"#fff"]].forEach(c=>{t+=`<text x="150" y="88" text-anchor="middle" font-size="19" font-weight="800" fill="${c[2]}" transform="rotate(${c[1]} 150 150)">${c[0]}</text>`});
+$("qK").insertAdjacentHTML("beforebegin",t);
+let gps=null;try{const j=JSON.parse(localStorage.getItem("sayd-qloc")||"null");if(j&&isFinite(j.lat)&&isFinite(j.lon))gps=j}catch(e){}
+const loc=()=>gps||(typeof state!=="undefined"?{lat:state.lat,lon:state.lon,name:state.name}:{lat:29.3797,lon:-10.1731,name:"سيدي إفني"});
+let Q=0,lastK="",want=false,listening=false,hdg=null,disp=0,wasOk=false,got=false,tmr=0;
+function refresh(){const l=loc();lastK=l.lat+","+l.lon;Q=brg(l.lat,l.lon,KA[0],KA[1]);const d=dst(l.lat,l.lon,KA[0],KA[1]);
+ $("qK").setAttribute("transform","rotate("+Q.toFixed(1)+" 150 150)");
+ $("qDeg").textContent=Math.round(Q)+"°";$("qKm").textContent=Math.round(d).toLocaleString("en")+" km";$("sm-qibla").textContent=Math.round(Q)+"° من الشمال";
+ $("qLoc").textContent=gps?"الحساب من موقعك (GPS)":"الحساب من: "+(l.name||"سيدي إفني")+" — إلا كنتي فبلاصة أخرى ضغط على GPS";
+ $("qReset").hidden=!gps;
+ if(decl(l.lat,l.lon)===0)$("qLoc").textContent+=" · الانحراف المغناطيسي ماشي محسوب خارج المغرب، حط الاعتبار";}
+function msg(m,ok){const e=$("qMsg");e.textContent=m;e.classList.toggle("ok",!!ok)}
+function onOri(e){let h=null;if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.alpha!=null&&(e.absolute||e.type==="deviceorientationabsolute"))h=comp(e.alpha,e.beta,e.gamma);if(h==null)return;hdg=h;got=true}
+function attach(){if(listening)return;listening=true;addEventListener("deviceorientationabsolute",onOri,true);addEventListener("deviceorientation",onOri,true)}
+function detach(){if(!listening)return;listening=false;removeEventListener("deviceorientationabsolute",onOri,true);removeEventListener("deviceorientation",onOri,true)}
+function setOn(v){want=v;$("qOn").textContent=v?"⏹ وقّف البوصلة":"🧭 تشغيل البوصلة";if(!v){detach();hdg=null;$("qDial").classList.remove("ok");$("qHd").textContent="--";msg("اضغط \"تشغيل البوصلة\"")}}
+$("qOn").onclick=async()=>{
+ if(want){setOn(false);return}
+ try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){msg("خاصك تعطي الإذن لحساس البوصلة");return}}}catch(e){msg("ما قدرناش نفعلو حساس البوصلة");return}
+ got=false;setOn(true);attach();msg("كنقلبو على الاتجاه…");
+ clearTimeout(tmr);tmr=setTimeout(()=>{if(want&&!got){msg("هاد الجهاز ما فيهش حساس بوصلة. استعمل زاوية القبلة "+Math.round(Q)+"° من الشمال")}},3000)};
+$("qGps").onclick=()=>{if(!navigator.geolocation){msg("الجهاز ما كيدعمش تحديد الموقع");return}msg("كنقلبو على موقعك…");
+ navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lon:p.coords.longitude};try{localStorage.setItem("sayd-qloc",JSON.stringify(gps))}catch(e){}refresh();msg(want?"":"تحدد الموقع ✓")},()=>msg("ما قدرناش نجيبو الموقع، تأكد من GPS والإذن"),{enableHighAccuracy:true,timeout:15000,maximumAge:600000})};
+$("qReset").onclick=()=>{gps=null;try{localStorage.removeItem("sayd-qloc")}catch(e){}refresh()};
+const vis=()=>card.open&&!$("v-pray").hidden&&!document.hidden;
+function loop(){
+ if(!vis()){detach();setTimeout(loop,400);return}
+ if(want)attach();
+ const l=loc();if(l.lat+","+l.lon!==lastK)refresh();
+ if(want&&hdg!=null){const th=(hdg+decl(l.lat,l.lon)+360)%360,d=((th-disp+540)%360)-180;disp=(disp+d*.18+360)%360;
+  $("qRot").setAttribute("transform","rotate("+(-disp).toFixed(2)+" 150 150)");$("qHd").textContent=Math.round(disp)+"°";
+  const dl=((Q-disp+540)%360)-180,ok=Math.abs(dl)<=4;$("qDial").classList.toggle("ok",ok);
+  if(ok){msg("✓ أنت فاتجاه القبلة",true);if(!wasOk){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}}
+  else msg("دور نحو "+(dl>0?"اليمين":"اليسار")+" "+Math.round(Math.abs(dl))+"°");wasOk=ok}
+ requestAnimationFrame(loop)}
+refresh();loop();
 })();
 </script>
 </body>
