@@ -986,6 +986,13 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wgt td.tdc svg{display:block;width:auto;height:200px;margin:0;max-width:none}
 .wg-note{padding:10px 14px 24px;color:#5b6475;font-size:.76rem;direction:rtl;text-align:start;position:sticky;left:0;max-width:100vw;white-space:normal}
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
+/* بطاقة كولشي فواحد: ذهبية ولامعة */
+#rubs #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
+#rubs #rub-all::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;z-index:-1;animation:goldShine 3.2s ease-in-out infinite}
+@keyframes goldShine{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(340%) skewX(-18deg)}}
+#rubs #rub-all>summary b{color:#0b2a55!important;-webkit-text-stroke:0!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+#rubs #rub-all .src,#rubs #rub-all .src b{color:#241700!important;opacity:1!important;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){#rubs #rub-all::before{animation:none}}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" media="print" onload="this.media='all'"><noscript><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"></noscript>
