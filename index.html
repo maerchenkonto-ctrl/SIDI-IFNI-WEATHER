@@ -809,7 +809,7 @@ body{padding-top:calc(var(--tickh) + env(safe-area-inset-top,0px))}
 #hwBg{opacity:0;transition:opacity .9s ease}
 #hwBg.on{opacity:1}
 .hw-card{--a:0deg;transform:translate(-50%,-50%) translate(calc(cos(var(--a))*33cqw),calc(sin(var(--a))*33cqw))}
-.hw-card[data-a="-90"]{--a:-90deg}.hw-card[data-a="0"]{--a:0deg}.hw-card[data-a="90"]{--a:90deg}.hw-card[data-a="180"]{--a:180deg}
+.hw-card[data-a="-90"]{--a:-90deg}.hw-card[data-a="-18"]{--a:-18deg}.hw-card[data-a="54"]{--a:54deg}.hw-card[data-a="126"]{--a:126deg}.hw-card[data-a="198"]{--a:198deg}
 
 /* ===== الأذان ===== */
 .adhrow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 8px;direction:rtl}
@@ -947,6 +947,12 @@ main{padding-bottom:150px}
 #rub-fish #fishrow b,#rub-fish #fishrow small{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
 #rub-fish #fishrow b{font-size:clamp(.88rem,4.4vw,1.15rem)}
 #rub-fish #fishrow small{font-size:clamp(.74rem,3.6vw,.9rem)}
+.hw-store{transition:filter .5s}
+.hw-store.gray{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) grayscale(1) brightness(.85)}
+.hw-store.on{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.hw-store::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 1.1cqw #f5c451,inset 0 0 0 1.8cqw rgba(8,28,70,.9),inset 0 0 0 2.2cqw rgba(245,196,81,.7)}
+.hw-store .hw-soon{position:absolute;inset:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.4cqw;font-weight:800;line-height:1.35;color:#ffd45a;background:radial-gradient(circle at 50% 28%,#2c64c4,#0c2a68 70%,#081c48);text-shadow:0 .4cqw .8cqw rgba(0,0,0,.7);opacity:0;transition:opacity .25s;pointer-events:none}
+.hw-store.on .hw-soon{opacity:1}
 #fishcard .fc-tabs{display:none!important}
 #rubs .rub[data-k] .tiderow>div:not(.tt):not(.pdef){background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.28)!important;box-shadow:none!important}
 #rubs .rub[data-k] .tiderow>div:not(.tt):not(.pdef) small,#rubs .rub[data-k] .tiderow>div:not(.tt):not(.pdef) b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
@@ -1065,7 +1071,7 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 </head>
 <body>
 <div id="tickBar" role="marquee" aria-label="تنبيه"><div class="tk"><span><b>هام جدا:</b> هذه هي النسخة الأولى من تطبيقنا، وما زلنا نعمل على تطويره وتحسين خدماته وإضافة المزيد من المميزات لتقديم تجربة أفضل لكم. شكرًا لثقتكم ودعمكم، والقادم أفضل بإذن الله.</span><span aria-hidden="true"><b>هام جدا:</b> هذه هي النسخة الأولى من تطبيقنا، وما زلنا نعمل على تطويره وتحسين خدماته وإضافة المزيد من المميزات لتقديم تجربة أفضل لكم. شكرًا لثقتكم ودعمكم، والقادم أفضل بإذن الله.</span></div></div>
-<div id="home"><div id="hwShade"></div><div class="hw-foot">الإصدار 1.0.3 · <bdi id="hwDate">08/12/2026</bdi> | جميع الحقوق محفوظة<br>SIDI IFNI OUTDOOR 2026</div><div class="hw-stage"><div class="hw-logo-wrap"><video class="hw-logo" role="img" aria-label="SIDI IFNI OUTDOOR" muted loop playsinline webkit-playsinline preload="none" poster="assets/i_logo3.webp" src="assets/v_logo3.mp4"></video></div><h1 class="hw-title">SIDI IFNI OUTDOOR<small>نشاط الأسماك وحالة البحر والجو</small></h1><div class="hw-clock" id="hwClock" aria-live="off"><span class="hw-time" id="hwTime">--:--</span><div class="hw-dates"><span id="hwHij"><small>التاريخ الهجري</small><b></b></span><span id="hwGre"><small>التاريخ الميلادي</small><b></b></span></div></div><div class="hw-cross" id="hwCross"><img class="hw-wheel" id="hwWheel" alt="" draggable="false" src="assets/i_c485e594ac.webp"><button type="button" class="hw-card" data-go="fc" data-a="-90" aria-label="قسم التوقعات، حالة البحر والطقس"><video id="hwWx" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_f8324fbb7f.webp" src="assets/v_619f0eb20d.mp4"></video></button><button type="button" class="hw-card" data-go="map" data-a="0" aria-label="الخرائط، مواقع الصيد"><video id="hwMap" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_a68b670720.webp" src="assets/v_61466eae5c.mp4"></video></button><button type="button" class="hw-card" data-go="kit" data-a="90" aria-label="معدات الصيد بالقصبة، قائمة التحقق"><video id="hwKit" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_fbd3d45cc0.webp" src="assets/v_1e989e2777.mp4"></video></button><button type="button" class="hw-card" data-go="pray" data-a="180" aria-label="مواقيت الصلاة، سيدي إفني والنواحي"><video id="hwPray" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_pray_emblem.webp" src="assets/v_pray_emblem.mp4"></video></button></div><div class="hw-quote" id="hwQuote"><div class="hw-qh">❝ مقولة اليوم ❞</div><div class="hw-qt" id="hwQT"></div></div></div></div>
+<div id="home"><div id="hwShade"></div><div class="hw-foot">الإصدار 1.0.3 · <bdi id="hwDate">08/12/2026</bdi> | جميع الحقوق محفوظة<br>SIDI IFNI OUTDOOR 2026</div><div class="hw-stage"><div class="hw-logo-wrap"><video class="hw-logo" role="img" aria-label="SIDI IFNI OUTDOOR" muted loop playsinline webkit-playsinline preload="none" poster="assets/i_logo3.webp" src="assets/v_logo3.mp4"></video></div><h1 class="hw-title">SIDI IFNI OUTDOOR<small>نشاط الأسماك وحالة البحر والجو</small></h1><div class="hw-clock" id="hwClock" aria-live="off"><span class="hw-time" id="hwTime">--:--</span><div class="hw-dates"><span id="hwHij"><small>التاريخ الهجري</small><b></b></span><span id="hwGre"><small>التاريخ الميلادي</small><b></b></span></div></div><div class="hw-cross" id="hwCross"><img class="hw-wheel" id="hwWheel" alt="" draggable="false" src="assets/i_c485e594ac.webp"><button type="button" class="hw-card" data-go="fc" data-a="-90" aria-label="قسم التوقعات، حالة البحر والطقس"><video id="hwWx" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_f8324fbb7f.webp" src="assets/v_619f0eb20d.mp4"></video></button><button type="button" class="hw-card" data-go="map" data-a="-18" aria-label="الخرائط، مواقع الصيد"><video id="hwMap" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_a68b670720.webp" src="assets/v_61466eae5c.mp4"></video></button><button type="button" class="hw-card" data-go="kit" data-a="126" aria-label="معدات الصيد بالقصبة، قائمة التحقق"><video id="hwKit" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_fbd3d45cc0.webp" src="assets/v_1e989e2777.mp4"></video></button><button type="button" class="hw-card" data-go="pray" data-a="198" aria-label="مواقيت الصلاة، سيدي إفني والنواحي"><video id="hwPray" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_pray_emblem.webp" src="assets/v_pray_emblem.mp4"></video></button><button type="button" class="hw-card hw-store" data-go="store" data-a="54" aria-label="متجر معدات الصيد، قريبا إن شاء الله"><video id="hwStoreV" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_store.webp" src="assets/v_store.mp4"></video><span class="hw-soon" aria-live="polite">قريبا<br>إن شاء الله</span></button></div><div class="hw-quote" id="hwQuote"><div class="hw-qh">❝ مقولة اليوم ❞</div><div class="hw-qt" id="hwQT"></div></div></div></div>
 <script>(function(){var e=document.getElementById("hwDate"),d=new Date(document.lastModified);
 /* no Last-Modified header => browser returns "now": keep the written date */
 if(!e||isNaN(d)||Math.abs(Date.now()-d)<5000)return;
@@ -2158,7 +2164,7 @@ function initAudio(){if(ac){if(ac.state==="suspended")ac.resume();startTick();re
 function sound(v){if(!ac||!gain)return;clearTimeout(idleT);var lv=v<.03?0:Math.min(1,v/.4)*.85;if(lv>0&&ac.state==="suspended")ac.resume();gain.gain.setTargetAtTime(lv,ac.currentTime,.06);
  if(lv===0)idleT=setTimeout(function(){if(ac&&ac.state==="running")ac.suspend()},900)}
 function cancel(){cancelAnimationFrame(raf)}
-function snap(){var from=phi,to=Math.round(phi/90)*90,t0=performance.now(),dur=380;sound(0);
+function snap(){var from=phi,to=Math.round(phi/72)*72,t0=performance.now(),dur=380;sound(0);
  (function s(now){var k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);phi=from+(to-from)*e;render();if(k<1)raf=requestAnimationFrame(s);else{phi=to%360;render()}})(t0)}
 function inertia(){cancel();var last=performance.now();
  (function step(now){var dt=Math.min(40,now-last);last=now;if(Math.abs(vel)>.012){phi+=vel*dt;vel*=Math.exp(-dt/320);render();sound(Math.abs(vel));raf=requestAnimationFrame(step)}else snap()})(last)}
@@ -2169,13 +2175,14 @@ function go(g){try{closeSpotMenu()}catch(e){}try{if(inDetail)closeDetail()}catch
  else{setView(g);window.scrollTo(0,0)}}
 function hide(){H.hidden=true;document.body.style.overflow="";sound(0)}
 window.showHome=function(){try{if(typeof closeSpotMenu==="function")closeSpotMenu()}catch(e){}H.hidden=false;document.body.style.overflow="hidden";window.scrollTo(0,0);size();render()};
-function open(c){c.classList.add("press");setTimeout(function(){c.classList.remove("press");hide();go(c.dataset.go)},170)}
+function open(c){if(c.dataset.go==="store"){storeSoon(c);return}c.classList.add("press");setTimeout(function(){c.classList.remove("press");hide();go(c.dataset.go)},170)}
 cross.addEventListener("pointerdown",function(e){if(e.button>0)return;initAudio();cancel();var r=cross.getBoundingClientRect();
  drag={id:e.pointerId,cx:r.left+r.width/2,cy:r.top+r.height/2,x0:e.clientX,y0:e.clientY,moved:0,t:performance.now(),card:e.target.closest(".hw-card"),wt:!e.target.closest(".hw-card")&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<wheel.offsetWidth*.48};drag.a=ang(e);vel=0;try{cross.setPointerCapture(e.pointerId)}catch(_){}});
 cross.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var a=ang(e),d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;drag.a=a;
  var now=performance.now(),dt=Math.max(1,now-drag.t);drag.t=now;drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0));
  if(drag.moved>10){phi+=d;vel=vel*.6+(d/dt)*.4;render();sound(Math.abs(vel))}});
 function toast(t){var el=document.getElementById("hwToast");if(!el){el=document.createElement("div");el.id="hwToast";document.body.appendChild(el)}el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2200)}
+var stT=0;function storeSoon(c){c.classList.remove("gray");c.classList.add("on");clearTimeout(stT);stT=setTimeout(function(){c.classList.remove("on");c.classList.add("gray")},2400)}
 var refreshing=false;
 function refreshApp(){if(refreshing)return;refreshing=true;cancel();vel=.55;inertia();
  if(navigator.onLine===false){toast("لا يوجد اتصال بالإنترنت");setTimeout(function(){refreshing=false},1500);return}
