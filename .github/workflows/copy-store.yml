@@ -1,0 +1,24 @@
+name: Copy store files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: maerchenkonto-ctrl/sidi-ifni
+          path: _src
+      - name: Copy files into Store
+        run: |
+          mkdir -p Store
+          rsync -a --exclude='.git' --exclude='.github' --exclude='index.html' --exclude='sw.js' --exclude='manifest.json' --exclude='order.html' --exclude='README.md' _src/ Store/
+          rm -rf _src
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add Store
+          git commit -m "Copy store assets" || echo "nothing to commit"
+          git push
