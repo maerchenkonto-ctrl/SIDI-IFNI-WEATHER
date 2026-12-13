@@ -730,8 +730,11 @@ footer .cp{padding-bottom:88px;line-height:1.7}
 .mnav:active{transform:translateY(-50%) scale(.92)}
 </style>
 <style id="wx-back">
-.wxb{position:fixed;z-index:55;inset-inline:auto;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#082a52;color:#fff;border:2px solid #f7941d;font:800 15px/1 "Cairo",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent;white-space:nowrap}
-.wxb:active{transform:translateX(-50%) scale(.96)}
+.wxb{position:fixed;z-index:55;left:calc(50% - 32px);bottom:calc(22px + env(safe-area-inset-bottom,0px));width:64px;height:64px;padding:0;border:0;border-radius:50%;overflow:hidden;background:#082a52;display:block;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 2px rgba(247,148,29,.85);-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;opacity:1;transition:opacity .35s ease,transform .18s ease,box-shadow .18s ease}
+.wxb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:50%}
+.wxb.wxb-fade{opacity:.28}
+.wxb:active{transform:scale(.94)}
+.wxb.wxb-drag{opacity:1;transform:scale(1.14);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 3px #f7941d,0 0 22px 6px rgba(247,148,29,.55);transition:transform .18s ease,box-shadow .18s ease}
 .wxb:focus-visible{outline:3px solid #f7941d;outline-offset:3px}
 html.panel-open .wxb{display:none!important}
 </style>
@@ -953,7 +956,7 @@ go(0);rs()})})();</script>
 </div></section>
 <footer><div class="w fg"><div class="fb"><b>SIDI IFNI OUTDOOR</b><span>Sidi Ifni, Maroc</span></div><div class="fl"><a href="#shop" data-t="nShop"></a><a href="#contact" data-t="nCt"></a><a href="https://www.facebook.com/share/1DrwnDekTL/" target="_blank" rel="noopener">Facebook</a><a href="#lg1" data-lgo="1" data-t="lgA"></a><a href="#lg2" data-lgo="2" data-t="lgB"></a><a href="#lg3" data-lgo="3" data-t="lgC"></a><a href="#lg4" data-lgo="4" data-t="lgD"></a></div></div><div class="w cp">© 2026 SIDI IFNI Outdoor · <a href="https://orangefreesounds.com/seagulls-sound/" target="_blank" rel="noopener">Seagulls sound — Orange Free Sounds (CC BY 4.0)</a></div></footer>
 
-<a class="wxb" id="wxb" href="../" aria-label="Météo / الطقس"><span aria-hidden="true">🌤️</span><span data-t="wxb"></span></a>
+<a class="wxb" id="wxb" href="../" aria-label="Météo / الطقس" draggable="false"><video src="wx_btn.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" onerror="this.outerHTML='<span style=&quot;font-size:30px;display:grid;place-items:center;height:100%&quot;>🌤️</span>'"></video></a>
 <a class="fw" id="w3" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div id="ov"></div>
 <aside id="dr"><div class="dh"><span data-t="cartT"></span><button id="x" aria-label="Close">×</button></div>
@@ -1961,6 +1964,68 @@ setTimeout(function(){t.classList.add("tw-on");sb.classList.add("tw-on")},12000)
   var d=g("dr");
   if(d&&d.classList.contains("on"))open_(false);else closeDet();
   sch()});
+})();
+</script>
+<script id="wxb-js">
+(function(){
+var b=document.getElementById("wxb");if(!b)return;
+var S=64,KEY="wxbpos",timer=null,drag=false,sx=0,sy=0,ox=0,oy=0,pid=null,swallow=false,fadeT=null;
+function W(){return document.documentElement.clientWidth}
+function H(){return document.documentElement.clientHeight}
+function clamp(v,a,z){return Math.max(a,Math.min(z,v))}
+function place(l,t){
+ l=clamp(l,4,W()-S-4);t=clamp(t,4,H()-S-4);
+ b.style.left=l+"px";b.style.top=t+"px";b.style.bottom="auto";b.style.right="auto";
+ return [l,t]}
+function load(){
+ try{var p=JSON.parse(SS.get(KEY)||"null");
+  if(p&&typeof p.x==="number"&&typeof p.y==="number")place(p.x*(W()-S),p.y*(H()-S))}catch(e){}}
+function save(l,t){
+ try{SS.set(KEY,JSON.stringify({x:l/Math.max(1,W()-S),y:t/Math.max(1,H()-S)}))}catch(e){}}
+load();
+window.addEventListener("resize",function(){if(b.style.top){var r=b.getBoundingClientRect();place(r.left,r.top)}});
+
+/* ضغطة مطولة => تحريك */
+b.addEventListener("pointerdown",function(e){
+ if(e.pointerType==="mouse"&&e.button!==0)return;
+ pid=e.pointerId;sx=e.clientX;sy=e.clientY;
+ var r=b.getBoundingClientRect();ox=r.left;oy=r.top;
+ clearTimeout(timer);
+ timer=setTimeout(function(){
+  drag=true;swallow=true;b.classList.add("wxb-drag");
+  try{b.setPointerCapture(pid)}catch(_){}
+  if(navigator.vibrate)try{navigator.vibrate(25)}catch(_){}
+ },450)});
+b.addEventListener("pointermove",function(e){
+ if(e.pointerId!==pid)return;
+ var dx=e.clientX-sx,dy=e.clientY-sy;
+ if(!drag){if(Math.abs(dx)>10||Math.abs(dy)>10)clearTimeout(timer);return}
+ e.preventDefault();place(ox+dx,oy+dy)});
+function end(e){
+ if(e&&e.pointerId!==pid)return;
+ clearTimeout(timer);
+ if(drag){var r=b.getBoundingClientRect();var p=place(r.left,r.top);save(p[0],p[1]);
+  drag=false;b.classList.remove("wxb-drag");
+  setTimeout(function(){swallow=false},350)}
+ pid=null}
+b.addEventListener("pointerup",end);
+b.addEventListener("pointercancel",end);
+b.addEventListener("contextmenu",function(e){e.preventDefault()});
+b.addEventListener("dragstart",function(e){e.preventDefault()});
+b.addEventListener("click",function(e){if(swallow||drag){e.preventDefault();e.stopPropagation()}},true);
+
+/* شفافية عند السكرول */
+function fade(){
+ if(drag)return;
+ b.classList.add("wxb-fade");
+ clearTimeout(fadeT);
+ fadeT=setTimeout(function(){b.classList.remove("wxb-fade")},650)}
+window.addEventListener("scroll",fade,{passive:true});
+document.addEventListener("scroll",fade,{passive:true,capture:true});
+window.addEventListener("touchmove",function(e){if(!b.contains(e.target))fade()},{passive:true});
+
+/* حركة أقل */
+try{if(matchMedia("(prefers-reduced-motion:reduce)").matches){var v=b.querySelector("video");if(v)v.removeAttribute("autoplay"),v.pause()}}catch(e){}
 })();
 </script>
 </body>
