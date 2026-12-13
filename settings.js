@@ -9,20 +9,22 @@ window.SIDI_SETTINGS = {
      false = كيبان "قريبا إن شاء الله"
      true  = كيحل المتجر */
   store: false,
-
+/*store: false,*/
+   
   /* شاشة العلم المغربي عند فتح التطبيق:
      true = كتبان | false = ما كتبانش */
   splash: true,
 
   /* واش تبان فكل فتح للتطبيق؟
      false = مرة وحدة فاليوم | true = فكل مرة */
-  splashEveryTime: true,
+  splashEveryTime: false,
+/*splashEveryTime: false,*/
 
   /* صوت رفرفة العلم:
      true = مفعل | false = مسدود */
   sound: true,
 
   /* قوة الصوت: رقم بين 0 و 1 (مثلا 0.5 = النص) */
-  volume: 1
+  volume: 0.5
 
 };
