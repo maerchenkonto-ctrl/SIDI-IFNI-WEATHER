@@ -730,7 +730,7 @@ footer .cp{padding-bottom:88px;line-height:1.7}
 .mnav:active{transform:translateY(-50%) scale(.92)}
 </style>
 <style id="wx-back">
-.wxb{position:fixed;z-index:55;--wxs:130px;left:calc(50% - var(--wxs)/2);bottom:calc(22px + env(safe-area-inset-bottom,0px));width:var(--wxs);height:var(--wxs);padding:0;border:0;border-radius:50%;overflow:hidden;background:#082a52;display:block;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 2px rgba(247,148,29,.85);-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;opacity:1;transition:opacity .35s ease,transform .18s ease,box-shadow .18s ease}
+.wxb{position:fixed;z-index:55;--wxs:110px;left:calc(50% - var(--wxs)/2);bottom:calc(22px + env(safe-area-inset-bottom,0px));width:var(--wxs);height:var(--wxs);padding:0;border:0;border-radius:50%;overflow:hidden;background:#082a52;display:block;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 2px rgba(247,148,29,.85);-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;opacity:1;transition:opacity .35s ease,transform .18s ease,box-shadow .18s ease}
 .wxb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:50%}
 .wxb.wxb-fade{opacity:.28}
 .wxb:active{transform:scale(.94)}
@@ -1969,7 +1969,7 @@ setTimeout(function(){t.classList.add("tw-on");sb.classList.add("tw-on")},12000)
 <script id="wxb-js">
 (function(){
 var b=document.getElementById("wxb");if(!b)return;
-var S=b.offsetWidth||130,KEY="wxbpos",timer=null,drag=false,sx=0,sy=0,ox=0,oy=0,pid=null,swallow=false,fadeT=null;
+var S=b.offsetWidth||110,KEY="wxbpos",timer=null,drag=false,sx=0,sy=0,ox=0,oy=0,pid=null,swallow=false,fadeT=null;
 function W(){return document.documentElement.clientWidth}
 function H(){return document.documentElement.clientHeight}
 function clamp(v,a,z){return Math.max(a,Math.min(z,v))}
