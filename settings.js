@@ -20,7 +20,7 @@ window.SIDI_SETTINGS = {
 
   /* صوت رفرفة العلم:
      true = مفعل | false = مسدود */
-  sound: true,
+  sound: false,
 
   /* قوة الصوت: رقم بين 0 و 1 (مثلا 0.5 = النص) */
   volume: 0.8
