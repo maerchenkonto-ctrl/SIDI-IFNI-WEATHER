@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://tile.openstreetmap.org https://server.arcgisonline.com https://*.basemaps.cartocdn.com; media-src 'self'; connect-src 'self' https://firestore.googleapis.com https://ipwho.is https://api.open-meteo.com https://marine-api.open-meteo.com https://router.project-osrm.org https://routing.openstreetmap.de; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="settings.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="msapplication-navbutton-color" content="#000000">
@@ -1068,8 +1069,78 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 <link rel="manifest" href="manifest.json">
 
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<style id="flag-splash-css">
+#flagSplash[hidden]{display:none!important}
+#flagSplash{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,28px);background:#061a38;color:#fff;overflow:hidden;touch-action:none;opacity:1;transition:opacity .7s ease;font-family:'Readex Pro',Cairo,Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#flagSplash.out{opacity:0;pointer-events:none}
+#flagSplash .fs-bg{position:absolute;inset:-40px;background:url(assets/flag_poster.webp) center/cover no-repeat;filter:blur(32px) brightness(.48) saturate(1.15);transform:scale(1.1)}
+#flagSplash .fs-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,56,.55),rgba(6,26,56,.15) 45%,rgba(6,26,56,.6))}
+#flagSplash>*:not(.fs-bg){position:relative;z-index:1}
+#flagSplash .fs-top{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:fsUp .9s cubic-bezier(.16,1,.3,1) .15s both}
+#flagSplash .fs-logo{width:clamp(84px,24vw,116px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #e8c15a;box-shadow:0 0 0 6px rgba(232,193,90,.18),0 14px 38px rgba(0,0,0,.5)}
+#flagSplash .fs-name{font-weight:800;font-size:clamp(20px,6vw,30px);letter-spacing:.14em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#flagSplash .fs-wel{font-weight:600;font-size:clamp(16px,4.4vw,22px);color:#e8c15a}
+#flagSplash .fs-vid{display:block;width:min(100%,640px);aspect-ratio:16/9;object-fit:contain;background:transparent;animation:fsFade 1s ease .1s both}
+#flagSplash .fs-type{position:relative;display:inline-block;font-weight:800;font-size:clamp(26px,7.6vw,42px);line-height:1.5;color:#e8c15a;text-shadow:0 0 18px rgba(232,193,90,.45),0 2px 10px rgba(0,0,0,.55);min-height:1.5em}
+#flagSplash .fs-ghost{display:block;visibility:hidden;white-space:nowrap}
+#flagSplash .fs-live{position:absolute;top:0;inset-inline-start:0;white-space:nowrap}
+#flagSplash .fs-cur{display:inline-block;width:3px;height:1.05em;margin-inline-start:5px;vertical-align:-.15em;background:#e8c15a;animation:fsBlink .8s steps(1) infinite}
+#flagSplash .fs-skip,#flagSplash .fs-snd{position:absolute;z-index:3;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.35);color:#fff;font:700 15px/1 inherit;font-family:inherit;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px)}
+#flagSplash .fs-skip{top:calc(env(safe-area-inset-top,0px) + 16px);inset-inline-end:16px;padding:11px 20px}
+#flagSplash .fs-snd{bottom:calc(env(safe-area-inset-bottom,0px) + 44px);left:50%;transform:translateX(-50%);width:54px;height:54px;font-size:24px;padding:0;display:grid;place-items:center}
+#flagSplash .fs-bar{position:absolute;z-index:3;left:12%;right:12%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);height:5px;border-radius:5px;background:rgba(255,255,255,.35);overflow:hidden}
+#flagSplash .fs-bar i{display:block;height:100%;width:100%;background:#e8c15a;transform-origin:left center;transform:scaleX(0);animation:fsBar 6.1s linear .05s forwards}
+#flagSplash .fs-skip:focus-visible,#flagSplash .fs-snd:focus-visible{outline:3px solid #e8c15a;outline-offset:3px}
+@keyframes fsUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fsFade{from{opacity:0}to{opacity:1}}
+@keyframes fsBlink{50%{opacity:0}}
+@keyframes fsBar{to{transform:scaleX(1)}}
+@media (max-height:560px){#flagSplash .fs-wel{display:none}#flagSplash .fs-logo{width:64px}}
+@media (prefers-reduced-motion:reduce){#flagSplash .fs-top,#flagSplash .fs-vid{animation:none}#flagSplash .fs-cur{animation:none}}
+</style>
 </head>
 <body>
+<div id="flagSplash" role="dialog" aria-label="SIDI IFNI OUTDOOR" hidden>
+<div class="fs-bg" aria-hidden="true"></div>
+<button type="button" class="fs-skip" id="fsSkip">تخطي ›</button>
+<div class="fs-top"><img class="fs-logo" src="assets/i_logo3.webp" alt=""><div class="fs-name">SIDI IFNI OUTDOOR</div><div class="fs-wel">مرحبا بك</div></div>
+<video id="fsVid" class="fs-vid" playsinline webkit-playsinline preload="auto" poster="assets/flag_poster.webp" aria-hidden="true"><source src="assets/flag_splash.mp4" type="video/mp4"></video>
+<div class="fs-type" dir="rtl"><span class="fs-ghost" aria-hidden="true">فخورون بمغربيتنا</span><span class="fs-live"><span id="fsTxt"></span><i class="fs-cur" aria-hidden="true"></i></span></div>
+<button type="button" class="fs-snd" id="fsSnd" aria-label="الصوت">🔊</button>
+<div class="fs-bar" aria-hidden="true"><i></i></div>
+</div>
+<script>
+(function(){
+var el=document.getElementById("flagSplash");if(!el)return;
+var S=window.SIDI_SETTINGS||{};
+function kill(){try{if(el.parentNode)el.parentNode.removeChild(el)}catch(e){}}
+try{if(S.store===true){var sb=document.querySelector('[data-go="store"]');if(sb)sb.setAttribute("aria-label","متجر معدات الصيد")}}catch(e){}
+if(S.splash!==true){kill();return}
+var d=new Date(),today=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+if(S.splashEveryTime!==true){try{if(localStorage.getItem("sidi.splashDay")===today){kill();return}}catch(e){}}
+try{localStorage.setItem("sidi.splashDay",today)}catch(e){}
+el.hidden=false;
+var v=document.getElementById("fsVid"),snd=document.getElementById("fsSnd"),live=document.getElementById("fsTxt"),done=false,tm=[];
+function later(f,t){tm.push(setTimeout(f,t))}
+function end(){if(done)return;done=true;tm.forEach(clearTimeout);try{v.pause()}catch(e){}el.classList.add("out");setTimeout(kill,750)}
+document.getElementById("fsSkip").onclick=end;
+v.addEventListener("ended",function(){later(end,1100)});
+later(end,8500);
+/* typing */
+var chars=Array.from("فخورون بمغربيتنا"),i=0,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function type(){if(done)return;i++;live.textContent=chars.slice(0,i).join("");if(i<chars.length)later(type,150)}
+if(reduce){live.textContent=chars.join("")}else{later(type,1400)}
+/* sound */
+var vol=Number(S.volume);if(!(vol>=0&&vol<=1))vol=0.8;v.volume=vol;
+var wantSound=S.sound!==false;v.muted=!wantSound;
+function icon(){snd.textContent=v.muted?"🔇":"🔊"}
+if(!wantSound){snd.style.display="none"}
+snd.onclick=function(){v.muted=!v.muted;if(!v.muted&&v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){})}icon()};
+v.addEventListener("volumechange",icon);icon();
+var p=v.play();
+if(p&&p.catch)p.catch(function(){v.muted=true;icon();var q=v.play();if(q&&q.catch)q.catch(function(){})});
+})();
+</script>
 <div id="tickBar" role="marquee" aria-label="تنبيه"><div class="tk"><span><b>هام جدا:</b> هذه هي النسخة الأولى من تطبيقنا، وما زلنا نعمل على تطويره وتحسين خدماته وإضافة المزيد من المميزات لتقديم تجربة أفضل لكم. شكرًا لثقتكم ودعمكم، والقادم أفضل بإذن الله.</span><span aria-hidden="true"><b>هام جدا:</b> هذه هي النسخة الأولى من تطبيقنا، وما زلنا نعمل على تطويره وتحسين خدماته وإضافة المزيد من المميزات لتقديم تجربة أفضل لكم. شكرًا لثقتكم ودعمكم، والقادم أفضل بإذن الله.</span></div></div>
 <div id="home"><div id="hwShade"></div><div class="hw-foot">الإصدار 1.0.3 · <bdi id="hwDate">08/12/2026</bdi> | جميع الحقوق محفوظة<br>SIDI IFNI OUTDOOR 2026</div><div class="hw-stage"><div class="hw-logo-wrap"><video class="hw-logo" role="img" aria-label="SIDI IFNI OUTDOOR" muted loop playsinline webkit-playsinline preload="none" poster="assets/i_logo3.webp" src="assets/v_logo3.mp4"></video></div><h1 class="hw-title">SIDI IFNI OUTDOOR<small>نشاط الأسماك وحالة البحر والجو</small></h1><div class="hw-clock" id="hwClock" aria-live="off"><span class="hw-time" id="hwTime">--:--</span><div class="hw-dates"><span id="hwHij"><small>التاريخ الهجري</small><b></b></span><span id="hwGre"><small>التاريخ الميلادي</small><b></b></span></div></div><div class="hw-cross" id="hwCross"><img class="hw-wheel" id="hwWheel" alt="" draggable="false" src="assets/i_c485e594ac.webp"><button type="button" class="hw-card" data-go="fc" data-a="-90" aria-label="قسم التوقعات، حالة البحر والطقس"><video id="hwWx" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_f8324fbb7f.webp" src="assets/v_619f0eb20d.mp4"></video></button><button type="button" class="hw-card" data-go="map" data-a="-18" aria-label="الخرائط، مواقع الصيد"><video id="hwMap" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_a68b670720.webp" src="assets/v_61466eae5c.mp4"></video></button><button type="button" class="hw-card" data-go="kit" data-a="126" aria-label="معدات الصيد بالقصبة، قائمة التحقق"><video id="hwKit" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_fbd3d45cc0.webp" src="assets/v_1e989e2777.mp4"></video></button><button type="button" class="hw-card" data-go="pray" data-a="198" aria-label="مواقيت الصلاة، سيدي إفني والنواحي"><video id="hwPray" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_pray_emblem.webp" src="assets/v_pray_emblem.mp4"></video></button><button type="button" class="hw-card hw-store" data-go="store" data-a="54" aria-label="متجر معدات الصيد، قريبا إن شاء الله"><video id="hwStoreV" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" poster="assets/i_store.webp" src="assets/v_store.mp4"></video><span class="hw-soon" aria-live="polite">قريبا<br>إن شاء الله</span></button></div><div class="hw-quote" id="hwQuote"><div class="hw-qh">❝ مقولة اليوم ❞</div><div class="hw-qt" id="hwQT"></div></div></div></div>
 <script>(function(){var e=document.getElementById("hwDate"),d=new Date(document.lastModified);
@@ -2175,7 +2246,7 @@ function go(g){try{closeSpotMenu()}catch(e){}try{if(inDetail)closeDetail()}catch
  else{setView(g);window.scrollTo(0,0)}}
 function hide(){H.hidden=true;document.body.style.overflow="";sound(0)}
 window.showHome=function(){try{if(typeof closeSpotMenu==="function")closeSpotMenu()}catch(e){}H.hidden=false;document.body.style.overflow="hidden";window.scrollTo(0,0);size();render()};
-function open(c){if(c.dataset.go==="store"){storeSoon(c);return}c.classList.add("press");setTimeout(function(){c.classList.remove("press");hide();go(c.dataset.go)},170)}
+function open(c){if(c.dataset.go==="store"){if((window.SIDI_SETTINGS||{}).store===true){c.classList.add("press");setTimeout(function(){c.classList.remove("press");location.href="Store/"},170)}else{storeSoon(c)}return}c.classList.add("press");setTimeout(function(){c.classList.remove("press");hide();go(c.dataset.go)},170)}
 cross.addEventListener("pointerdown",function(e){if(e.button>0)return;initAudio();cancel();var r=cross.getBoundingClientRect();
  drag={id:e.pointerId,cx:r.left+r.width/2,cy:r.top+r.height/2,x0:e.clientX,y0:e.clientY,moved:0,t:performance.now(),card:e.target.closest(".hw-card"),wt:!e.target.closest(".hw-card")&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<wheel.offsetWidth*.48};drag.a=ang(e);vel=0;try{cross.setPointerCapture(e.pointerId)}catch(_){}});
 cross.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var a=ang(e),d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;drag.a=a;
