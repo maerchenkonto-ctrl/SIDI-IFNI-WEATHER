@@ -25,6 +25,6 @@ window.SIDI_SETTINGS = {
   sound: true,
 
   /* قوة الصوت: رقم بين 0 و 1 (مثلا 0.5 = النص) */
-  volume: 0.5
+  volume: 0.25
 
 };
