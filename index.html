@@ -807,6 +807,7 @@ body{padding-top:calc(var(--tickh) + env(safe-area-inset-top,0px))}
 .hw-quote{margin-top:2cqw;padding:1.6cqw 3cqw 2cqw}
 .hw-qh{font-size:3.1cqw;margin-bottom:.2cqw}
 .hw-qt{font-size:3.5cqw;line-height:1.5}
+.hw-quote.qbg{background-size:cover;background-position:center;background-repeat:no-repeat}
 #hwBg{opacity:0;transition:opacity .9s ease}
 #hwBg.on{opacity:1}
 .hw-card{--a:0deg;transform:translate(-50%,-50%) translate(calc(cos(var(--a))*33cqw),calc(sin(var(--a))*33cqw))}
@@ -1174,7 +1175,7 @@ function tick(){
  var d=new Date(),t;
  try{t=tf.format(d)}catch(e){t=d.toTimeString().slice(0,8)}
  var s=t.split(":");T.innerHTML=s[0]+'<u class="cl">:</u>'+s[1]+"<i>"+s[2]+"</i>";
- var qi=qIdx(d);if(qi!==lastQ){lastQ=qi;if(QT)QT.textContent="\u201c"+QS[qi]+"\u201d"}
+ var qi=qIdx(d);if(qi!==lastQ){lastQ=qi;if(QT){QT.textContent="\u201c"+QS[qi]+"\u201d";var QB=document.getElementById("hwQuote");if(QB){QB.classList.add("qbg");QB.style.backgroundImage="linear-gradient(rgba(8,22,48,.5),rgba(8,22,48,.5)),url(assets/quotes/q"+(qi+1)+".webp)"}}}
  var k=d.getUTCFullYear()+"-"+d.getUTCMonth()+"-"+d.getUTCDate()+"-"+(typeof HOFF!=="undefined"?HOFF:0)+"-"+s[0];
  if(k!==lastDay){lastDay=k;
   try{GR.textContent=gf.format(d)}catch(e){GR.textContent=d.toLocaleDateString()}
