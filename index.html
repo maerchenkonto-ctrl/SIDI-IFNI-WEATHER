@@ -2512,5 +2512,7 @@ function tick(ts){
 requestAnimationFrame(tick);
 })();
 </script>
+<style>.xinfo{display:block;width:100%;height:auto;border-radius:18px;margin:14px 0 4px}</style>
+<script>(function(){const M={fish:"info_fish",wind:"info_wind"},o=renderAll;renderAll=function(){const r=o.apply(this,arguments);try{const p=document.getElementById("panel");if(!p)return r;p.querySelectorAll(".xinfo").forEach(e=>e.remove());if(typeof inDetail!=="undefined"&&inDetail&&M[TAB]){const i=new Image();i.className="xinfo";i.alt="";i.loading="lazy";i.src="assets/"+M[TAB]+".png";p.appendChild(i)}}catch(e){}return r}})()</script>
 </body>
 </html>
