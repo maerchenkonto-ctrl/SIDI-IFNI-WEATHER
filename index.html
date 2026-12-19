@@ -1005,6 +1005,9 @@ main{padding-bottom:150px}
 .wg-scroll{flex:1;overflow:auto;direction:ltr;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .wg-in{position:relative;display:inline-block;min-width:100%}
 .wgnowl{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(40,90,200,.55);z-index:4;pointer-events:none}
+@keyframes wgpulse{0%,100%{opacity:.55;box-shadow:0 0 0 0 rgba(70,140,255,0);width:2px}50%{opacity:1;box-shadow:0 0 12px 5px rgba(70,140,255,.95);width:4px}}
+.wgnowl.pulse{animation:wgpulse .85s ease-in-out 3}
+#wgNow{font-size:.8rem!important;padding:0 12px!important}
 table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.85rem;text-align:center;min-width:0;direction:ltr}
 .wgt th,.wgt td{padding:0;white-space:nowrap;border-radius:0}
 .wgt td{height:30px;box-shadow:inset 0 0 0 1px #f3f4f6;color:#1b2233;font-weight:500;overflow:hidden}
@@ -1313,7 +1316,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 <button type="button" id="backBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button>
 
 <div id="v-wg" hidden role="dialog" aria-modal="true" aria-label="كولشي فواحد">
-  <div class="wg-top"><button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button><div class="wg-ttl"><b>كولشي فواحد</b><button type="button" id="wgSpotBtn" class="wg-spot" aria-haspopup="listbox" aria-expanded="false" aria-label="بدّل المكان"><span id="wgSub"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="wg-tools"><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
+  <div class="wg-top"><button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button><div class="wg-ttl"><b>كولشي فواحد</b><button type="button" id="wgSpotBtn" class="wg-spot" aria-haspopup="listbox" aria-expanded="false" aria-label="بدّل المكان"><span id="wgSub"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="wg-tools"><button type="button" id="wgNow" aria-label="حدّث ومشي للوقت الحالي">الآن</button><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
   <div id="wgMenu" hidden role="listbox" aria-label="الأماكن"></div>
   <div class="wg-days" id="wgDays"></div>
   <div class="wg-scroll" id="wgScroll"></div>
@@ -2377,7 +2380,7 @@ function wgBuild(){
   const R=(label,sub,f)=>`<tr><th class="wgl">${label}${sub?`<small>${sub}</small>`:""}</th>${H.time.map((_,i)=>f(i)).join("")}</tr>`;
   const bf=a=>i=>{const v=a[i],b=bft(v);return b==null?td(i,"#e5e7eb","#555","–"):td(i,BC[b],bink(b),`<span title="${fmt(v)} km/h">${b}</span>`)};
   const P="#e5e7eb";
-  let h=`<div class="wg-in"><table class="wgt" style="--z:${(CW/CW0).toFixed(2)};font-size:${Math.max(.55,Math.min(1.15,.85*CW/CW0)).toFixed(2)}rem"><colgroup><col style="width:${LW}px"><col span="${N}" style="width:${CW}px"></colgroup>`;
+  let h=`<div class="wg-in"><table class="wgt" style="width:${LW+N*CW}px;--z:${(CW/CW0).toFixed(2)};font-size:${Math.max(.55,Math.min(1.15,.85*CW/CW0)).toFixed(2)}rem"><colgroup><col style="width:${LW}px"><col span="${N}" style="width:${CW}px"></colgroup>`;
   h+=`<tr class="h1"><th class="wgl">${B("")}</th>${groups.map(g=>{
       const di=sun.time.indexOf(g.d),dt=new Date(g.d+"T12:00");
       let nm;try{nm=dt.toLocaleDateString("ar-MA-u-nu-latn",{weekday:"long",day:"numeric",month:"numeric"})}catch(e){nm=g.d}
@@ -2409,21 +2412,36 @@ function wgBuild(){
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
   $("wgSub").textContent=state.name;
+  if(isOpen)wgPlace();
   return nw;
+}
+function wgPlace(){
+  const sc=$("wgScroll"),th=sc.querySelector("th.now"),l=sc.querySelector(".wgnowl"),w=sc.querySelector(".wg-in");
+  if(!th||!l||!w)return null;
+  const a=th.getBoundingClientRect(),b=w.getBoundingClientRect();
+  if(!a.width)return null;
+  const x=a.left-b.left+a.width/2;l.style.left=x+"px";return x;
+}
+function wgGoNow(pulse){
+  const sc=$("wgScroll");let x=wgPlace();
+  if(x==null)x=LW+(DATA.n+.5)*CW;
+  sc.scrollTop=0;sc.scrollLeft=Math.max(0,x-(LW+sc.clientWidth)/2);
+  const l=sc.querySelector(".wgnowl");
+  if(l&&pulse){l.classList.remove("pulse");void l.offsetWidth;l.classList.add("pulse");l.onanimationend=()=>l.classList.remove("pulse")}
 }
 function wgOpen(){
   if(!DATA||isOpen)return;
   let nw;try{nw=wgBuild()}catch(e){console.error(e);return}
   isOpen=true;prevOv=document.body.style.overflow;document.body.style.overflow="hidden";
   $("v-wg").hidden=false;
-  const sc=$("wgScroll");sc.scrollTop=0;sc.scrollLeft=Math.max(0,(nw-1)*CW);
+  wgGoNow(true);
   try{history.pushState({wg:1},"")}catch(e){}
 }
 function wgClose(){
   if(!isOpen)return;isOpen=false;$("v-wg").hidden=true;document.body.style.overflow=prevOv;
 }
 window.wgOpen=wgOpen;window.wgIsOpen=()=>isOpen;
-window.wgRefresh=function(){if(!isOpen||!DATA)return;let nw;try{nw=wgBuild()}catch(e){console.error(e);return}const sc=$("wgScroll");sc.scrollTop=0;sc.scrollLeft=Math.max(0,(nw-1)*CW)};
+window.wgRefresh=function(){if(!isOpen||!DATA)return;let nw;try{nw=wgBuild()}catch(e){console.error(e);return}wgGoNow(false)};
 function wgZoom(f){
   const sc=$("wgScroll"),old=CW,c=(sc.scrollLeft+sc.clientWidth/2-LW/2)/old;
   CW=Math.max(CWMIN,Math.min(CWMAX,Math.round(CW*f)));
@@ -2435,6 +2453,9 @@ function wgZoom(f){
   wgZState();
 }
 function wgZState(){$("wgZm").disabled=CW<=CWMIN;$("wgZp").disabled=CW>=CWMAX}
+$("wgNow").onclick=async()=>{const b=$("wgNow");if(b.disabled)return;b.disabled=true;const t=b.textContent;b.textContent="…";
+  try{await load()}catch(e){}
+  b.textContent=t;b.disabled=false;if(isOpen&&DATA)wgGoNow(true)};
 $("wgZm").onclick=()=>wgZoom(1/1.25);
 $("wgZp").onclick=()=>wgZoom(1.25);
 function wgDark(on,save){
