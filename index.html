@@ -1005,9 +1005,9 @@ main{padding-bottom:150px}
 .wg-scroll{flex:1;overflow:auto;direction:ltr;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .wg-in{position:relative;display:inline-block;min-width:100%}
 .wgnowl{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(40,90,200,.55);z-index:4;pointer-events:none}
-@keyframes wgpulse{0%,100%{opacity:.55;box-shadow:0 0 0 0 rgba(70,140,255,0);width:2px}50%{opacity:1;box-shadow:0 0 12px 5px rgba(70,140,255,.95);width:4px}}
+@keyframes wgpulse{0%,100%{opacity:.7;box-shadow:0 0 0 0 rgba(70,140,255,0)}50%{opacity:1;box-shadow:0 0 16px 7px rgba(70,160,255,.95)}}
 .wgnowl.pulse{animation:wgpulse .85s ease-in-out 3}
-#wgNow{font-size:.8rem!important;padding:0 12px!important}
+
 table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.85rem;text-align:center;min-width:0;direction:ltr}
 .wgt th,.wgt td{padding:0;white-space:nowrap;border-radius:0}
 .wgt td{height:30px;box-shadow:inset 0 0 0 1px #f3f4f6;color:#1b2233;font-weight:500;overflow:hidden}
@@ -1059,6 +1059,40 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 #v-wg.dark .wgt td.tdc svg path[stroke="#000"]{stroke:#fff}
 #v-wg.dark .wgnowl{background:rgba(120,170,255,.8)}
 .wg-note{padding:10px 14px 24px;color:#5b6475;font-size:.76rem;direction:rtl;text-align:start;position:sticky;left:0;max-width:100vw;white-space:normal}
+
+/* ===== تصميم بحري عصري لبطاقة كولشي فواحد ===== */
+#v-wg:not(.dark){background:linear-gradient(180deg,#DCEBFA,#EEF5FD)}
+#v-wg:not(.dark) .wg-top{background:linear-gradient(180deg,#0A3680,#1558B8);border:0;position:relative;padding-bottom:22px;margin-bottom:-2px}
+#v-wg:not(.dark) .wg-top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V12C60 0 120 0 190 10C260 20 320 18 380 6V20Z' fill='%23DCEBFA'/%3E%3C/svg%3E");background-size:100% 100%}
+#v-wg:not(.dark) .wg-ttl b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+#v-wg:not(.dark) .wg-spot{background:#E6F1FB;color:#0C447C;border:1px solid #85B7EB;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#v-wg:not(.dark) .wg-spot svg{stroke:#0C447C}
+#v-wg:not(.dark) #wgBack{background:linear-gradient(180deg,#0B3F92,#06306E);border:1.5px solid #3C7BD4;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#v-wg:not(.dark) .wg-tools button{background:linear-gradient(180deg,#fff,#DCEBFA);color:#185FA5;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#v-wg:not(.dark) .wg-days{background:transparent;border:0;padding:8px 10px 10px}
+#v-wg:not(.dark) .wg-days button{background:linear-gradient(180deg,#fff,#E6F1FB);color:#0C447C;border:1px solid #B5D4F4;box-shadow:0 2px 6px rgba(12,68,124,.15);padding:6px 14px;font-size:.84rem}
+#v-wg:not(.dark) .wg-days button.on{background:linear-gradient(180deg,#2F7FE0,#0C447C);color:#fff;border-color:#185FA5}
+.wg-scroll{margin:0 10px 12px;border-radius:18px;border:1px solid #B5D4F4;background:#fff;box-shadow:0 6px 18px rgba(12,68,124,.18)}
+#v-wg.dark .wg-scroll{border-color:#222;box-shadow:none;background:#000}
+#v-wg:not(.dark) .wgt th.wgl,#v-wg:not(.dark) .wgt tr.h1 th,#v-wg:not(.dark) .wgt tr.h2 th{background:#fff;color:#0B2E63}
+#v-wg:not(.dark) .wgt th.wgl small{color:#5A78A5}
+#v-wg:not(.dark) .wgt tr.h1 th{box-shadow:inset 2px 0 0 #85B7EB,inset 0 -1px 0 #E1EBF7}
+#v-wg:not(.dark) .wgt tr.h1 th.wgl{box-shadow:none}
+#v-wg:not(.dark) .wgt tr.h2 th{box-shadow:inset 0 -1px 0 #E1EBF7;color:#3C5F8F}
+#v-wg:not(.dark) .wgt tr.h2 th.now{background:linear-gradient(180deg,#2F7FE0,#185FA5);color:#fff;border-radius:8px 8px 0 0}
+#v-wg:not(.dark) .wgt td{box-shadow:inset 0 0 0 1.5px #fff;border-radius:7px}
+#v-wg:not(.dark) .wgt td.wgd{box-shadow:inset 2px 0 0 #85B7EB,inset 0 0 0 1.5px #fff}
+#v-wg:not(.dark) .wgt td.tdc{box-shadow:none;border-radius:0;background:#fff}
+#v-wg:not(.dark) .wgt tr.wgsp th,#v-wg:not(.dark) .wgt tr.wgsp td{background:#DCEBFA;height:10px;box-shadow:none;border-radius:0}
+#v-wg.dark .wgt tr.wgsp th,#v-wg.dark .wgt tr.wgsp td{background:#14213a;height:10px;box-shadow:none}
+.wgt td.tdc svg path[stroke="#000"]{stroke:#0C447C}
+#v-wg:not(.dark) .wgt td.tdc svg text{fill:#0B2E63}
+#v-wg:not(.dark) .wgnowl{width:3px;margin-left:-1.5px;background:#185FA5;border-radius:2px;box-shadow:0 0 10px 2px rgba(24,95,165,.45)}
+#v-wg.dark .wgnowl{box-shadow:0 0 10px 2px rgba(120,170,255,.5)}
+#v-wg:not(.dark) .wg-note{color:#3C5F8F}
+#wgNow{position:absolute;left:16px;bottom:24px;z-index:30;height:42px;min-width:0;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#2F7FE0,#0C447C)!important;color:#fff!important;border:1.5px solid #85B7EB!important;box-shadow:0 5px 16px rgba(12,68,124,.5)!important;font-size:.92rem;font-weight:800}
+#wgNow:active{transform:scale(.96)}
+
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
 /* بطاقة كولشي فواحد: ذهبية ولامعة */
 #rubs #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
@@ -2360,7 +2394,7 @@ function tideSvg(N,nw){
   const segs=[];let cur=[];
   c.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([X(i),Y(v)])});
   if(cur.length)segs.push(cur);
-  let g=`<defs><linearGradient id="wgGu" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mx)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#6dff3a"/><stop offset="1" stop-color="#6dff3a" stop-opacity="0"/></linearGradient><linearGradient id="wgGd" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mn)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#e5251f"/><stop offset="1" stop-color="#e5251f" stop-opacity="0"/></linearGradient><clipPath id="wgCu"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="wgCd"><rect x="0" y="${y0}" width="${W}" height="${Ht-y0}"/></clipPath></defs>`;
+  let g=`<defs><linearGradient id="wgGu" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mx)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#378ADD"/><stop offset="1" stop-color="#378ADD" stop-opacity="0"/></linearGradient><linearGradient id="wgGd" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mn)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#7C8CF0"/><stop offset="1" stop-color="#7C8CF0" stop-opacity="0"/></linearGradient><clipPath id="wgCu"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="wgCd"><rect x="0" y="${y0}" width="${W}" height="${Ht-y0}"/></clipPath></defs>`;
   for(let i=0;i<N;i+=24)g+=`<line x1="${i*CW}" y1="0" x2="${i*CW}" y2="${Ht}" stroke="#8d97ab" stroke-width="2"/>`;
   g+=`<line x1="0" y1="${y0}" x2="${W}" y2="${y0}" stroke="#9aa3b5" stroke-width="1" stroke-dasharray="4 4"/>`;
   segs.forEach(sg=>{if(sg.length<2)return;const d=smooth(sg),a=d+` L${sg[sg.length-1][0].toFixed(1)} ${y0.toFixed(1)} L${sg[0][0].toFixed(1)} ${y0.toFixed(1)}Z`;
@@ -2406,14 +2440,21 @@ function wgBuild(){
   h+=R("الضغط","hPa",i=>H.pres[i]==null?td(i,P,"#555","–"):td(i,"#d9dcff","#1b2233",Math.round(H.pres[i])));
   h+=R("الرؤية","km",i=>H.vis[i]==null?td(i,P,"#555","–"):td(i,vcol(H.vis[i]),"#06203f",vtxt(H.vis[i])));
   const ts=has(H.tide)?tideSvg(N,nw):"";
-  if(ts)h+=`<tr><th class="wgl" style="height:200px">المد والجزر<small>MSL</small></th><td class="tdc" colspan="${N}">${ts}</td></tr>`;
+  if(ts)h+=`<tr class="wgsp"><th class="wgl"></th><td colspan="${N}"></td></tr><tr><th class="wgl" style="height:200px">المد والجزر<small>MSL</small></th><td class="tdc" colspan="${N}">${ts}</td></tr>`;
   h+=`</table><div class="wgnowl" style="left:${LW+(nw+.5)*CW}px"></div></div><p class="wg-note">المصدر: <bdi>Open-Meteo</bdi> (الطقس) و<bdi>Open-Meteo</bdi> Marine (البحر)${DATA.td?"، والمد والجزر من نموذج FES2022":""}. توقع نموذج وماشي قياس محلي. الخط الأزرق = الساعة الحالية. سحب الجدول يمين وشمال باش تشوف كاع الأيام.</p>`;
   $("wgScroll").innerHTML=h;
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
   $("wgSub").textContent=state.name;
   if(isOpen)wgPlace();
+  wgDaySync();
   return nw;
+}
+function wgDaySync(){
+  const sc=$("wgScroll"),bs=[].slice.call($("wgDays").children);if(!bs.length)return;
+  const pos=(sc.scrollLeft+(sc.clientWidth-LW)/2)/CW;let k=0;
+  bs.forEach((b,i)=>{if(+b.dataset.i<=pos)k=i});
+  bs.forEach((b,i)=>b.classList.toggle("on",i===k));
 }
 function wgPlace(){
   const sc=$("wgScroll"),th=sc.querySelector("th.now"),l=sc.querySelector(".wgnowl"),w=sc.querySelector(".wg-in");
@@ -2453,6 +2494,7 @@ function wgZoom(f){
   wgZState();
 }
 function wgZState(){$("wgZm").disabled=CW<=CWMIN;$("wgZp").disabled=CW>=CWMAX}
+$("wgScroll").addEventListener("scroll",wgDaySync,{passive:true});
 $("wgNow").onclick=async()=>{const b=$("wgNow");if(b.disabled)return;b.disabled=true;const t=b.textContent;b.textContent="…";
   try{await load()}catch(e){}
   b.textContent=t;b.disabled=false;if(isOpen&&DATA)wgGoNow(true)};
