@@ -1016,7 +1016,7 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wgt th.wgl small{display:block;color:#6a7385;font-size:.66rem}
 .wgt tr.h1 th{position:sticky;top:0;z-index:5;background:#fff;height:46px;font-weight:800;color:#0d3a7c;text-align:left;box-shadow:inset 2px 0 0 #8d97ab,inset 0 -1px 0 #dde1e8;font-size:.82rem;line-height:1.25}
 .wgt tr.h1 th.wgl{z-index:8;box-shadow:none;background:#f3f4f6}
-.wgt tr.h1 .wgdt{display:inline-block;position:sticky;left:108px;padding:4px 6px}
+.wgt tr.h1 .wgdt{display:inline-block;position:sticky;left:86px;padding:4px 6px}
 .wgt tr.h1 small{display:block;font-weight:500;color:#5b6475;font-size:.7rem;direction:ltr}
 .wgt tr.h2 th{position:sticky;top:46px;z-index:5;background:#f3f4f6;height:26px;font-weight:600;color:#4a5366;font-size:.78rem;box-shadow:inset 0 -1px 0 #dde1e8}
 .wgt tr.h2 th.wgl{z-index:8}
@@ -1101,6 +1101,10 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 #v-wg.dark .wgnowl{box-shadow:0 0 6px 1px rgba(120,170,255,.45)}
 .wg-note{padding-bottom:80px}
 .wg-ttl{order:1}
+
+.wgt th.wgl{font-size:.66rem;line-height:1.2;padding:2px 3px}
+.wgt th.wgl small{font-size:.58rem}
+#wgNow{padding:0 10px;height:32px;font-size:.8rem}
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
 /* بطاقة كولشي فواحد: ذهبية ولامعة */
 #rubs #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
@@ -2386,7 +2390,7 @@ tabs.forEach((b,k)=>b.addEventListener("click",()=>{ui(k);panes[k].scrollIntoVie
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-let CW=44;const LW=100,CW0=44,CWMIN=16,CWMAX=88;
+let CW=44;const LW=78,CW0=44,CWMIN=16,CWMAX=88;
 try{const z=+localStorage.getItem("sayd-wgzoom");if(z>=CWMIN&&z<=CWMAX)CW=z}catch(e){}
 const FHM=new Intl.DateTimeFormat("ar-MA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long"});
 let isOpen=false,prevOv="";
