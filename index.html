@@ -1313,7 +1313,8 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 <button type="button" id="backBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button>
 
 <div id="v-wg" hidden role="dialog" aria-modal="true" aria-label="كولشي فواحد">
-  <div class="wg-top"><button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button><div class="wg-ttl"><b>كولشي فواحد</b><small id="wgSub"></small></div><div class="wg-tools"><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
+  <div class="wg-top"><button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button><div class="wg-ttl"><b>كولشي فواحد</b><button type="button" id="wgSpotBtn" class="wg-spot" aria-haspopup="listbox" aria-expanded="false" aria-label="بدّل المكان"><span id="wgSub"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="wg-tools"><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
+  <div id="wgMenu" hidden role="listbox" aria-label="الأماكن"></div>
   <div class="wg-days" id="wgDays"></div>
   <div class="wg-scroll" id="wgScroll"></div>
 </div>
@@ -1356,7 +1357,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const SHOP_URL="#"; // حط هنا رابط الشوب (Netlify)
-const BASE={"سيدي إفني":[29.3797,-10.1731],"بومرسال":[29.3585,-10.1914],"تازروت":[29.295715,-10.236181],"لكريمة":[29.279781,-10.256708],"سيدي وارزك":[29.262092,-10.285893],"أركسيس":[29.23076,-10.32947],"بو لغاسول":[29.22587,-10.3376],"شعبة كريزيمة":[29.21773,-10.34093],"لمهرود":[29.19558,-10.36477],"الشعاب":[29.18331,-10.37706],"شعبة حليليفة":[29.16698,-10.38932],"تختيرة":[29.15707,-10.39737],"توكضيض":[29.0518,-10.4864]};
+const BASE={"سيدي إفني":[29.3797,-10.1731],"بومرسال":[29.3585,-10.1914],"تازروت":[29.295715,-10.236181],"لكريمة":[29.279781,-10.256708],"سيدي وارزك":[29.262092,-10.285893],"أركسيس":[29.23076,-10.32947],"بو لغاسول":[29.22587,-10.3376],"شعبة كريزيمة":[29.21773,-10.34093],"لمهرود":[29.19558,-10.36477],"الشعاب":[29.18331,-10.37706],"شعبة حليليفة":[29.16698,-10.38932],"تختيرة":[29.15707,-10.39737],"شاطئ أسكا":[29.144474,-10.404275],"شاطئ تاكومبا":[29.061998,-10.476024],"توكضيض":[29.0518,-10.4864],"الشاطئ الأبيض":[28.961315,-10.606403]};
 let MINE={};try{MINE=JSON.parse(localStorage.getItem("sayd-spots")||"{}")}catch(e){}
 for(const k of Object.keys(MINE)){const c=MINE[k];if(!Array.isArray(c)||c.length!==2||!isFinite(c[0])||!isFinite(c[1])||Math.abs(c[0])>90||Math.abs(c[1])>180)delete MINE[k]}
 const SPOTS=Object.assign(Object.create(null),BASE,MINE);
@@ -1443,9 +1444,8 @@ const hm=h=>{const t=Math.round(((h%24)+24)%24*60)%1440;return pad(Math.floor(t/
 const mins=s=>+s.slice(11,13)*60+ +s.slice(14,16);
 const r1=n=>n.toFixed(1);
 /* ملفات المد والجزر: "سمية المكان":"assets/<سمية>_tides.json". أي مكان ما كاينش هنا كيستعمل assets/tides.json (سيدي إفني) */
-const TIDE_FILES={};
-const TIDE_DEF="assets/tides.json";
-const tideFile=n=>TIDE_FILES[n]||TIDE_DEF;
+const TIDE_FILES={}; const TIDE_DEF="assets/tides.json",TIDE_S="assets/south_tides.json",TIDE_SLAT=29.15; /* من شاطئ أسكا (29.1445) لتحت: south_tides.json */
+const tideFile=n=>TIDE_FILES[n]||((typeof state!=="undefined"&&state&&state.lat<TIDE_SLAT)?TIDE_S:TIDE_DEF);
 let state={lat:29.3797,lon:-10.1731,name:"سيدي إفني"},DATA=null,D=0,TAB="fish",map=null,layer=null,mapReady=false;
 
 /* ---------- العلوم ---------- */
@@ -1494,7 +1494,7 @@ async function load(){
     const[w,m,tj]=await Promise.all([fetch(wU).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(mU).then(r=>r.ok?r.json():null).catch(()=>null),fetch(tf,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)]);
     if(my!==LREQ)return;
     window.TD=(tj&&tj.h&&tj.t0)?tj:null;
-    window.LERR=0;build(w,m);LAST=Date.now();
+    window.LERR=0;build(w,m);LAST=Date.now();try{window.wgRefresh&&window.wgRefresh()}catch(_){}
   }catch(e){if(my!==LREQ)return;window.LERR=1;try{updNext()}catch(_){}showErr("ما قدرناش نجبدو المعلومات. شوف الإنترنت وعاود.");$("verdict").textContent="ما كاين والو"}
 }
 try{localStorage.removeItem("sayd-wf")}catch(e){}
@@ -2423,6 +2423,7 @@ function wgClose(){
   if(!isOpen)return;isOpen=false;$("v-wg").hidden=true;document.body.style.overflow=prevOv;
 }
 window.wgOpen=wgOpen;window.wgIsOpen=()=>isOpen;
+window.wgRefresh=function(){if(!isOpen||!DATA)return;let nw;try{nw=wgBuild()}catch(e){console.error(e);return}const sc=$("wgScroll");sc.scrollTop=0;sc.scrollLeft=Math.max(0,(nw-1)*CW)};
 function wgZoom(f){
   const sc=$("wgScroll"),old=CW,c=(sc.scrollLeft+sc.clientWidth/2-LW/2)/old;
   CW=Math.max(CWMIN,Math.min(CWMAX,Math.round(CW*f)));
@@ -2678,5 +2679,30 @@ $("cpMagB").onclick=()=>{mode="m";ss("sayd-cp-mode",mode)};$("cpTrueB").onclick=
 window.cpTest=function(h){raw=h;got=true;msg("")};
 })();
 </script>
+<style>
+.wg-spot{max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:2px auto 0;padding:3px 12px;border:1.5px solid #b8c6e6;border-radius:999px;background:#e8edf7;color:#0d3a7c;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.wg-spot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wg-spot svg{width:14px;height:14px;flex:none;transition:transform .2s}.wg-spot[aria-expanded=true] svg{transform:rotate(180deg)}
+#wgMenu{position:fixed;z-index:30;left:50%;transform:translateX(-50%);width:min(88vw,330px);max-height:min(52vh,380px);overflow-y:auto;padding:6px;border:1px solid #c5cfe4;border-radius:16px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35);overscroll-behavior:contain;direction:rtl}
+#wgMenu[hidden]{display:none}
+#wgMenu button{display:flex;width:100%;max-width:none;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:1px 0;padding:8px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#0d3a7c;font:inherit;font-size:.95rem;font-weight:700;text-align:right;cursor:pointer}
+#wgMenu button[aria-selected=true]{background:#fff3d6;border-color:#f0c35c;color:#7a4b00;font-weight:800}
+#wgMenu button[aria-selected=true]::after{content:"✓";font-weight:900}
+#wgMenu button:active{background:#e8edf7}
+#v-wg.dark .wg-spot{background:#1e2b45;border-color:#3a4b70;color:#cfe0ff}
+#v-wg.dark #wgMenu{background:#12203a;border-color:#2c3d63}#v-wg.dark #wgMenu button{color:#dbe6ff}
+#v-wg.dark #wgMenu button[aria-selected=true]{background:#3a2e12;border-color:#a87a1f;color:#ffd27a}
+</style>
+<script>(function(){
+const $=id=>document.getElementById(id),btn=$("wgSpotBtn"),menu=$("wgMenu");if(!btn||!menu)return;
+function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
+function open(){menu.innerHTML=Object.keys(SPOTS).map(k=>`<button type="button" role="option" data-s="${esc(k)}" aria-selected="${k===state.name}">${esc(k)}</button>`).join("");const r=btn.getBoundingClientRect();menu.style.top=(r.bottom+6)+"px";menu.hidden=false;btn.setAttribute("aria-expanded","true");const sel=menu.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"center"})}
+btn.onclick=e=>{e.stopPropagation();menu.hidden?open():close()};
+menu.onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;const n=b.dataset.s,c=SPOTS[n];close();if(!c||n===state.name)return;
+ state={lat:c[0],lon:c[1],name:n};try{$("spot").value=n;renderSpotMenu();if(map)map.panTo(c)}catch(_){}
+ $("wgSub").textContent=n+" …";
+ Promise.resolve(load()).then(()=>{if(window.LERR&&window.wgIsOpen&&wgIsOpen())$("wgSub").textContent=n+" · ما تجبدت المعلومات"})};
+document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest("#wgMenu"))close()});
+$("wgBack").addEventListener("click",close);addEventListener("popstate",close);
+})()</script>
 </body>
 </html>
