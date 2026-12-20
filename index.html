@@ -1106,12 +1106,6 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wgt th.wgl small{font-size:.58rem}
 #wgNow{padding:0 10px;height:32px;font-size:.8rem}
 
-/* ===== صورة خافتة ورا جدول كولشي فواحد ===== */
-#v-wg:not(.dark) .wg-scroll{background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.66)),url(assets/i_wgbg.webp) center/cover no-repeat,#fff}
-#v-wg.dark .wg-scroll{background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),url(assets/i_wgbg.webp) center/cover no-repeat,#000}
-#v-wg:not(.dark) .wgt th.wgl{background:rgba(255,255,255,.93)}
-#v-wg:not(.dark) .wgt tr.h1 th:not(.wgl),#v-wg:not(.dark) .wgt tr.h2 th:not(.wgl):not(.now){background:rgba(255,255,255,.6)}
-#v-wg:not(.dark) .wgt td.tdc{background:transparent}
 /* ===== شرح أسهم الريح ===== */
 .xwl{direction:rtl;background:#fff;border:1px solid #B5D4F4;border-radius:18px;padding:12px 10px;color:#0B2E63;font-size:.85rem;margin:14px 0 4px;box-shadow:0 4px 14px rgba(12,68,124,.12)}
 .xwl h3{margin:0 0 8px;font-size:1rem;font-weight:800;color:#0C447C}
@@ -1127,12 +1121,21 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .xwl .on{background:#FAECE7;color:#712B13}.xwl .of{background:#E1F5EE;color:#085041}.xwl .pa{background:#FAEEDA;color:#633806}
 .xwl .ft{font-size:.72rem;color:#5A78A5;margin-top:8px;line-height:1.6}
 
-/* عمود التسميات والعناوين شفافين باش الصورة تبان */
-#v-wg:not(.dark) .wgt th.wgl{background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);text-shadow:0 0 6px #fff,0 0 3px #fff}
-#v-wg:not(.dark) .wgt tr.h1 th:not(.wgl),#v-wg:not(.dark) .wgt tr.h2 th:not(.wgl):not(.now){background:rgba(255,255,255,.12);text-shadow:0 0 6px #fff,0 0 3px #fff}
-#v-wg:not(.dark) .wgt th.wgl small{color:#2F4F80}
-#v-wg.dark .wgt th.wgl{background:rgba(0,0,0,.3)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-#v-wg.dark .wgt tr.h1 th:not(.wgl),#v-wg.dark .wgt tr.h2 th:not(.wgl):not(.now){background:rgba(0,0,0,.15)!important}
+
+.xwl{overflow:hidden}
+.xwl .xw-i{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px;row-gap:4px;align-items:center;background:#F3F7FC;border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.xwl .xw-a{text-align:center;line-height:0}
+.xwl .xw-n{min-width:0}
+.xwl .xw-n b{display:block;font-weight:800;font-size:.92rem}
+.xwl .xw-n small{display:block;color:#5A78A5;font-size:.74rem;overflow-wrap:anywhere}
+.xwl .tg{margin:0;white-space:nowrap}
+.xwl .xw-d{grid-column:2/-1;font-size:.8rem;color:#3C5F8F;line-height:1.5;overflow-wrap:anywhere}
+.xwl .rule span{min-width:0;overflow-wrap:anywhere}
+
+.wg-ban{position:relative;height:96px;margin:0 10px 10px;border-radius:16px;overflow:hidden;background:#2F7FC9 url(assets/i_wgbg.webp) center 24%/cover no-repeat;box-shadow:0 4px 14px rgba(12,68,124,.25);border:1px solid #B5D4F4;flex:none}
+.wg-ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,48,110,0) 30%,rgba(6,48,110,.72))}
+.wg-ban b{position:absolute;right:12px;bottom:9px;z-index:2;color:#fff;font-size:1.1rem;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.wg-ban span{position:absolute;left:10px;bottom:10px;z-index:2;color:#fff;background:rgba(6,48,110,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:700;white-space:nowrap}
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
 /* بطاقة كولشي فواحد: ذهبية ولامعة */
 #rubs #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
@@ -1393,6 +1396,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
   <div class="wg-top"><div class="wg-ttl"><button type="button" id="wgSpotBtn" class="wg-spot" aria-haspopup="listbox" aria-expanded="false" aria-label="بدّل المكان"><span id="wgSub"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="wg-tools"><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
   <div id="wgMenu" hidden role="listbox" aria-label="الأماكن"></div>
   <div class="wg-days" id="wgDays"></div>
+  <div class="wg-ban" id="wgBan"><b id="wgBanT"></b><span id="wgBanC"></span></div>
   <div class="wg-scroll" id="wgScroll"></div>
   <button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button>
 </div>
@@ -2487,6 +2491,12 @@ function wgBuild(){
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
   $("wgSub").textContent=state.name;
+  try{$("wgBanT").textContent=state.name;
+   const bw=bft(H.wind[nw]),pr=[];
+   if(H.temp[nw]!=null)pr.push(fmt(H.temp[nw])+"°");
+   if(bw!=null)pr.push("ريح "+bw);
+   if(H.wave&&H.wave[nw]!=null)pr.push("موج "+fmt(H.wave[nw],1)+"م");
+   $("wgBanC").textContent=pr.join(" · ");$("wgBanC").hidden=!pr.length}catch(e){}
   if(isOpen)wgPlace();
   wgDaySync();
   return nw;
@@ -2657,7 +2667,7 @@ requestAnimationFrame(tick);
  const A=[[180,"شمال","من الشمال · 0°","pa","موازية للشاطئ","كتجيب موج وتيار بالجنب"],[225,"شمال شرق","من الشمال الشرقي · 45°","of","من البر","كتهدي البحر قرب الشاطئ"],[270,"شرق (الشركي)","من الشرق · 90°","of","من البر","أهدأ بحر وأنقى رؤية"],[315,"جنوب شرق","من الجنوب الشرقي · 135°","of","من البر","كتهدي البحر، وكتولي حارة"],[0,"جنوب (القبلي)","من الجنوب · 180°","pa","موازية للشاطئ","كتسخن الجو وكتزيد الضباب"],[45,"جنوب غرب","من الجنوب الغربي · 225°","on","من البحر","كتدفع الموج والرطوبة للشاطئ"],[90,"غرب (الغربي)","من الغرب · 270°","on","من البحر","موج كبير وخطر على الصخور"],[135,"شمال غرب","من الشمال الغربي · 315°","on","من البحر","كتجيب موج وهواء بارد"]];
  const ar=r=>`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 17-6-4-6 4z" fill="#0B2E63" transform="rotate(${r} 12 12)"/></svg>`;
  const d=document.createElement("div");d.className="xwl";
- d.innerHTML=`<h3>كيفاش نقرا أسهم الريح</h3><div class="rule">${ar(180)}<span>السهم كيبين <b>فين غادية الريح</b>. مثلا سهم لتحت = ريح جاية من الشمال.</span></div><table><colgroup><col style="width:44px"><col style="width:36%"><col></colgroup><tr><th></th><th>الريح</th><th>على ساحل سيدي إفني</th></tr>${A.map(r=>`<tr><td>${ar(r[0])}</td><td><b>${r[1]}</b><small>${r[2]}</small></td><td><span class="tg ${r[3]}">${r[4]}</span><br><small>${r[5]}</small></td></tr>`).join("")}</table><div class="ft">الساحل ديال سيدي إفني كيطل على الغرب (المحيط). التصنيف تقريبي، والريح الجانبية كتخلي الموج يتحرك بالجنب.</div>`;
+ d.innerHTML=`<h3>كيفاش نقرا أسهم الريح</h3><div class="rule">${ar(180)}<span>السهم كيبين <b>فين غادية الريح</b>. مثلا سهم لتحت = ريح جاية من الشمال.</span></div>${A.map(r=>`<div class="xw-i"><div class="xw-a">${ar(r[0])}</div><div class="xw-n"><b>${r[1]}</b><small>${r[2]}</small></div><span class="tg ${r[3]}">${r[4]}</span><div class="xw-d">${r[5]}</div></div>`).join("")}<div class="ft">الساحل ديال سيدي إفني كيطل على الغرب (المحيط). التصنيف تقريبي، والريح الجانبية كتخلي الموج يتحرك بالجنب.</div>`;
  return d}
 (function(){const M={fish:"info_fish",wind:"info_wind"},o=renderAll;renderAll=function(){const r=o.apply(this,arguments);try{const p=document.getElementById("panel");if(!p)return r;p.querySelectorAll(".xinfo,.xwl").forEach(e=>e.remove());if(typeof inDetail!=="undefined"&&inDetail&&M[TAB]){const i=new Image();i.className="xinfo";i.alt="";i.loading="lazy";i.src="assets/"+M[TAB]+".png";p.appendChild(i);if(TAB==="wind")p.appendChild(xwLegend())}}catch(e){}return r}})()</script>
 <style>/* ===== بطاقة البوصلة ===== */
