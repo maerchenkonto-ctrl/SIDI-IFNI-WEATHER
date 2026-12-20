@@ -1136,6 +1136,27 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wg-ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,48,110,0) 30%,rgba(6,48,110,.72))}
 .wg-ban b{position:absolute;right:12px;bottom:9px;z-index:2;color:#fff;font-size:1.1rem;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .wg-ban.car{background-image:url(assets/i_wgbg2.webp);background-position:center 50%;height:auto;aspect-ratio:2.9/1;max-height:190px}
+
+/* ===== بانر فالأعلى + بار التكبير ===== */
+.wg-ban,.wg-ban.car{height:auto;aspect-ratio:2.9/1;max-height:190px;margin:0 0 4px;border:0;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(12,68,124,.3)}
+.wg-ban{background-position:center 26%}
+.wg-ban.car{background-position:center 50%}
+.wg-ban::after{pointer-events:none}
+.wg-ban .wg-spot{position:absolute;right:12px;bottom:12px;z-index:3;margin:0;padding:6px 14px;font-size:.9rem;max-width:70%;background:rgba(255,255,255,.93)!important;color:#0C447C!important;border:1px solid #85B7EB!important;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.wg-ban .wg-spot svg{stroke:#0C447C}
+.wg-dk{position:absolute;left:10px;top:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;max-width:none;min-width:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.wg-zb{position:absolute;right:6px;top:46%;transform:translateY(-50%);z-index:29;width:34px;padding:6px 0;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #B5D4F4;box-shadow:0 4px 14px rgba(12,68,124,.28);display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .3s}
+.wg-zb.dim{opacity:.2}
+.wg-zb button{width:28px;height:28px;min-width:0;max-width:none;border-radius:50%;border:0;background:#E6F1FB;color:#185FA5;font-size:1.15rem;font-weight:800;padding:0;line-height:1;display:flex;align-items:center;justify-content:center}
+.wg-zb button:disabled{opacity:.35}
+.wg-zt{position:relative;width:8px;height:110px;margin:4px 0;border-radius:6px;background:#B5D4F4;touch-action:none}
+.wg-zt::before{content:"";position:absolute;inset:-6px -14px}
+.wg-zt i{position:absolute;left:50%;top:0;width:24px;height:22px;margin-left:-12px;border-radius:999px;background:#185FA5;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#v-wg.dark .wg-zb{background:rgba(20,28,45,.92);border-color:#2c3d63}
+#v-wg.dark .wg-zb button{background:#1b2333;color:#cfe0ff}
+#v-wg.dark .wg-zt{background:#2c3d63}
+#v-wg.dark .wg-zt i{background:#8fb8ff}
+#v-wg.dark .wg-dk{background:rgba(20,28,45,.85);color:#fff}
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
 /* بطاقة كولشي فواحد: ذهبية ولامعة */
 #rubs #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
@@ -1393,11 +1414,11 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 <button type="button" id="backBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button>
 
 <div id="v-wg" hidden role="dialog" aria-modal="true" aria-label="كولشي فواحد">
-  <div class="wg-top"><div class="wg-ttl"><button type="button" id="wgSpotBtn" class="wg-spot" aria-haspopup="listbox" aria-expanded="false" aria-label="بدّل المكان"><span id="wgSub"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="wg-tools"><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><button type="button" id="wgDk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button></div></div>
+  <div class="wg-ban" id="wgBan"><button type="button" id="wgDk" class="wg-dk" aria-label="خلفية سوداء" aria-pressed="false">🌙</button><button type="button" id="wgSpotBtn" class="wg-spot" aria-haspopup="listbox" aria-expanded="false" aria-label="بدّل المكان"><span id="wgSub"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div id="wgMenu" hidden role="listbox" aria-label="الأماكن"></div>
   <div class="wg-days" id="wgDays"></div>
-  <div class="wg-ban" id="wgBan"><b id="wgBanT"></b></div>
   <div class="wg-scroll" id="wgScroll"></div>
+  <div class="wg-zb" id="wgZb" role="group" aria-label="تكبير وتصغير الجدول"><button type="button" id="wgZp" aria-label="كبّر الجدول">+</button><div class="wg-zt" id="wgZt" role="slider" aria-label="حجم الجدول" aria-orientation="vertical"><i id="wgZh"></i></div><button type="button" id="wgZm" aria-label="صغّر الجدول">−</button></div>
   <button type="button" id="wgBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الرجوع</span></button>
 </div>
 <div id="v-cp" hidden role="dialog" aria-modal="true" aria-label="البوصلة">
@@ -2491,7 +2512,7 @@ function wgBuild(){
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
   $("wgSub").textContent=state.name;
-  try{$("wgBanT").textContent=state.name;
+  try{
    $("wgBan").classList.toggle("car",["الشاطئ الأبيض","توكضيض","شاطئ تاكومبا"].indexOf(state.name)>-1)}catch(e){}
   if(isOpen)wgPlace();
   wgDaySync();
@@ -2540,7 +2561,26 @@ function wgZoom(f){
   sc.scrollTop=top;sc.scrollLeft=Math.max(0,c*CW+LW/2-sc.clientWidth/2);
   wgZState();
 }
-function wgZState(){$("wgZm").disabled=CW<=CWMIN;$("wgZp").disabled=CW>=CWMAX}
+function wgZState(){$("wgZm").disabled=CW<=CWMIN;$("wgZp").disabled=CW>=CWMAX;const r=(CW-CWMIN)/(CWMAX-CWMIN),h=$("wgZh");if(h){h.style.top="calc("+((1-r)*100).toFixed(1)+"% - "+((1-r)*22).toFixed(1)+"px)"}$("wgZt").setAttribute("aria-valuenow",Math.round(r*100))}
+function wgSetCW(v){
+  const sc=$("wgScroll"),old=CW,c=(sc.scrollLeft+sc.clientWidth/2-LW/2)/old;
+  CW=Math.max(CWMIN,Math.min(CWMAX,Math.round(v)));
+  if(CW===old){wgZState();return}
+  try{localStorage.setItem("sayd-wgzoom",CW)}catch(e){}
+  const top=sc.scrollTop;
+  try{wgBuild()}catch(e){console.error(e);return}
+  sc.scrollTop=top;sc.scrollLeft=Math.max(0,c*CW+LW/2-sc.clientWidth/2);
+  wgZState();
+}
+/* بار التكبير: لفوق = أكبر، لتحت = أصغر. وكيولي شفاف فاش كتسكرول */
+{const zb=$("wgZb"),zt=$("wgZt"),sc=$("wgScroll");let drag=false,raf=0,ty=0,tm=0;
+ const apply=()=>{raf=0;const r=zt.getBoundingClientRect(),k=1-Math.max(0,Math.min(1,(ty-r.top)/r.height));wgSetCW(CWMIN+k*(CWMAX-CWMIN))};
+ const mv=e=>{ty=e.clientY;if(!raf)raf=requestAnimationFrame(apply)};
+ zt.addEventListener("pointerdown",e=>{drag=true;zb.classList.add("drag");zb.classList.remove("dim");try{zt.setPointerCapture(e.pointerId)}catch(_){}mv(e);e.preventDefault()});
+ zt.addEventListener("pointermove",e=>{if(drag)mv(e)});
+ const up=()=>{drag=false;zb.classList.remove("drag")};
+ zt.addEventListener("pointerup",up);zt.addEventListener("pointercancel",up);
+ sc.addEventListener("scroll",()=>{if(drag)return;zb.classList.add("dim");clearTimeout(tm);tm=setTimeout(()=>zb.classList.remove("dim"),900)},{passive:true})}
 $("wgScroll").addEventListener("scroll",wgDaySync,{passive:true});
 $("wgScroll").addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#wgNow");if(!b||b.disabled)return;b.disabled=true;b.textContent="…";
   try{await load()}catch(err){}
@@ -2815,7 +2855,7 @@ window.cpTest=function(h){raw=h;got=true;msg("")};
 <script>(function(){
 const $=id=>document.getElementById(id),btn=$("wgSpotBtn"),menu=$("wgMenu");if(!btn||!menu)return;
 function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
-function open(){menu.innerHTML=Object.keys(SPOTS).map(k=>`<button type="button" role="option" data-s="${esc(k)}" aria-selected="${k===state.name}">${esc(k)}</button>`).join("");const r=btn.getBoundingClientRect();menu.style.top=(r.bottom+6)+"px";menu.hidden=false;btn.setAttribute("aria-expanded","true");const sel=menu.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"center"})}
+function open(){menu.innerHTML=Object.keys(SPOTS).map(k=>`<button type="button" role="option" data-s="${esc(k)}" aria-selected="${k===state.name}">${esc(k)}</button>`).join("");const r=btn.getBoundingClientRect();menu.style.top=(r.bottom+6)+"px";menu.hidden=false;{const h=menu.offsetHeight;if(r.bottom+6+h>innerHeight-8)menu.style.top=Math.max(8,r.top-h-6)+"px"}btn.setAttribute("aria-expanded","true");const sel=menu.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"center"})}
 btn.onclick=e=>{e.stopPropagation();menu.hidden?open():close()};
 menu.onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;const n=b.dataset.s,c=SPOTS[n];close();if(!c||n===state.name)return;
  state={lat:c[0],lon:c[1],name:n};try{$("spot").value=n;renderSpotMenu();if(map)map.panTo(c)}catch(_){}
