@@ -2536,7 +2536,7 @@ function sunMoonSvg(N,nw){
     const t=ts[k]+STEP*a/(a-b),x=X(t);
     g+=`<circle cx="${x.toFixed(1)}" cy="${y0}" r="3" fill="#94a3b8"/><text class="tmo hl" x="${x.toFixed(1)}" y="${Ht-6}" text-anchor="middle" font-size="12" font-weight="800">${b>a?"طلوع القمر":"غروب القمر"} ${lt(t)}</text>`}
   sun.time.forEach(d=>{const t=ms(d+"T12:00"),x=X(t);if(x<0||x>W)return;const ph=AS.phase(t);
-    g+=moonIc(x,13,8,ph.p)+`<text class="tmo hl" x="${(x+14).toFixed(1)}" y="17" font-size="12" font-weight="800">${MPN(ph.p)} · ${Math.round(ph.f*100)}%</text>`});
+    g+=moonIc(x,13,8,ph.p)+`<text class="tmo hl" x="${(x+14).toFixed(1)}" y="17" font-size="12" font-weight="800">${MPN(ph.p)} \u2066${Math.round(ph.f*100)}%\u2069</text>`});
   if(nw>=0&&nw<N){const tn=ms(H.time[nw]),x=X(tn),s0=AS.sunAlt(tn,la,lo),m0=AS.moonAlt(tn,la,lo),ph=AS.phase(tn),sy=Yv(s0),my=Yv(m0);
     let ry="";for(let k=0;k<8;k++){const a=k*Math.PI/4,c=Math.cos(a),sn=Math.sin(a);ry+=`<line x1="${(x+11*c).toFixed(1)}" y1="${(sy+11*sn).toFixed(1)}" x2="${(x+15*c).toFixed(1)}" y2="${(sy+15*sn).toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`}
     g+=`<g opacity="${s0>=0?1:.5}">${ry}<circle cx="${x.toFixed(1)}" cy="${sy.toFixed(1)}" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/></g>`;
