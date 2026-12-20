@@ -1126,6 +1126,13 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .xwl .tg{display:inline-block;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;margin-bottom:2px}
 .xwl .on{background:#FAECE7;color:#712B13}.xwl .of{background:#E1F5EE;color:#085041}.xwl .pa{background:#FAEEDA;color:#633806}
 .xwl .ft{font-size:.72rem;color:#5A78A5;margin-top:8px;line-height:1.6}
+
+/* عمود التسميات والعناوين شفافين باش الصورة تبان */
+#v-wg:not(.dark) .wgt th.wgl{background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);text-shadow:0 0 6px #fff,0 0 3px #fff}
+#v-wg:not(.dark) .wgt tr.h1 th:not(.wgl),#v-wg:not(.dark) .wgt tr.h2 th:not(.wgl):not(.now){background:rgba(255,255,255,.12);text-shadow:0 0 6px #fff,0 0 3px #fff}
+#v-wg:not(.dark) .wgt th.wgl small{color:#2F4F80}
+#v-wg.dark .wgt th.wgl{background:rgba(0,0,0,.3)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#v-wg.dark .wgt tr.h1 th:not(.wgl),#v-wg.dark .wgt tr.h2 th:not(.wgl):not(.now){background:rgba(0,0,0,.15)!important}
 #rub-all #allrow,#rub-all #wgBtn{display:none!important}
 /* بطاقة كولشي فواحد: ذهبية ولامعة */
 #rubs #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
