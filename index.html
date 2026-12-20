@@ -1086,6 +1086,16 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 #v-wg:not(.dark) .wgt tr.wgsp th,#v-wg:not(.dark) .wgt tr.wgsp td{background:#DCEBFA;height:10px;box-shadow:none;border-radius:0}
 #v-wg.dark .wgt tr.wgsp th,#v-wg.dark .wgt tr.wgsp td{background:#14213a;height:10px;box-shadow:none}
 .wgt td.tdc svg path[stroke="#000"]{stroke:#0C447C}
+#v-wg:not(.dark) .wgt td.tdc svg text.tmx{fill:#15803d}
+#v-wg:not(.dark) .wgt td.tdc svg text.tmn{fill:#b91c1c}
+#v-wg:not(.dark) .wgt td.tdc svg text.tsu{fill:#b45309}
+#v-wg:not(.dark) .wgt td.tdc svg text.tmo{fill:#475569}
+#v-wg.dark .wgt td.tdc svg text.tmx{fill:#4ade80}
+#v-wg.dark .wgt td.tdc svg text.tmn{fill:#f87171}
+#v-wg.dark .wgt td.tdc svg text.tsu{fill:#fbbf24}
+#v-wg.dark .wgt td.tdc svg text.tmo{fill:#cbd5e1}
+.wgt td.tdc svg text.hl{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+#v-wg.dark .wgt td.tdc svg text.hl{stroke:#000}
 #v-wg:not(.dark) .wgt td.tdc svg text{fill:#0B2E63}
 #v-wg:not(.dark) .wgnowl{width:3px;margin-left:-1.5px;background:#185FA5;border-radius:2px;box-shadow:0 0 10px 2px rgba(24,95,165,.45)}
 #v-wg.dark .wgnowl{box-shadow:0 0 10px 2px rgba(120,170,255,.5)}
@@ -2465,11 +2475,11 @@ function tideSvg(N,nw){
   const{H}=DATA,c=H.tide.map(v=>v==null?null:v*100),ok=c.filter(v=>v!=null);
   if(!ok.length)return"";
   let mn=Math.min(...ok,0),mx=Math.max(...ok,0);const pd=(mx-mn)*.12||10;mn-=pd;mx+=pd;
-  const Ht=170,pt=40,pb=40,gh=Ht-pt-pb,Y=v=>pt+gh-(v-mn)/(mx-mn)*gh,X=i=>(i+.5)*CW,y0=Y(0),W=N*CW;
+  const Ht=190,pt=40,pb=60,gh=Ht-pt-pb,Y=v=>pt+gh-(v-mn)/(mx-mn)*gh,X=i=>(i+.5)*CW,y0=Y(0),W=N*CW;
   const segs=[];let cur=[];
   c.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([X(i),Y(v)])});
   if(cur.length)segs.push(cur);
-  let g=`<defs><linearGradient id="wgGu" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mx)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#378ADD"/><stop offset="1" stop-color="#378ADD" stop-opacity="0"/></linearGradient><linearGradient id="wgGd" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mn)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#7C8CF0"/><stop offset="1" stop-color="#7C8CF0" stop-opacity="0"/></linearGradient><clipPath id="wgCu"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="wgCd"><rect x="0" y="${y0}" width="${W}" height="${Ht-y0}"/></clipPath></defs>`;
+  let g=`<defs><linearGradient id="wgGu" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mx)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#22c55e" stop-opacity=".85"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient><linearGradient id="wgGd" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(mn)}" x2="0" y2="${y0}"><stop offset="0" stop-color="#ef4444" stop-opacity=".85"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient><clipPath id="wgCu"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="wgCd"><rect x="0" y="${y0}" width="${W}" height="${Ht-y0}"/></clipPath></defs>`;
   for(let i=0;i<N;i+=24)g+=`<line x1="${i*CW}" y1="0" x2="${i*CW}" y2="${Ht}" stroke="#8d97ab" stroke-width="2"/>`;
   g+=`<line x1="0" y1="${y0}" x2="${W}" y2="${y0}" stroke="#9aa3b5" stroke-width="1" stroke-dasharray="4 4"/>`;
   segs.forEach(sg=>{if(sg.length<2)return;const d=smooth(sg),a=d+` L${sg[sg.length-1][0].toFixed(1)} ${y0.toFixed(1)} L${sg[0][0].toFixed(1)} ${y0.toFixed(1)}Z`;
@@ -2477,10 +2487,63 @@ function tideSvg(N,nw){
   const nd=Math.round(N/24);
   for(let d=0;d<nd;d++){const idx=dayIdx(d);if(idx.length<3)continue;
     tideEvents(idx).forEach(e=>{const x=X(idx[0]+e.t),v=e.v*100,y=Y(v),cm=(v>=0?"+":"")+Math.round(v)+" cm",tm=hm(e.t);
-      g+=e.hi?`<text x="${x.toFixed(1)}" y="${(y-22).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${tm}</text><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="12" fill="#111">${cm}</text>`
-        :`<text x="${x.toFixed(1)}" y="${(y+17).toFixed(1)}" text-anchor="middle" font-size="12" fill="#111">${cm}</text><text x="${x.toFixed(1)}" y="${(y+32).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${tm}</text>`})}
+      g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#185FA5"/>`;
+      g+=e.hi?`<text class="tmx" x="${x.toFixed(1)}" y="${(y-38).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800">المد الأقصى</text><text x="${x.toFixed(1)}" y="${(y-22).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${tm}</text><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="12" fill="#111">${cm}</text>`
+        :`<text x="${x.toFixed(1)}" y="${(y+17).toFixed(1)}" text-anchor="middle" font-size="12" fill="#111">${cm}</text><text x="${x.toFixed(1)}" y="${(y+32).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${tm}</text><text class="tmn" x="${x.toFixed(1)}" y="${(y+47).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800">الجزر الأقصى</text>`})}
+  if(nw>=0&&nw<N&&c[nw]!=null)g+=`<circle cx="${X(nw).toFixed(1)}" cy="${Y(c[nw]).toFixed(1)}" r="7" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>`;
   return`<svg style="width:${W}px;height:${Ht}px" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" direction="ltr" aria-label="منحنى المد والجزر">${g}</svg>`;
 }
+/* ---------- الشمس والقمر (حساب فلكي تقريبي، خدام بلا إنترنت) ---------- */
+const AS=(()=>{
+ const R=Math.PI/180,E=R*23.4397,dd=t=>t/864e5-.5+2440588-2451545;
+ const ra=(l,b)=>Math.atan2(Math.sin(l)*Math.cos(E)-Math.tan(b)*Math.sin(E),Math.cos(l)),de=(l,b)=>Math.asin(Math.sin(b)*Math.cos(E)+Math.cos(b)*Math.sin(E)*Math.sin(l));
+ const sc=d=>{const M=R*(357.5291+.98560028*d),L=M+R*(1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M))+R*102.9372+Math.PI;return{ra:ra(L,0),dec:de(L,0)}};
+ const mc=d=>{const L=R*(218.316+13.176396*d),M=R*(134.963+13.064993*d),F=R*(93.272+13.22935*d),l=L+R*6.289*Math.sin(M),b=R*5.128*Math.sin(F);return{ra:ra(l,b),dec:de(l,b),dist:385001-20905*Math.cos(M)}};
+ const al=(c,d,la,lo)=>{const H=R*(280.16+360.9856235*d)+R*lo-c.ra,p=R*la;return Math.asin(Math.sin(p)*Math.sin(c.dec)+Math.cos(p)*Math.cos(c.dec)*Math.cos(H))};
+ const rf=h=>{if(h<0)h=0;return .0002967/Math.tan(h+.00312536/(h+.08901179))};
+ return{
+  sunAlt:(t,la,lo)=>{const d=dd(t);return al(sc(d),d,la,lo)/R+.833},
+  moonAlt:(t,la,lo)=>{const d=dd(t),h=al(mc(d),d,la,lo);return(h+rf(h)-.133*R)/R},
+  phase:t=>{const d=dd(t),s=sc(d),m=mc(d),sd=149598000,ph=Math.acos(Math.sin(s.dec)*Math.sin(m.dec)+Math.cos(s.dec)*Math.cos(m.dec)*Math.cos(s.ra-m.ra)),inc=Math.atan2(sd*Math.sin(ph),m.dist-sd*Math.cos(ph)),an=Math.atan2(Math.cos(s.dec)*Math.sin(s.ra-m.ra),Math.sin(s.dec)*Math.cos(m.dec)-Math.cos(s.dec)*Math.sin(m.dec)*Math.cos(s.ra-m.ra));return{p:.5+.5*inc*(an<0?-1:1)/Math.PI,f:(1+Math.cos(inc))/2}}
+ }})();
+const MPN=p=>p<.03||p>=.97?"محاق":p<.22?"هلال متزايد":p<.28?"تربيع أول":p<.47?"أحدب متزايد":p<.53?"بدر":p<.72?"أحدب متناقص":p<.78?"تربيع أخير":"هلال متناقص";
+function moonIc(cx,cy,r,p){
+  const c=Math.cos(2*Math.PI*p),rx=(Math.abs(c)*r).toFixed(2),wax=p<.5,sw=wax?(c>0?0:1):(c>0?1:0),X=cx.toFixed(1),Y=cy.toFixed(1),T=(cy-r).toFixed(1),B=(cy+r).toFixed(1);
+  const lit=`M${X} ${T}A${r} ${r} 0 0 ${wax?1:0} ${X} ${B}A${rx} ${r} 0 0 ${sw} ${X} ${T}Z`;
+  return`<circle cx="${X}" cy="${Y}" r="${r}" fill="#3b4a66" stroke="#94a3b8" stroke-width="1"/><path d="${lit}" fill="#f8fafc"/>`;
+}
+function sunMoonSvg(N,nw){
+  const{H,sun}=DATA,off=(DATA.off||0)*1000,la=state.lat,lo=state.lon;
+  const ms=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10),+s.slice(11,13),+(s.slice(14,16)||0))-off;
+  const t0=ms(H.time[0]),W=N*CW,X=t=>((t-t0)/36e5+.5)*CW;
+  const Ht=190,y0=100,UP=72,DN=44,STEP=6e5,n=(N-1)*6,ts=[],sa=[],ma=[];
+  for(let k=0;k<=n;k++){const t=t0+k*STEP;ts.push(t);sa.push(AS.sunAlt(t,la,lo));ma.push(AS.moonAlt(t,la,lo))}
+  let mxA=25;for(let k=0;k<=n;k++){if(sa[k]>mxA)mxA=sa[k];if(ma[k]>mxA)mxA=ma[k]}
+  mxA=Math.min(90,mxA);
+  const kk=UP/mxA,Yv=a=>a>=0?y0-a*kk:y0+Math.min(DN,-a*kk);
+  const P=a=>a.map((v,k)=>(k?"L":"M")+X(ts[k]).toFixed(1)+" "+Yv(v).toFixed(1)).join("");
+  const xe=X(ts[n]),xs=X(ts[0]),lt=t=>hm(((t+off)/36e5)%24);
+  let g=`<defs><linearGradient id="smG" gradientUnits="userSpaceOnUse" x1="0" y1="${y0-UP}" x2="0" y2="${y0}"><stop offset="0" stop-color="#f59e0b" stop-opacity=".55"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".04"/></linearGradient><clipPath id="smU"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="smD"><rect x="0" y="${y0}" width="${W}" height="${Ht-y0}"/></clipPath></defs>`;
+  for(let i=0;i<N;i+=24)g+=`<line x1="${i*CW}" y1="0" x2="${i*CW}" y2="${Ht}" stroke="#8d97ab" stroke-width="2"/>`;
+  g+=`<line x1="0" y1="${y0}" x2="${W}" y2="${y0}" stroke="#9aa3b5" stroke-width="1" stroke-dasharray="4 4"/>`;
+  g+=`<path d="${P(sa)} L${xe.toFixed(1)} ${y0} L${xs.toFixed(1)} ${y0}Z" fill="url(#smG)" clip-path="url(#smU)"/>`;
+  g+=`<path d="${P(sa)}" fill="none" stroke="#f59e0b" stroke-width="2.5" clip-path="url(#smU)"/><path d="${P(sa)}" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 4" opacity=".5" clip-path="url(#smD)"/>`;
+  g+=`<path d="${P(ma)}" fill="none" stroke="#94a3b8" stroke-width="2.2" clip-path="url(#smU)"/><path d="${P(ma)}" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 4" opacity=".55" clip-path="url(#smD)"/>`;
+  sun.time.forEach((d,i)=>{[[sun.sunrise[i],"الشروق"],[sun.sunset[i],"الغروب"]].forEach(([s,nm])=>{
+    if(!s)return;const x=X(ms(s));if(x<0||x>W)return;
+    g+=`<line x1="${x.toFixed(1)}" y1="${y0}" x2="${x.toFixed(1)}" y2="${Ht-34}" stroke="#f59e0b" stroke-opacity=".5" stroke-dasharray="2 3"/><circle cx="${x.toFixed(1)}" cy="${y0}" r="3.5" fill="#f59e0b"/><text class="tsu hl" x="${x.toFixed(1)}" y="${Ht-22}" text-anchor="middle" font-size="12" font-weight="800">${nm} ${s.slice(11,16)}</text>`})});
+  for(let k=0;k<n;k++){const a=ma[k],b=ma[k+1];if((a<0)===(b<0))continue;
+    const t=ts[k]+STEP*a/(a-b),x=X(t);
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y0}" r="3" fill="#94a3b8"/><text class="tmo hl" x="${x.toFixed(1)}" y="${Ht-6}" text-anchor="middle" font-size="12" font-weight="800">${b>a?"طلوع القمر":"غروب القمر"} ${lt(t)}</text>`}
+  sun.time.forEach(d=>{const t=ms(d+"T12:00"),x=X(t);if(x<0||x>W)return;const ph=AS.phase(t);
+    g+=moonIc(x,13,8,ph.p)+`<text class="tmo hl" x="${(x+14).toFixed(1)}" y="17" font-size="12" font-weight="800">${MPN(ph.p)} · ${Math.round(ph.f*100)}%</text>`});
+  if(nw>=0&&nw<N){const tn=ms(H.time[nw]),x=X(tn),s0=AS.sunAlt(tn,la,lo),m0=AS.moonAlt(tn,la,lo),ph=AS.phase(tn),sy=Yv(s0),my=Yv(m0);
+    let ry="";for(let k=0;k<8;k++){const a=k*Math.PI/4,c=Math.cos(a),sn=Math.sin(a);ry+=`<line x1="${(x+11*c).toFixed(1)}" y1="${(sy+11*sn).toFixed(1)}" x2="${(x+15*c).toFixed(1)}" y2="${(sy+15*sn).toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`}
+    g+=`<g opacity="${s0>=0?1:.5}">${ry}<circle cx="${x.toFixed(1)}" cy="${sy.toFixed(1)}" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/></g>`;
+    g+=`<g opacity="${m0>=0?1:.55}">${moonIc(x,my,10,ph.p)}</g>`}
+  return`<svg style="width:${W}px;height:${Ht}px" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" direction="ltr" aria-label="مكان الشمس والقمر">${g}</svg>`;
+}
+
 function wgBuild(){
   const{H,sun,n:nw}=DATA,N=H.time.length;
   const groups=[];
@@ -2515,8 +2578,10 @@ function wgBuild(){
   h+=R("الضغط","hPa",i=>H.pres[i]==null?td(i,P,"#555","–"):td(i,"#d9dcff","#1b2233",Math.round(H.pres[i])));
   h+=R("الرؤية","km",i=>H.vis[i]==null?td(i,P,"#555","–"):td(i,vcol(H.vis[i]),"#06203f",vtxt(H.vis[i])));
   const ts=has(H.tide)?tideSvg(N,nw):"";
-  if(ts)h+=`<tr class="wgsp"><th class="wgl"></th><td colspan="${N}"></td></tr><tr><th class="wgl" style="height:170px">المد والجزر<small>MSL</small></th><td class="tdc" colspan="${N}">${ts}</td></tr>`;
-  h+=`</table><div class="wgnowl" style="left:${LW+(nw+.5)*CW}px"></div></div><p class="wg-note">المصدر: <bdi>Open-Meteo</bdi> (الطقس) و<bdi>Open-Meteo</bdi> Marine (البحر)${DATA.td?"، والمد والجزر من نموذج FES2022":""}. توقع نموذج وماشي قياس محلي. الخط الأزرق = الساعة الحالية. سحب الجدول يمين وشمال باش تشوف كاع الأيام.</p>`;
+  if(ts)h+=`<tr class="wgsp"><th class="wgl"></th><td colspan="${N}"></td></tr><tr><th class="wgl" style="height:190px">المد والجزر<small>MSL</small><small>مستوى سطح البحر</small></th><td class="tdc" colspan="${N}">${ts}</td></tr>`;
+  let sm="";try{if(DATA.sun&&DATA.sun.time&&H.time.length)sm=sunMoonSvg(N,nw)}catch(e){console.error(e)}
+  if(sm)h+=`<tr class="wgsp"><th class="wgl"></th><td colspan="${N}"></td></tr><tr><th class="wgl" style="height:190px">الشمس والقمر<small>مكانهم فالسماء</small></th><td class="tdc" colspan="${N}">${sm}</td></tr>`;
+  h+=`</table><div class="wgnowl" style="left:${LW+(nw+.5)*CW}px"></div></div><p class="wg-note">المصدر: <bdi>Open-Meteo</bdi> (الطقس) و<bdi>Open-Meteo</bdi> Marine (البحر)${DATA.td?"، والمد والجزر من نموذج FES2022":""}. توقع نموذج وماشي قياس محلي. الخط الأزرق = الساعة الحالية، والنقطة الحمرا = المد/الجزر دابا. الشمس والقمر محسوبين فلكيا (تقريبي). سحب الجدول يمين وشمال باش تشوف كاع الأيام.</p>`;
   $("wgScroll").innerHTML=h;
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
