@@ -17,7 +17,7 @@ window.SIDI_SETTINGS = {
 
   /* واش تبان فكل فتح للتطبيق؟
      false = مرة وحدة فاليوم | true = فكل مرة */
-  splashEveryTime: false,
+  splashEveryTime: true,
 /*splashEveryTime: true,*/
 
   /* صوت رفرفة العلم:
