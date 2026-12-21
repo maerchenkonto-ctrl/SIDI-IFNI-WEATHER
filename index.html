@@ -1007,6 +1007,9 @@ main{padding-bottom:150px}
 .wgnowl{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(40,90,200,.55);z-index:4;pointer-events:none}
 @keyframes wgpulse{0%,100%{opacity:.7;box-shadow:0 0 0 0 rgba(70,140,255,0)}50%{opacity:1;box-shadow:0 0 16px 7px rgba(70,160,255,.95)}}
 .wgnowl.pulse{animation:wgpulse .85s ease-in-out 3}
+.wgdot{transform-box:fill-box;transform-origin:center}
+@keyframes wgdotp{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(239,68,68,0))}50%{transform:scale(1.9);filter:drop-shadow(0 0 7px rgba(239,68,68,.95))}}
+.wgdot.pulse{animation:wgdotp .85s ease-in-out 3}
 
 table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.85rem;text-align:center;min-width:0;direction:ltr}
 .wgt th,.wgt td{padding:0;white-space:nowrap;border-radius:0}
@@ -2498,7 +2501,7 @@ function tideSvg(N,nw){
       g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#185FA5"/>`;
       g+=e.hi?`<text class="tmx" x="${x.toFixed(1)}" y="${(y-38).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800">المد الأقصى</text><text x="${x.toFixed(1)}" y="${(y-22).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${tm}</text><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="12" fill="#111">${cm}</text>`
         :`<text x="${x.toFixed(1)}" y="${(y+17).toFixed(1)}" text-anchor="middle" font-size="12" fill="#111">${cm}</text><text x="${x.toFixed(1)}" y="${(y+32).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${tm}</text><text class="tmn" x="${x.toFixed(1)}" y="${(y+47).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800">الجزر الأقصى</text>`})}
-  if(nw>=0&&nw<N&&c[nw]!=null)g+=`<circle cx="${X(nw).toFixed(1)}" cy="${Y(c[nw]).toFixed(1)}" r="7" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>`;
+  if(nw>=0&&nw<N&&c[nw]!=null)g+=`<circle class="wgdot" cx="${X(nw).toFixed(1)}" cy="${Y(c[nw]).toFixed(1)}" r="7" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>`;
   return`<svg style="width:${W}px;height:${Ht}px" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" direction="ltr" aria-label="منحنى المد والجزر">${g}</svg>`;
 }
 /* صورة البانر على حسب المكان (الملفات فمجلد assets) */
@@ -2616,26 +2619,28 @@ function wgPlace(){
   if(!a.width)return null;
   const x=a.left-b.left+a.width/2;l.style.left=x+"px";return x;
 }
+let wgLastSpot=null;
 function wgGoNow(pulse){
   const sc=$("wgScroll");let x=wgPlace();
   if(x==null)x=LW+(DATA.n+.5)*CW;
   sc.scrollTop=0;sc.scrollLeft=Math.max(0,x-(LW+sc.clientWidth)/2);
   const l=sc.querySelector(".wgnowl");
   if(l&&pulse){l.classList.remove("pulse");void l.offsetWidth;l.classList.add("pulse");l.onanimationend=()=>l.classList.remove("pulse")}
+  const dt=sc.querySelector(".wgdot");if(dt&&pulse){dt.classList.remove("pulse");void dt.getBoundingClientRect();dt.classList.add("pulse");dt.onanimationend=()=>dt.classList.remove("pulse")}
 }
 function wgOpen(){
   if(!DATA||isOpen)return;
   let nw;try{nw=wgBuild()}catch(e){console.error(e);return}
   isOpen=true;prevOv=document.body.style.overflow;document.body.style.overflow="hidden";
   $("v-wg").hidden=false;
-  wgGoNow(true);
+  wgLastSpot=state.name;wgGoNow(true);
   try{history.pushState({wg:1},"")}catch(e){}
 }
 function wgClose(){
   if(!isOpen)return;isOpen=false;$("v-wg").hidden=true;document.body.style.overflow=prevOv;
 }
 window.wgOpen=wgOpen;window.wgIsOpen=()=>isOpen;
-window.wgRefresh=function(){if(!isOpen||!DATA)return;let nw;try{nw=wgBuild()}catch(e){console.error(e);return}wgGoNow(false)};
+window.wgRefresh=function(){if(!isOpen||!DATA)return;let nw;try{nw=wgBuild()}catch(e){console.error(e);return}const sp=state.name,ch=wgLastSpot!==null&&sp!==wgLastSpot;wgLastSpot=sp;wgGoNow(ch)};
 function wgZoom(f){
   const sc=$("wgScroll"),old=CW,c=(sc.scrollLeft+sc.clientWidth/2-LW/2)/old;
   CW=Math.max(CWMIN,Math.min(CWMAX,Math.round(CW*f)));
