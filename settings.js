@@ -8,7 +8,7 @@ window.SIDI_SETTINGS = {
   /* زر "متجر معدات الصيد":
      false = كيبان "قريبا إن شاء الله"
      true  = كيحل المتجر */
-  store: true,
+  store: false,
 /*store: true,*/
    
   /* شاشة العلم المغربي عند فتح التطبيق:
