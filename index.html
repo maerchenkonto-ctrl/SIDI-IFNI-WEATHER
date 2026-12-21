@@ -1155,6 +1155,7 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wg-ban::after{pointer-events:none}
 .wg-ban .wg-spot{position:absolute;right:12px;bottom:12px;z-index:3;margin:0;padding:6px 14px;font-size:.9rem;max-width:70%;background:rgba(255,255,255,.93)!important;color:#0C447C!important;border:1px solid #85B7EB!important;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .wg-ban .wg-spot svg{stroke:#0C447C}
+.wg-ban .wg-spot{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .wg-dk{position:absolute;left:10px;top:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;max-width:none;min-width:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .wg-zb{position:absolute;right:6px;top:46%;transform:translateY(-50%);z-index:29;width:34px;padding:6px 0;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #B5D4F4;box-shadow:0 4px 14px rgba(12,68,124,.28);display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .3s}
 .wg-zb.dim{opacity:.2}
@@ -1175,6 +1176,7 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 .wgt tr.h2 th{top:var(--h1h,36px);height:44px;line-height:1}
 .wgt tr.h2 th .hv{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.62rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .wgt tr.h2 th.wgl{font-size:.76rem}
+.wgt .pv{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;border-radius:6px;background:#d9dcff;color:#1b2233!important;writing-mode:vertical-rl;transform:rotate(180deg);font-size:7.5px;font-weight:700;line-height:1;vertical-align:middle;white-space:nowrap}
 #v-wg:not(.dark) .wgt tr.h2 th:not(.wgl){box-shadow:inset 1px 0 0 #B5D4F4,inset 0 -1px 0 #E1EBF7}
 #v-wg.dark .wgt tr.h2 th:not(.wgl){box-shadow:inset 1px 0 0 #2a3550,inset 0 -1px 0 #222}
 .wgt tr.h1 .wgdt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 6px;font-size:.72rem;direction:rtl}
@@ -2583,7 +2585,7 @@ function wgBuild(){
   else h+=R("السحاب %","",i=>H.cloud[i]==null?td(i,P,"#555","–"):td(i,mix("#f6f6f6","#6b7280",H.cloud[i]/100),H.cloud[i]>55?"#fff":"#333",fmt(H.cloud[i])));
   if(has(H.prec))h+=R("الأمطار","mm/h",i=>{const v=H.prec[i];return v==null||v<=0?td(i,"transparent","#333",""):td(i,`rgba(60,130,255,${Math.min(1,.3+v/3).toFixed(2)})`,"#fff",v<10?v.toFixed(1):Math.round(v))});
   h+=R("احتمال المطر","%",i=>{const v=H.rain[i];return v==null?td(i,P,"#555","–"):td(i,v>0?`rgba(60,130,255,${(v/130).toFixed(2)})`:"transparent",v>45?"#fff":"#333",v>0?Math.round(v):"")});
-  h+=R("الضغط","hPa",i=>H.pres[i]==null?td(i,P,"#555","–"):td(i,"#d9dcff","#1b2233",Math.round(H.pres[i])));
+  h+=R("الضغط","hPa",i=>H.pres[i]==null?td(i,P,"#555","–"):td(i,"transparent","#1b2233",`<span class="pv">${Math.round(H.pres[i])}</span>`));
   h+=R("الرؤية","km",i=>H.vis[i]==null?td(i,P,"#555","–"):td(i,vcol(H.vis[i]),"#06203f",vtxt(H.vis[i])));
   const ts=has(H.tide)?tideSvg(N,nw):"";
   if(ts)h+=`<tr class="wgsp"><th class="wgl"></th><td colspan="${N}"></td></tr><tr><th class="wgl" style="height:190px">المد والجزر<small>MSL</small><small>مستوى سطح البحر</small></th><td class="tdc" colspan="${N}">${ts}</td></tr>`;
