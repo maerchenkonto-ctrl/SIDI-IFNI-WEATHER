@@ -1172,7 +1172,11 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 /* ===== إزالة شريط الأيام + عنوان اليوم فسطر واحد + منحنى المد أصغر ===== */
 .wg-days{display:none!important}
 .wgt tr.h1 th{height:36px}
-.wgt tr.h2 th{top:var(--h1h,36px)}
+.wgt tr.h2 th{top:var(--h1h,36px);height:44px;line-height:1}
+.wgt tr.h2 th .hv{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.62rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.wgt tr.h2 th.wgl{font-size:.76rem}
+#v-wg:not(.dark) .wgt tr.h2 th:not(.wgl){box-shadow:inset 1px 0 0 #B5D4F4,inset 0 -1px 0 #E1EBF7}
+#v-wg.dark .wgt tr.h2 th:not(.wgl){box-shadow:inset 1px 0 0 #2a3550,inset 0 -1px 0 #222}
 .wgt tr.h1 .wgdt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 6px;font-size:.72rem;direction:rtl}
 .wgt tr.h1 .wgdt .wgh,.wgt tr.h1 .wgdt small{display:inline;font-size:.7rem;font-weight:700}
 .wgt tr.h1 .wgdt .wgh::before,.wgt tr.h1 .wgdt small::before{content:"·";margin-left:6px;opacity:.55}
@@ -2496,7 +2500,7 @@ function tideSvg(N,nw){
   return`<svg style="width:${W}px;height:${Ht}px" width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" direction="ltr" aria-label="منحنى المد والجزر">${g}</svg>`;
 }
 /* صورة البانر على حسب المكان (الملفات فمجلد assets) */
-const WGBAN={"بومرسال":["assets/ban_bomersal.webp",40],"لكريمة":["assets/ban_lakrima.webp",68],"سيدي وارزك":["assets/ban_sidi_warzek.webp",50],"أركسيس":["assets/ban_arksis.webp",50],"الشعاب":["assets/ban_chaab.webp",50]};
+const WGBAN={"بومرسال":["assets/ban_bomersal.webp",40],"لكريمة":["assets/ban_lakrima.webp",68],"سيدي وارزك":["assets/ban_sidi_warzek.webp",50],"أركسيس":["assets/ban_arksis.webp",50],"الشعاب":["assets/ban_chaab.webp",50],"تختيرة":["assets/ban_takhtira.webp",50],"شاطئ أسكا":["assets/ban_aska.webp",50],"توكضيض":["assets/ban_tokdid.webp",35]};
 /* ---------- الشمس والقمر (حساب فلكي تقريبي، خدام بلا إنترنت) ---------- */
 const AS=(()=>{
  const R=Math.PI/180,E=R*23.4397,dd=t=>t/864e5-.5+2440588-2451545;
@@ -2564,7 +2568,7 @@ function wgBuild(){
       let hj="";try{hj=FHM.format(hijri(dt))}catch(e){}
       const st=(hj?`<span class="wgh">${hj}</span>`:"")+(di>=0?`<small>↑ ${sun.sunrise[di].slice(11,16)} · ↓ ${sun.sunset[di].slice(11,16)}</small>`:"");
       return`<th colspan="${g.n}"><span class="wgdt">${nm}${st}</span></th>`}).join("")}</tr>`;
-  h+=`<tr class="h2"><th class="wgl">الساعة</th>${H.time.map((t,i)=>`<th class="${i===nw?"now":""}">${t.slice(11,13)}h</th>`).join("")}</tr>`;
+  h+=`<tr class="h2"><th class="wgl">الساعة</th>${H.time.map((t,i)=>`<th class="${i===nw?"now":""}"><span class="hv">${t.slice(11,13)}:00</span></th>`).join("")}</tr>`;
   h+=R("الريح","bft",bf(H.wind));
   h+=R("الهبات","bft",bf(H.gust));
   h+=R("اتجاه الريح","",i=>td(i,P,"#111",H.dir[i]==null?"":arrow(H.dir[i],"wga")));
