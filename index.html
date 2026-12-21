@@ -1172,6 +1172,7 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 /* ===== إزالة شريط الأيام + عنوان اليوم فسطر واحد + منحنى المد أصغر ===== */
 .wg-days{display:none!important}
 .wgt tr.h1 th{height:36px}
+.wgt tr.h2 th{top:var(--h1h,36px)}
 .wgt tr.h1 .wgdt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 6px;font-size:.72rem;direction:rtl}
 .wgt tr.h1 .wgdt .wgh,.wgt tr.h1 .wgdt small{display:inline;font-size:.7rem;font-weight:700}
 .wgt tr.h1 .wgdt .wgh::before,.wgt tr.h1 .wgdt small::before{content:"·";margin-left:6px;opacity:.55}
@@ -2586,6 +2587,7 @@ function wgBuild(){
   if(sm)h+=`<tr class="wgsp"><th class="wgl"></th><td colspan="${N}"></td></tr><tr><th class="wgl" style="height:190px">الشمس والقمر<small>مكانهم فالسماء</small></th><td class="tdc" colspan="${N}">${sm}</td></tr>`;
   h+=`</table><div class="wgnowl" style="left:${LW+(nw+.5)*CW}px"></div></div><p class="wg-note">المصدر: <bdi>Open-Meteo</bdi> (الطقس) و<bdi>Open-Meteo</bdi> Marine (البحر)${DATA.td?"، والمد والجزر من نموذج FES2022":""}. توقع نموذج وماشي قياس محلي. الخط الأزرق = الساعة الحالية، والنقطة الحمرا = المد/الجزر دابا. الشمس والقمر محسوبين فلكيا (تقريبي). سحب الجدول يمين وشمال باش تشوف كاع الأيام.</p>`;
   $("wgScroll").innerHTML=h;
+  try{const t1=$("wgScroll").querySelector("tr.h1 th"),hh=t1?t1.getBoundingClientRect().height:0;if(hh>10)$("wgScroll").style.setProperty("--h1h",hh+"px")}catch(e){}
   $("wgDays").innerHTML=groups.map(g=>{let nm;try{nm=new Date(g.d+"T12:00").toLocaleDateString("ar-MA-u-nu-latn",{weekday:"short",day:"numeric"})}catch(e){nm=g.d}return`<button type="button" data-i="${g.i0}">${g.d===sun.time[0]?"اليوم":nm}</button>`}).join("");
   let up="";try{up=new Date(LAST||Date.now()).toLocaleTimeString("ar-MA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}catch(e){}
   $("wgSub").textContent=state.name;
