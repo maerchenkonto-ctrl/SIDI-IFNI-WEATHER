@@ -1200,6 +1200,16 @@ table.wgt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size
 #rubs #rub-all>summary b{color:#0b2a55!important;-webkit-text-stroke:0!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
 #rubs #rub-all .src,#rubs #rub-all .src b{color:#241700!important;opacity:1!important;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 @media(prefers-reduced-motion:reduce){#rubs #rub-all::before{animation:none}}
+/* بطاقة كولشي فواحد فوق اختر المكان */
+#rubsTop .rub .more{position:relative!important;isolation:isolate;background:rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.5)!important;border:0!important;box-shadow:0 0 6px rgba(255,200,40,.75),0 0 16px rgba(255,170,0,.45),inset 0 0 8px rgba(255,200,40,.22)!important;white-space:nowrap}
+#rubsTop .rub .more svg{color:#fff!important}
+#rubsTop .rub .more::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:conic-gradient(from var(--a),rgba(255,200,40,.25) 0 45%,#ffc21a 72%,#fff1b0 90%,rgba(255,200,40,.25) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);z-index:-1;pointer-events:none;animation:nspin 2.2s linear infinite}
+@media (prefers-reduced-motion:reduce){#rubsTop .rub .more::before{animation:none}}
+#rubsTop #rub-all{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#8a5a08 0%,#d9a326 18%,#fff1a8 36%,#f4c53d 52%,#c98f14 68%,#ffe480 85%,#a8700c 100%)!important;border:2px solid #fff0a6!important;box-shadow:0 0 18px rgba(255,200,50,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(110,70,0,.45)!important}
+#rubsTop #rub-all::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;z-index:-1;animation:goldShine 3.2s ease-in-out infinite}
+#rubsTop #rub-all>summary b{color:#0b2a55!important;-webkit-text-stroke:0!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+#rubsTop #rub-all .src,#rubsTop #rub-all .src b{color:#241700!important;opacity:1!important;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){#rubsTop #rub-all::before{animation:none}}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" media="print" onload="this.media='all'"><noscript><link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"></noscript>
@@ -2095,6 +2105,7 @@ function setView(v){
   if(v==="map")fillRoute();
   {const bv=document.getElementById("mapBgVid");if(bv){bv.muted=true;if(v==="map"&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){const p=bv.play();if(p&&p.catch)p.catch(()=>{})}else bv.pause()}}
   if(v==="map"){if(!mapReady)initMap();loadSpotStars();if(map)setTimeout(()=>map.invalidateSize(),50);if(!wasMap)mapReset()}
+  if(v==="fc"){try{window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}catch(e){}}
 }
 function mapReset(){try{const c=$("rclear");if(c)c.click();const m=$("rmode");if(m)m.value="driving";document.querySelectorAll(".rmodeb").forEach(b=>b.setAttribute("aria-pressed","false"));const r=$("rres");if(r)r.textContent="";const ri=$("roadinfo");if(ri)ri.hidden=true}catch(e){}}
 
@@ -2960,6 +2971,13 @@ menu.onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;const n
  Promise.resolve(load()).then(()=>{if(window.LERR&&window.wgIsOpen&&wgIsOpen())$("wgSub").textContent=n+" · ما تجبدت المعلومات"})};
 document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest("#wgMenu"))close()});
 $("wgBack").addEventListener("click",close);addEventListener("popstate",close);
+})()</script>
+<script>(function(){
+var a=document.getElementById("rub-all"),f=document.querySelector("#v-fc .finder");
+if(!a||!f||!f.parentNode)return;
+var w=document.createElement("div");w.className="rubs";w.id="rubsTop";
+f.parentNode.insertBefore(w,f);w.appendChild(a);
+w.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".rub");if(!d)return;e.preventDefault();if(window.wgOpen)wgOpen()});
 })()</script>
 </body>
 </html>
