@@ -2537,6 +2537,7 @@ function tideSvg(N,nw){
 /* صورة البانر على حسب المكان (الملفات فمجلد assets) */
 const WGBAN={"بومرسال":["assets/ban_bomersal.webp",40],"لكريمة":["assets/ban_lakrima.webp",68],"سيدي وارزك":["assets/ban_sidi_warzek.webp",50],"أركسيس":["assets/ban_arksis.webp",50],"الشعاب":["assets/ban_chaab.webp",50],"تختيرة":["assets/ban_takhtira.webp",50],"شاطئ أسكا":["assets/ban_aska.webp",50],"توكضيض":["assets/ban_tokdid.webp",35],"شاطئ تاكومبا":["assets/ban_takomba.webp",30],"ميرلفت":["assets/ban_mirleft.webp",50],"لمهرود":["assets/ban_lamhroud.webp",50],"شعبة كريزيمة":["assets/ban_krizima.webp",40],"تازروت":["assets/ban_lakrima.webp",68],"بو لغاسول":["assets/ban_arksis.webp",50],"شعبة حليليفة":["assets/ban_chaab.webp",50]};
 WGBAN["شاطئ لكزيرة"]=[HEROS["شاطئ لكزيرة"].img,42];
+window.WGBAN=WGBAN; // باش حتى خلفية اللائحة تشوف الصور
 /* ---------- الشمس والقمر (حساب فلكي تقريبي، خدام بلا إنترنت) ---------- */
 const AS=(()=>{
  const R=Math.PI/180,E=R*23.4397,dd=t=>t/864e5-.5+2440588-2451545;
@@ -3007,10 +3008,11 @@ function open(){
  wh.addEventListener("scroll",mark,{passive:true});
  wh.scrollTop=Math.max(0,Object.keys(SPOTS).indexOf(state.name))*46;mark()}
 btn.onclick=e=>{e.stopPropagation();menu.hidden?open():close()};
-menu.onclick=e=>{const o=e.target.closest("button[data-s]");if(o){const w=o.parentNode;w.scrollTo({top:[...w.children].indexOf(o)*46,behavior:"smooth"});return}
- if(!e.target.closest(".wh-ok"))return;const s=menu.querySelector('[aria-selected="true"]');if(!s)return;const n=s.dataset.s,c=SPOTS[n];close();if(!c||n===state.name)return;
+menu.onclick=e=>{const o=e.target.closest("button[data-s]");
+ if(!o&&!e.target.closest(".wh-ok"))return;const s=o||menu.querySelector('[aria-selected="true"]');if(!s)return;const n=s.dataset.s,c=SPOTS[n];close();if(!c||n===state.name)return;
  state={lat:c[0],lon:c[1],name:n};try{$("spot").value=n;renderSpotMenu();if(map)map.panTo(c)}catch(_){}
  $("wgSub").textContent=n+" …";
+ {const w=$("wgBan");w.classList.toggle("car",["الشاطئ الأبيض","توكضيض","شاطئ تاكومبا"].indexOf(n)>-1);w.classList.toggle("fish",n==="الشعاب");let b;try{b=WGBAN[n]}catch(_){}w.style.backgroundImage=b?`url(${b[0]})`:"";w.style.backgroundPosition=b?`center ${b[1]}%`:""}
  Promise.resolve(load()).then(()=>{if(window.LERR&&window.wgIsOpen&&wgIsOpen())$("wgSub").textContent=n+" · ما تجبدت المعلومات"})};
 document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest("#wgMenu"))close()});
 $("wgBack").addEventListener("click",close);addEventListener("popstate",close);
@@ -3090,7 +3092,7 @@ document.addEventListener("scroll",function(e){var w=wheelOf(e);if(!w||!w._on)re
 #wgMenu{width:200px;box-sizing:border-box}
 #spotMenu.spot-menu{left:0;width:100%;transform:none}
 .pk-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .35s;pointer-events:none}
-.pk-bg.on{opacity:.38}
+.pk-bg.on{opacity:.55}
 #wgMenu>.wh-box,#wgMenu>.wh-ok,#spotMenu>.wh-box,#spotMenu>.wh-ok{position:relative;z-index:1}
 #wgMenu .wh button:not([aria-selected=true]),#spotMenu .wh button:not([aria-selected=true]){text-shadow:0 0 6px #fff}
 #v-wg.dark #wgMenu .wh button:not([aria-selected=true]){text-shadow:0 0 6px #000}
