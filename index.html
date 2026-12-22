@@ -2961,13 +2961,30 @@ window.cpTest=function(h){raw=h;got=true;msg("")};
 #v-wg.dark .wg-spot{background:#1e2b45;border-color:#3a4b70;color:#cfe0ff}
 #v-wg.dark #wgMenu{background:#12203a;border-color:#2c3d63}#v-wg.dark #wgMenu button{color:#dbe6ff}
 #v-wg.dark #wgMenu button[aria-selected=true]{background:#3a2e12;border-color:#a87a1f;color:#ffd27a}
+#wgMenu{overflow:hidden;max-height:none;width:min(70vw,260px);background:rgba(222,236,251,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#wgMenu .wh-box{position:relative}
+#wgMenu .wh{height:230px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:92px 0;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+#wgMenu .wh::-webkit-scrollbar{display:none}
+#wgMenu .wh button{height:46px;min-height:46px;margin:0;padding:0 16px;justify-content:center;position:relative;scroll-snap-align:center;white-space:nowrap;transition:transform .15s}
+#wgMenu .wh button[aria-selected=true]{background:#fff;border-color:#85B7EB;color:#0C447C;transform:scale(1.04);width:96%;margin:0 2%}
+#wgMenu .wh button[aria-selected=true]::after{color:#168a3a;position:absolute;left:12px}
+#wgMenu .wh-ok{justify-content:center;margin:6px 0 0;background:linear-gradient(180deg,#1B4A9A,#0B2E63);color:#fff}
+#v-wg.dark #wgMenu .wh-ok{color:#fff}
+#v-wg.dark #wgMenu .wh button[aria-selected=true]{background:#1e2b45;color:#fff}
 </style>
 <script>(function(){
 const $=id=>document.getElementById(id),btn=$("wgSpotBtn"),menu=$("wgMenu");if(!btn||!menu)return;
 function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
-function open(){menu.innerHTML=Object.keys(SPOTS).map(k=>`<button type="button" role="option" data-s="${esc(k)}" aria-selected="${k===state.name}">${esc(k)}</button>`).join("");const r=btn.getBoundingClientRect();menu.style.top=(r.bottom+6)+"px";menu.hidden=false;{const h=menu.offsetHeight;if(r.bottom+6+h>innerHeight-8)menu.style.top=Math.max(8,r.top-h-6)+"px"}btn.setAttribute("aria-expanded","true");const sel=menu.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"center"})}
+function open(){
+ menu.innerHTML='<div class="wh-box"><div class="wh">'+Object.keys(SPOTS).map(k=>`<button type="button" role="option" data-s="${esc(k)}" aria-selected="false">${esc(k)}</button>`).join("")+'</div></div><button type="button" class="wh-ok"></button>';
+ const r=btn.getBoundingClientRect();menu.style.top=(r.bottom+6)+"px";menu.hidden=false;{const h=menu.offsetHeight;if(r.bottom+6+h>innerHeight-8)menu.style.top=Math.max(8,innerHeight-h-8)+"px"}btn.setAttribute("aria-expanded","true");
+ const wh=menu.querySelector(".wh"),os=[...wh.children],ok=menu.querySelector(".wh-ok");
+ const mark=()=>{const x=Math.max(0,Math.min(os.length-1,Math.round(wh.scrollTop/46)));os.forEach((o,i)=>o.setAttribute("aria-selected",i===x));ok.textContent="تأكيد: "+os[x].dataset.s};
+ wh.addEventListener("scroll",mark,{passive:true});
+ wh.scrollTop=Math.max(0,Object.keys(SPOTS).indexOf(state.name))*46;mark()}
 btn.onclick=e=>{e.stopPropagation();menu.hidden?open():close()};
-menu.onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;const n=b.dataset.s,c=SPOTS[n];close();if(!c||n===state.name)return;
+menu.onclick=e=>{const o=e.target.closest("button[data-s]");if(o){const w=o.parentNode;w.scrollTo({top:[...w.children].indexOf(o)*46,behavior:"smooth"});return}
+ if(!e.target.closest(".wh-ok"))return;const s=menu.querySelector('[aria-selected="true"]');if(!s)return;const n=s.dataset.s,c=SPOTS[n];close();if(!c||n===state.name)return;
  state={lat:c[0],lon:c[1],name:n};try{$("spot").value=n;renderSpotMenu();if(map)map.panTo(c)}catch(_){}
  $("wgSub").textContent=n+" …";
  Promise.resolve(load()).then(()=>{if(window.LERR&&window.wgIsOpen&&wgIsOpen())$("wgSub").textContent=n+" · ما تجبدت المعلومات"})};
