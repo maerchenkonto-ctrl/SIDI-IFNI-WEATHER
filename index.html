@@ -3075,5 +3075,15 @@ window.addEventListener("pageshow",function(e){if(e.persisted){again();check()}}
 setInterval(check,2*60*1000);
 setTimeout(check,4000);
 })()</script>
+<script>/* تكة بحال iPhone فالتمرير بين الأماكن */
+(function(){var ac;
+function ctx(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=ac||new A();if(ac.state!=="running")ac.resume();return ac}
+function tick(){var c=ctx();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(1200,t+.025);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.025);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.025)}
+function wheelOf(e){return e.target&&e.target.closest?e.target.closest("#spotMenu .wh,#wgMenu .wh"):null}
+function idx(w){return Math.round(w.scrollTop/46)}
+["pointerdown","touchstart","wheel"].forEach(function(n){document.addEventListener(n,function(e){var w=wheelOf(e);if(w){ctx();if(!w._on){w._on=true;w._x=idx(w)}}},{capture:true,passive:true})});
+["touchend","click"].forEach(function(n){document.addEventListener(n,function(e){if(wheelOf(e)||(e.target.closest&&e.target.closest(".spot-picker,#wgMenu")))ctx()},{capture:true,passive:true})});
+document.addEventListener("scroll",function(e){var w=wheelOf(e);if(!w||!w._on)return;var x=idx(w);if(x!==w._x){w._x=x;tick()}},{capture:true,passive:true});
+})();</script>
 </body>
 </html>
