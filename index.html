@@ -2980,7 +2980,7 @@ f.parentNode.insertBefore(w,f);w.appendChild(a);
 w.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".rub");if(!d)return;e.preventDefault();if(window.wgOpen)wgOpen()});
 })()</script>
 <script>(function(){
-var bar=null,lastChk=0;
+var bar=null,lastChk=0,pending=false;
 function mk(){
  if(bar)return bar;
  var st=document.createElement("style");
@@ -3005,16 +3005,17 @@ function mk(){
  bar.querySelector("#updX").onclick=function(){bar.hidden=true};
  return bar;
 }
-window.sidiUpd=function(){var b=mk();b.hidden=false};
+window.sidiUpd=function(){pending=true;var b=mk();b.hidden=false};
+function again(){if(pending&&bar&&bar.hidden)bar.hidden=false}
 function check(){
  var n=Date.now();if(n-lastChk<60000)return;lastChk=n;
  if(!("serviceWorker"in navigator))return;
  try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage("sidi-check")}catch(e){}
  try{navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}catch(e){}
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){again();check()}});
 window.addEventListener("online",check);
-window.addEventListener("pageshow",function(e){if(e.persisted)check()});
+window.addEventListener("pageshow",function(e){if(e.persisted){again();check()}});
 setInterval(check,2*60*1000);
 setTimeout(check,4000);
 })()</script>
