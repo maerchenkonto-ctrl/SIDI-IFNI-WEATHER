@@ -2984,10 +2984,22 @@ var bar=null,lastChk=0;
 function mk(){
  if(bar)return bar;
  var st=document.createElement("style");
- st.textContent="#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:92vw;padding:9px 10px 9px 14px;border-radius:18px;background:#0B2E63;color:#fff;font-weight:700;font-size:.85rem;line-height:1.2;font-family:inherit;direction:rtl;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.15);animation:updIn .35s ease-out}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;cursor:pointer}#updBtn{background:#ff9f1c;color:#1a1204;border-radius:12px;padding:7px 14px;font-weight:800}#updX{background:transparent;color:#fff;opacity:.7;font-size:1.2rem;padding:0 4px}@keyframes updIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}";
+ st.textContent=`@property --ua{syntax:"<angle>";inherits:false;initial-value:0deg}
+#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:2147483000;padding:2px;border-radius:999px;direction:rtl;white-space:nowrap;max-width:94vw;background:conic-gradient(from var(--ua),rgba(255,213,74,.12) 0,rgba(255,213,74,.12) 52%,#ffd54a 76%,#fffbe0 88%,#ffd54a 95%,rgba(255,213,74,.12) 100%);box-shadow:0 0 14px rgba(255,200,60,.6),0 8px 22px rgba(0,0,0,.35);animation:updIn .35s ease-out,updSpin 3s linear infinite}
+#updBar[hidden]{display:none}
+#updBar .ui{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(180deg,#FFF0A8,#F6C73F 38%,#D79A1B 72%,#F3C640);color:#0B2E63;font-weight:800;font-size:.85rem;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+#updBar .ui::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:updShine 2.6s ease-in-out infinite;pointer-events:none}
+#updBar span{white-space:nowrap}
+#updBar button{font:inherit;border:0;cursor:pointer;position:relative;z-index:1}
+#updBtn{background:linear-gradient(180deg,#1B4A9A,#0B2E63);color:#FFD54A;border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#updX{background:transparent;color:#0B2E63;opacity:.7;font-size:1.2rem;padding:0 4px}
+@keyframes updSpin{to{--ua:360deg}}
+@keyframes updShine{0%{left:-45%}60%,100%{left:120%}}
+@keyframes updIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){#updBar,#updBar .ui::after{animation:none}}`;
  document.head.appendChild(st);
  bar=document.createElement("div");bar.id="updBar";bar.setAttribute("role","status");bar.hidden=true;
- bar.innerHTML='<span>كاينة نسخة جديدة</span><button type="button" id="updBtn">حدّث</button><button type="button" id="updX" aria-label="سد">\u00d7</button>';
+ bar.innerHTML='<div class="ui"><span>كاينة نسخة جديدة</span><button type="button" id="updBtn">حدّث</button><button type="button" id="updX" aria-label="سد">\u00d7</button></div>';
  document.body.appendChild(bar);
  bar.querySelector("#updBtn").onclick=function(){location.reload()};
  bar.querySelector("#updX").onclick=function(){bar.hidden=true};
