@@ -3096,7 +3096,7 @@ document.addEventListener("scroll",function(e){var w=wheelOf(e);if(!w||!w._on)re
 #v-wg.dark #wgMenu .wh button:not([aria-selected=true]){text-shadow:0 0 6px #000}
 </style>
 <script>(function(){
-function pic(n){try{if(HEROS[n]&&HEROS[n].img)return[HEROS[n].img,50]}catch(e){}try{if(WGBAN[n])return WGBAN[n]}catch(e){}return null}
+function pic(n){try{if(WGBAN[n])return WGBAN[n]}catch(e){}if(["الشاطئ الأبيض","توكضيض","شاطئ تاكومبا"].indexOf(n)>-1)return["assets/i_wgbg2.webp",50];return n==="الشعاب"?["assets/i_wgbg3.webp",60]:["assets/i_wgbg.webp",26]}
 ["wgMenu","spotMenu"].forEach(function(id){var m=document.getElementById(id);if(!m)return;
 function upd(){var o=m.querySelector('.wh [aria-selected="true"]');if(!o)return;var n=o.dataset.s||o.dataset.value||o.textContent.trim(),g=m.querySelectorAll(":scope>.pk-bg");
 if(g.length<2){for(var i=0;i<2;i++){var d=document.createElement("div");d.className="pk-bg";d.setAttribute("aria-hidden","true");m.insertBefore(d,m.firstChild)}g=m.querySelectorAll(":scope>.pk-bg")}
