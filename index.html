@@ -2201,7 +2201,14 @@ function renderSpotMenu(){
   const menu=$("spotMenu"),current=state.name in SPOTS?state.name:"سيدي إفني";
   if(!menu)return;
   $("spotCurrent").textContent=state.name in SPOTS?state.name:"📍 "+state.name;
-  menu.innerHTML=Object.keys(SPOTS).map(k=>`<button type="button" class="spot-option" role="option" data-spot="${esc(k)}" aria-selected="${k===current}"><span class="spot-name">${esc(k)}</span></button>`).join("");
+  menu.innerHTML='<div class="wh-box"><div class="wh">'+Object.keys(SPOTS).map(k=>`<button type="button" role="option" data-spot="${esc(k)}" aria-selected="${k===current}">${esc(k)}</button>`).join("")+'</div></div><button type="button" class="wh-ok">تأكيد: '+esc(current)+'</button>';
+  menu.querySelector(".wh").addEventListener("scroll",markSpotWheel,{passive:true});
+}
+function markSpotWheel(){
+  const wh=$("spotMenu").querySelector(".wh"),os=[...wh.children];if($("spotMenu").hidden||!os.length)return;
+  const x=Math.max(0,Math.min(os.length-1,Math.round(wh.scrollTop/46)));
+  os.forEach((o,i)=>o.setAttribute("aria-selected",i===x));
+  $("spotMenu").querySelector(".wh-ok").textContent="تأكيد: "+os[x].dataset.spot;
 }
 function closeSpotMenu(){
   const menu=$("spotMenu"),trigger=$("spotTrigger");
@@ -2219,10 +2226,14 @@ $("spotTrigger").onclick=()=>{
   const menu=$("spotMenu"),open=menu.hidden;
   menu.hidden=!open;
   $("spotTrigger").setAttribute("aria-expanded",String(open));
+  if(open){renderSpotMenu();const names=Object.keys(SPOTS);menu.querySelector(".wh").scrollTop=Math.max(0,names.indexOf(state.name in SPOTS?state.name:"سيدي إفني"))*46;markSpotWheel()}
 };
 $("spotMenu").onclick=e=>{
+  e.stopPropagation();
   const option=e.target.closest("[data-spot]");
-  if(option)pick(option.dataset.spot);
+  if(option){const w=option.parentNode;w.scrollTo({top:[...w.children].indexOf(option)*46,behavior:"smooth"});return}
+  if(!e.target.closest(".wh-ok"))return;
+  const s=$("spotMenu").querySelector('[aria-selected="true"]');if(s)pick(s.dataset.spot);
 };
 document.addEventListener("click",e=>{
   if(!e.target.closest(".spot-dropdown"))closeSpotMenu();
@@ -2971,6 +2982,17 @@ window.cpTest=function(h){raw=h;got=true;msg("")};
 #wgMenu .wh-ok{justify-content:center;margin:6px 0 0;background:linear-gradient(180deg,#1B4A9A,#0B2E63);color:#fff}
 #v-wg.dark #wgMenu .wh-ok{color:#fff}
 #v-wg.dark #wgMenu .wh button[aria-selected=true]{background:#1e2b45;color:#fff}
+#spotMenu.spot-menu{overflow:hidden;max-height:none;inset-inline:auto;left:50%;transform:translateX(-50%);width:min(70vw,260px);padding:6px;background:rgba(222,236,251,.94);border-color:#85B7EB;direction:rtl}
+#spotMenu button{display:flex;width:100%;max-width:none;align-items:center;border:1px solid transparent;border-radius:11px;background:transparent;color:#0d3a7c;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+#spotMenu .wh button[aria-selected=true]::after{content:"✓";font-weight:900}
+#spotMenu .wh-box{position:relative}
+#spotMenu .wh{height:230px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:92px 0;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+#spotMenu .wh::-webkit-scrollbar{display:none}
+#spotMenu .wh button{height:46px;min-height:46px;margin:0;padding:0 16px;justify-content:center;position:relative;scroll-snap-align:center;white-space:nowrap;transition:transform .15s}
+#spotMenu .wh button[aria-selected=true]{background:#fff;border-color:#85B7EB;color:#0C447C;transform:scale(1.04);width:96%;margin:0 2%}
+#spotMenu .wh button[aria-selected=true]::after{color:#168a3a;position:absolute;left:12px}
+#spotMenu .wh-ok{justify-content:center;margin:6px 0 0;background:linear-gradient(180deg,#1B4A9A,#0B2E63);color:#fff}
+#spotMenu .wh-ok{min-height:44px;padding:8px 12px}
 </style>
 <script>(function(){
 const $=id=>document.getElementById(id),btn=$("wgSpotBtn"),menu=$("wgMenu");if(!btn||!menu)return;
