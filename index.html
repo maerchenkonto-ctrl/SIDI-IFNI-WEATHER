@@ -3015,7 +3015,7 @@ function check(){
 document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
 window.addEventListener("online",check);
 window.addEventListener("pageshow",function(e){if(e.persisted)check()});
-setInterval(check,15*60*1000);
+setInterval(check,2*60*1000);
 setTimeout(check,4000);
 })()</script>
 </body>
