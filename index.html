@@ -1336,7 +1336,7 @@ document.addEventListener("visibilitychange",function(){
  else{if(hiddenAt&&Date.now()-hiddenAt>120000&&typeof showHome==="function")showHome();hiddenAt=0;tick()}
 });
 window.addEventListener("pageshow",function(e){if(e.persisted&&typeof showHome==="function")showHome();tick()});
-if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="sidi-updated"&&!H.hidden)location.reload()});
+if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="sidi-updated"&&window.sidiUpd)window.sidiUpd()});
 })();
 </script>
 
@@ -2978,6 +2978,33 @@ if(!a||!f||!f.parentNode)return;
 var w=document.createElement("div");w.className="rubs";w.id="rubsTop";
 f.parentNode.insertBefore(w,f);w.appendChild(a);
 w.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".rub");if(!d)return;e.preventDefault();if(window.wgOpen)wgOpen()});
+})()</script>
+<script>(function(){
+var bar=null,lastChk=0;
+function mk(){
+ if(bar)return bar;
+ var st=document.createElement("style");
+ st.textContent="#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:92vw;padding:9px 10px 9px 14px;border-radius:18px;background:#0B2E63;color:#fff;font-weight:700;font-size:.85rem;line-height:1.2;font-family:inherit;direction:rtl;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.15);animation:updIn .35s ease-out}#updBar[hidden]{display:none}#updBar button{font:inherit;border:0;cursor:pointer}#updBtn{background:#ff9f1c;color:#1a1204;border-radius:12px;padding:7px 14px;font-weight:800}#updX{background:transparent;color:#fff;opacity:.7;font-size:1.2rem;padding:0 4px}@keyframes updIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}";
+ document.head.appendChild(st);
+ bar=document.createElement("div");bar.id="updBar";bar.setAttribute("role","status");bar.hidden=true;
+ bar.innerHTML='<span>كاينة نسخة جديدة</span><button type="button" id="updBtn">حدّث</button><button type="button" id="updX" aria-label="سد">\u00d7</button>';
+ document.body.appendChild(bar);
+ bar.querySelector("#updBtn").onclick=function(){location.reload()};
+ bar.querySelector("#updX").onclick=function(){bar.hidden=true};
+ return bar;
+}
+window.sidiUpd=function(){var b=mk();b.hidden=false};
+function check(){
+ var n=Date.now();if(n-lastChk<60000)return;lastChk=n;
+ if(!("serviceWorker"in navigator))return;
+ try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage("sidi-check")}catch(e){}
+ try{navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}catch(e){}
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+window.addEventListener("online",check);
+window.addEventListener("pageshow",function(e){if(e.persisted)check()});
+setInterval(check,15*60*1000);
+setTimeout(check,4000);
 })()</script>
 </body>
 </html>
