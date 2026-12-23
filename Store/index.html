@@ -1052,10 +1052,10 @@ function applyCombo(){const p=P.find(x=>x[0]===19),c=(SHOP.artikel||{}).combo;if
  if(worth>price){p.old=worth;p.pc=Math.round((worth-price)/worth*100)}}
 {const _aS=applyShop;applyShop=function(){_aS();applyCombo()}}
 applyShop();
-const prc=p=>p.old?`<s class="was">${fm(p.old)}</s> ${fm(p[3])}`:fm(p[3]);
+const prc=p=>fm(p[3]);
 Object.assign(T.ar,{cName:"الاسم الكامل",cCity:"المدينة",cNeed:"المرجو إدخال الاسم والمدينة ورقم الهاتف",cPhone:"رقم الهاتف (مثال: 0612345678)",cPhoneL:"الهاتف",cBadP:"رقم الهاتف غير صالح، مثال: 0612345678",cBad:"هذه المدينة غير موجودة في المغرب، المرجو التأكد من الاسم",cLbl:"الزبون",cCityL:"المدينة"});Object.assign(T.fr,{cName:"Nom complet",cCity:"Ville",cNeed:"Veuillez saisir votre nom, votre ville et votre téléphone",cPhone:"Téléphone (ex : 0612345678)",cPhoneL:"Téléphone",cBadP:"Numéro de téléphone invalide, ex : 0612345678",cBad:"Cette ville n'existe pas au Maroc. Veuillez vérifier l'orthographe.",cLbl:"Client",cCityL:"Ville"});
 Object.assign(T.ar,{wxb:"الطقس"});Object.assign(T.fr,{wxb:"Météo"});
-Object.assign(T.ar,{wish:"🔔 أريد هذا المنتج",wished:"✓ تم إرسال طلبك",wnote:"سيتواصل معك البائع فور توفره من جديد.",cu:n=>n+" مهتم",wm:"مرحباً، أريد هذا المنتج: {n}. المرجو التواصل معي عند توفره من جديد.",so:"نفد المخزون",cont:"← متابعة التسوق",home:"🏠 الصفحة الرئيسية"});Object.assign(T.fr,{wish:"🔔 Je veux cet article",wished:"✓ Demande envoyée",wnote:"Le vendeur vous contactera dès qu’il sera de nouveau disponible.",cu:n=>n+(n===1?" intéressé":" intéressés"),wm:"Bonjour, je souhaite cet article : {n}. Merci de me contacter dès qu’il est de nouveau disponible.",so:"Épuisé",cont:"← Continuer mes achats",home:"🏠 Accueil"});
+Object.assign(T.ar,{wish:"🔔 أريد هذا المنتج",wished:"✓ تم إرسال طلبك",wnote:"سيتواصل معك البائع فور توفره من جديد.",cu:n=>n+" مهتم",wm:"مرحباً، أريد هذا المنتج: {n}. المرجو التواصل معي عند توفره من جديد.",so:"قريبا",cont:"← متابعة التسوق",home:"🏠 الصفحة الرئيسية"});Object.assign(T.fr,{wish:"🔔 Je veux cet article",wished:"✓ Demande envoyée",wnote:"Le vendeur vous contactera dès qu’il sera de nouveau disponible.",cu:n=>n+(n===1?" intéressé":" intéressés"),wm:"Bonjour, je souhaite cet article : {n}. Merci de me contacter dès qu’il est de nouveau disponible.",so:"Bientôt",cont:"← Continuer mes achats",home:"🏠 Accueil"});
 const IM={shirt:"shirt.webp",cap:"cap.webp",mask:"mask.webp"};
 IM.shirt_white=IM.shirt;IM.glasses="glasses.webp";IM.glasses_blue=IM.glasses;IM.glasses_black="glasses_black.webp";IM.glasses_gray="glasses_gray.webp";IM.glasses_white="glasses_white.webp";IM.shirt_black="shirt_black.webp";IM.shirt_blue="shirt_blue.webp";
 Object.assign(IM,{"swivel":"swivel.webp","line":"line.webp","pack":"pack.webp","box":"box.webp"});
@@ -1100,7 +1100,7 @@ const isNew=p=>{const d=ADDED[p[0]];if(!d||p.out)return false;const a=(Date.now(
 const nm=p=>p[4].split("|")[LI[L]];
 const sp=p=>p[6]?p[6].split("|")[LI[L]]:"";
 const CT=["combo","knot","glasses","rod","reel","swivel","line","pack","box","abu","bearking","zange","bag40"];
-const fm=n=>n.toLocaleString(L==="ar"?"ar-MA":L)+" "+T[L].cur;
+const fm=n=>L==="ar"?"يتم تحديده لاحقا":"À définir ultérieurement";
 const save=()=>{try{SS.set("cart",JSON.stringify(cart))}catch(e){}};
 function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 
@@ -1161,22 +1161,22 @@ Object.assign(T.ar,{lgH:"المعلومات القانونية",lgA:"بيانا�
 Object.assign(T.fr,{lgH:"Informations légales",lgA:"Mentions légales",lgB:"Politique de confidentialité",lgC:"Conditions de vente et de livraison",lgD:"Droit de rétractation et de retour"});
 const LEGAL={
 ar:{
- 1:{dl:[["اسم المتجر","SIDI IFNI Outdoor"],["المسؤول","السيد توفيق ركيج"],["الصفة","مقاول ذاتي (Auto-entrepreneur)"],["العنوان","85200 سيدي إفني، المغرب"],["البريد الإلكتروني",'<a dir="ltr" href="mailto:sidi-ifni-outdoor@gmail.com">sidi-ifni-outdoor@gmail.com</a>'],["الهاتف",'<a dir="ltr" href="tel:+212102345678">+212102345678</a>'],["النشاط","بيع معدات الصيد وإكسسواراته عبر الإنترنت."]]},
+ 1:{dl:[["اسم المتجر","SIDI IFNI Outdoor"],["المسؤول","يتم تحديده لاحقا"],["الصفة","مقاول ذاتي (Auto-entrepreneur)"],["العنوان","85200 سيدي إفني، المغرب"],["البريد الإلكتروني","يتم تحديده لاحقا"],["الهاتف","يتم تحديده لاحقا"],["النشاط","بيع معدات الصيد وإكسسواراته عبر الإنترنت."]]},
  2:{p:["تُستخدم المعلومات التي يرسلها العميل عند التواصل أو تقديم الطلب، مثل بيانات الاتصال ومعلومات الطلب والتوصيل، للرد على الاستفسارات ومعالجة الطلب وتسليمه.","قد تتم مشاركة بيانات التوصيل الضرورية مع شركة أو جهة التوصيل لتنفيذ التسليم. لا يقدّم المتجر نشرة بريدية أو رسائل تسويقية دورية.","لا نضيف تفاصيل عن ملفات تعريف الارتباط أو أدوات التتبع أو مكان استضافة البيانات هنا، لعدم توفر معلومات مؤكدة عنها."]},
  3:{p:["تُباع معدات الصيد وإكسسواراته عبر المتجر الإلكتروني. يتم إرسال الطلبات والتواصل بشأنها عبر واتساب."],
     li:[["التوصيل","إلى جميع أنحاء المغرب، والمدة التقديرية المذكورة هي حوالي 5 أيام."],["مصاريف الشحن","يتحملها العميل، ويتم تأكيد قيمتها قبل إتمام الطلب."],["الدفع","Cash Plus. يتم تأكيد تفاصيل وطريقة إتمام الدفع مع العميل قبل تنفيذ الطلب."]],
     p2:["تُعرض تفاصيل الطلب والسعر ومصاريف الشحن على العميل قبل تأكيده."]},
  4:{p:["وفقاً للأحكام المعمول بها في القانون المغربي رقم 31-08، يحق للمستهلك، من حيث المبدأ، ممارسة حق التراجع خلال سبعة أيام من تاريخ استلام السلعة في حالة البيع عن بُعد.","يجب مراعاة الاستثناءات القانونية المنصوص عليها، ولا سيما في المادتين 38 و42.","تظل الشروط القانونية المتعلقة بممارسة حق التراجع، بما في ذلك تكاليف الإرجاع، سارية المفعول.","<b>للتواصل بشأن التراجع والإرجاع:</b>"],
-    dl:[["البريد الإلكتروني",'<a dir="ltr" href="mailto:sidi-ifni-outdoor@gmail.com">sidi-ifni-outdoor@gmail.com</a>'],["الهاتف",'<a dir="ltr" href="tel:+212102345678">+212102345678</a>'],["عنوان الإرجاع","عبر الستيام، يرجى كتابة ما يلي:<br>إلى توفيق ركيج سيدي إفني"]]}
+    dl:[["البريد الإلكتروني","يتم تحديده لاحقا"],["الهاتف","يتم تحديده لاحقا"],["عنوان الإرجاع","عبر الستيام، يرجى كتابة ما يلي:<br>يتم تحديده لاحقا"]]}
 },
 fr:{
- 1:{dl:[["Nom de la boutique","SIDI IFNI Outdoor"],["Responsable",'M. <bdi dir="rtl">توفيق ركيج</bdi>'],["Statut","Auto-entrepreneur"],["Adresse","85200 Sidi Ifni, Maroc"],["E-mail",'<a href="mailto:sidi-ifni-outdoor@gmail.com">sidi-ifni-outdoor@gmail.com</a>'],["Téléphone",'<a href="tel:+212102345678">+212102345678</a>'],["Activité","Vente en ligne de matériel de pêche et de ses accessoires."]]},
+ 1:{dl:[["Nom de la boutique","SIDI IFNI Outdoor"],["Responsable","À définir ultérieurement"],["Statut","Auto-entrepreneur"],["Adresse","85200 Sidi Ifni, Maroc"],["E-mail","À définir ultérieurement"],["Téléphone","À définir ultérieurement"],["Activité","Vente en ligne de matériel de pêche et de ses accessoires."]]},
  2:{p:["Les informations transmises par le client lors d’un contact ou d’une commande, telles que ses coordonnées et les informations de commande et de livraison, sont utilisées pour répondre aux demandes, traiter la commande et la livrer.","Les données de livraison nécessaires peuvent être transmises à la société ou à l’organisme de livraison afin d’effectuer la livraison. La boutique ne propose ni newsletter ni messages marketing périodiques.","Nous ne donnons pas ici de détails sur les cookies, les outils de suivi ou l’hébergement des données, faute d’informations confirmées à ce sujet."]},
  3:{p:["Le matériel de pêche et ses accessoires sont vendus via la boutique en ligne. Les commandes et les échanges à leur sujet se font par WhatsApp."],
     li:[["Livraison","Dans tout le Maroc ; le délai estimatif indiqué est d’environ 5 jours."],["Frais d’expédition","À la charge du client ; leur montant est confirmé avant la finalisation de la commande."],["Paiement","Cash Plus. Les détails et le mode de finalisation du paiement sont confirmés avec le client avant l’exécution de la commande."]],
     p2:["Les détails de la commande, le prix et les frais d’expédition sont présentés au client avant sa confirmation."]},
  4:{p:["Conformément aux dispositions de la loi marocaine n° 31-08, le consommateur dispose, en principe, d’un droit de rétractation de sept jours à compter de la réception de la marchandise en cas de vente à distance.","Les exceptions légales prévues doivent être respectées, notamment celles des articles 38 et 42.","Les conditions légales relatives à l’exercice du droit de rétractation, y compris les frais de retour, restent applicables.","<b>Pour toute demande de rétractation ou de retour :</b>"],
-    dl:[["E-mail",'<a href="mailto:sidi-ifni-outdoor@gmail.com">sidi-ifni-outdoor@gmail.com</a>'],["Téléphone",'<a href="tel:+212102345678">+212102345678</a>'],["Adresse de retour",'Via <bdi dir="rtl">الستيام</bdi>, veuillez inscrire :<br>À l’attention de <bdi dir="rtl">توفيق ركيج</bdi>, Sidi Ifni']]}
+    dl:[["E-mail","À définir ultérieurement"],["Téléphone","À définir ultérieurement"],["Adresse de retour",'Via <bdi dir="rtl">الستيام</bdi>, veuillez inscrire :<br>À définir ultérieurement']]}
 }};
 function renderLegal(){const D=LEGAL[L]||LEGAL.ar;
  document.querySelectorAll("[data-lg]").forEach(el=>{const x=D[el.dataset.lg];let h="";
@@ -2028,5 +2028,13 @@ window.addEventListener("touchmove",function(e){if(!b.contains(e.target))fade()}
 try{if(matchMedia("(prefers-reduced-motion:reduce)").matches){var v=b.querySelector("video");if(v)v.removeAttribute("autoplay"),v.pause()}}catch(e){}
 })();
 </script>
+<style>.sale,.was{display:none!important}
+#w2,#w3,#w4,#w4o,.wish,.add,#send{opacity:.5!important;cursor:not-allowed!important;filter:grayscale(.6)}</style>
+<script>(function(){var Q="#w2,#w3,#w4,#w4o,.wish,.add,#send";
+function off(){document.querySelectorAll(Q).forEach(function(e){
+if(e.tagName==="A"){if(e.hasAttribute("href"))e.removeAttribute("href")}else if(!e.disabled)e.disabled=true;
+if(e.getAttribute("aria-disabled")!=="true")e.setAttribute("aria-disabled","true")})}
+document.addEventListener("click",function(v){if(v.target.closest&&v.target.closest(Q)){v.preventDefault();v.stopImmediatePropagation()}},true);
+new MutationObserver(off).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href","disabled"]});off()})();</script>
 </body>
 </html>
