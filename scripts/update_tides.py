@@ -1,17 +1,30 @@
 import json, os, sys, urllib.request
 from datetime import datetime
 
-# سمية الملف فالتطبيق : سمية المحطة ف TideCheck (اللي خاوية ما كتقاسش)
-STATIONS = {
-    "tides_tan-tan.json": "fes2022-tan-tan",
-    "tides.json": "",          # سيدي إفني
-    "south_tides.json": "",    # الجنوب
-    "mirleft_tides.json": "",  # ميرلفت
-    "tides-agadir.json": "",   # أكادير
-    "tides_casa.json": "",     # الدار البيضاء
-    "tides_rabat.json": "",    # الرباط
-    "tides_tanger.json": "",   # طنجة
+# سمية الملف : الإحداثيات (السكريبت كيقلب على أقرب محطة)
+PLACES = {
+    "tides.json": (29.3797, -10.1731),        # سيدي إفني
+    "south_tides.json": (29.0620, -10.4760),  # الجنوب (تاكومبا)
+    "mirleft_tides.json": (29.5797, -10.0317),
+    "tides-agadir.json": (30.4202, -9.5982),
+    "tides_casa.json": (33.6085, -7.6327),
+    "tides_rabat.json": (34.0340, -6.8450),
+    "tides_tanger.json": (35.7900, -5.8100),
+    "tides_tan-tan.json": (28.4940, -11.3400),  # الوطية
 }
+
+def get(path, key):
+    req = urllib.request.Request("https://tidecheck.com/api/" + path,
+                                 headers={"X-API-Key": key, "User-Agent": "sidi-ifni-app"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+def nearest(lat, lng, key):
+    d = get(f"stations/nearest?lat={lat}&lng={lng}", key)
+    if isinstance(d, dict):
+        d = d.get("stations") or d.get("results") or [d.get("station", d)]
+    s = d[0].get("station", d[0])
+    return s["id"]
 
 def convert(data):
     pts = sorted((int(datetime.fromisoformat(p["time"].replace("Z", "+00:00")).timestamp()), p["height"])
@@ -23,17 +36,13 @@ def convert(data):
 def main():
     key = os.environ["TIDECHECK_API_KEY"]
     failed = []
-    for name, station in STATIONS.items():
-        if not station:
-            continue
-        url = f"https://tidecheck.com/api/station/{station}/tides?days=7&datum=MSL"
+    for name, (lat, lng) in PLACES.items():
         try:
-            req = urllib.request.Request(url, headers={"X-API-Key": key, "User-Agent": "sidi-ifni-app"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                out = convert(json.load(r))
+            station = nearest(lat, lng, key)
+            out = convert(get(f"station/{station}/tides?days=7&datum=MSL", key))
             with open(os.path.join("assets", name), "w") as f:
                 json.dump(out, f, separators=(",", ":"))
-            print("OK", name)
+            print("OK", name, "<-", station)
         except Exception as e:
             print("ERROR", name, e)
             failed.append(name)
