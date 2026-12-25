@@ -1,13 +1,13 @@
 import json, os, sys, urllib.request
 from datetime import datetime
 
-# سمية الملف : الإحداثيات (السكريبت كيقلب على أقرب محطة)
+# إحداثيات = أقرب محطة ، ولا سمية المحطة نيشان
 PLACES = {
     "tides.json": (29.3797, -10.1731),        # سيدي إفني
-    "south_tides.json": (29.0620, -10.4760),  # الجنوب (تاكومبا)
+    "south_tides.json": "fes2022-sidi-ifni",  # الجنوب
     "mirleft_tides.json": (29.5797, -10.0317),
     "tides-agadir.json": (30.4202, -9.5982),
-    "tides_casa.json": (33.6085, -7.6327),
+    "tides_casa.json": "fes2022-casablanca",
     "tides_rabat.json": (34.0340, -6.8450),
     "tides_tanger.json": (35.7900, -5.8100),
     "tides_tan-tan.json": (28.4940, -11.3400),  # الوطية
@@ -36,9 +36,9 @@ def convert(data):
 def main():
     key = os.environ["TIDECHECK_API_KEY"]
     failed = []
-    for name, (lat, lng) in PLACES.items():
+    for name, p in PLACES.items():
         try:
-            station = nearest(lat, lng, key)
+            station = p if isinstance(p, str) else nearest(p[0], p[1], key)
             out = convert(get(f"station/{station}/tides?days=7&datum=MSL", key))
             with open(os.path.join("assets", name), "w") as f:
                 json.dump(out, f, separators=(",", ":"))
