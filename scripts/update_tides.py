@@ -1,7 +1,7 @@
 import json, os, sys, urllib.request
 from datetime import datetime
 
-# سمية الملف : الإحداثيات (السكريبت كيقلب على أقرب محطة)
+# سمية الملف : سمية المحطة ف TideCheck
 PLACES = {
     "tides.json": "fes2022-sidi-ifni",
     "south_tides.json": "fes2022-sidi-ifni",
@@ -11,16 +11,16 @@ PLACES = {
     "tides_rabat.json": "fes2022-rabat",
     "tides_tanger.json": "fes2022-tangier",
     "tides_tan-tan.json": "fes2022-el-ouatia",
-    "tides_larache.json": (35.2, -6.158),  # العرائش
-    "tides_boussalham.json": (34.878, -6.292),  # مولاي بوسلهام
-    "tides_kenitra.json": (34.261, -6.678),  # القنيطرة
-    "tides_jadida.json": (33.256, -8.506),  # الجديدة
-    "tides_safi.json": (32.3, -9.244),  # آسفي
-    "tides_essaouira.json": (31.51, -9.775),  # الصويرة
-    "tides_tarfaya.json": (27.939, -12.926),  # طرفاية
-    "tides_laayoune.json": (27.09, -13.435),  # العيون
-    "tides_boujdour.json": (26.126, -14.496),  # بوجدور
-    "tides_dakhla.json": (23.69, -15.945),  # الداخلة
+    "tides_larache.json": "fes2022-larache",
+    "tides_boussalham.json": "fes2022-moulay-bousselham",
+    "tides_kenitra.json": "fes2022-kenitra-mehdia",
+    "tides_jadida.json": "fes2022-el-jadida",
+    "tides_safi.json": "fes2022-safi",
+    "tides_essaouira.json": "fes2022-essaouira",
+    "tides_tarfaya.json": "fes2022-tarfaya",
+    "tides_laayoune.json": "fes2022-el-marsa",
+    "tides_boujdour.json": "fes2022-boujdour",
+    "tides_dakhla.json": "fes2022-dakhla",
 }
 
 def get(path, key):
@@ -28,13 +28,6 @@ def get(path, key):
                                  headers={"X-API-Key": key, "User-Agent": "sidi-ifni-app"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
-
-def nearest(lat, lng, key):
-    d = get(f"stations/nearest?lat={lat}&lng={lng}", key)
-    if isinstance(d, dict):
-        d = d.get("stations") or d.get("results") or [d.get("station", d)]
-    s = d[0].get("station", d[0])
-    return s["id"]
 
 def convert(data):
     pts = sorted((int(datetime.fromisoformat(p["time"].replace("Z", "+00:00")).timestamp()), p["height"])
@@ -46,9 +39,8 @@ def convert(data):
 def main():
     key = os.environ["TIDECHECK_API_KEY"]
     failed = []
-    for name, p in PLACES.items():
+    for name, station in PLACES.items():
         try:
-            station = p if isinstance(p, str) else nearest(p[0], p[1], key)
             out = convert(get(f"station/{station}/tides?days=7&datum=MSL", key))
             with open(os.path.join("assets", name), "w") as f:
                 json.dump(out, f, separators=(",", ":"))
