@@ -1,16 +1,26 @@
 import json, os, sys, urllib.request
 from datetime import datetime
 
-# إحداثيات = أقرب محطة ، ولا سمية المحطة نيشان
+# سمية الملف : الإحداثيات (السكريبت كيقلب على أقرب محطة)
 PLACES = {
-    "tides.json": (29.3797, -10.1731),        # سيدي إفني
-    "south_tides.json": "fes2022-sidi-ifni",  # الجنوب
-    "mirleft_tides.json": (29.5797, -10.0317),
-    "tides-agadir.json": (30.4202, -9.5982),
+    "tides.json": "fes2022-sidi-ifni",
+    "south_tides.json": "fes2022-sidi-ifni",
+    "mirleft_tides.json": "fes2022-mirleft",
+    "tides-agadir.json": "fes2022-agadir",
     "tides_casa.json": "fes2022-casablanca",
-    "tides_rabat.json": (34.0340, -6.8450),
-    "tides_tanger.json": (35.7900, -5.8100),
-    "tides_tan-tan.json": (28.4940, -11.3400),  # الوطية
+    "tides_rabat.json": "fes2022-rabat",
+    "tides_tanger.json": "fes2022-tangier",
+    "tides_tan-tan.json": "fes2022-el-ouatia",
+    "tides_larache.json": (35.2, -6.158),  # العرائش
+    "tides_boussalham.json": (34.878, -6.292),  # مولاي بوسلهام
+    "tides_kenitra.json": (34.261, -6.678),  # القنيطرة
+    "tides_jadida.json": (33.256, -8.506),  # الجديدة
+    "tides_safi.json": (32.3, -9.244),  # آسفي
+    "tides_essaouira.json": (31.51, -9.775),  # الصويرة
+    "tides_tarfaya.json": (27.939, -12.926),  # طرفاية
+    "tides_laayoune.json": (27.09, -13.435),  # العيون
+    "tides_boujdour.json": (26.126, -14.496),  # بوجدور
+    "tides_dakhla.json": (23.69, -15.945),  # الداخلة
 }
 
 def get(path, key):
